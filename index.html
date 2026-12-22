@@ -111,7 +111,24 @@ body::before{content:'';position:fixed;inset:-6%;background:url(assets/title.web
 #menu .r1 .btn:hover,#menu .r1 .btn:focus-visible{background:linear-gradient(180deg,#ffe58a,#ffb52e);color:#1a0f08;transform:translateY(-.4cqw) scale(1.04);filter:drop-shadow(0 0 1cqw rgba(255,200,60,.8))}
 #menu .r2 .btn{font-size:1.25cqw;padding:.3cqw 1cqw;min-height:0;background:rgba(26,16,46,.85)}
 </style>
-<section id="menu" class="scr">
+<style>
+#menu.keyart{background:url(assets/menu.webp) center/cover no-repeat;padding:0}
+#menu.keyart .mtop,#menu.keyart .mbar{display:none}
+.kmenu{position:absolute;inset:0}
+.kmenu .hs{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:.8cqw;transition:background .12s,box-shadow .12s;outline:none}
+.kmenu .hs.rnd{border-radius:50%}
+.kmenu .hs:hover,.kmenu .hs:focus-visible{background:rgba(255,215,110,.16);box-shadow:0 0 1.4cqw .2cqw rgba(255,190,60,.75),inset 0 0 0 .18cqw rgba(255,225,140,.9)}
+.kmenu .hs.big{animation:kglow 1.6s ease-in-out infinite}
+@keyframes kglow{50%{box-shadow:0 0 1.6cqw .3cqw rgba(255,90,40,.7)}}
+.kmenu .klinks{position:absolute;left:0;right:0;bottom:1.2%;display:flex;justify-content:center;gap:1.2cqw;direction:rtl}
+.kmenu .klinks .gap{width:9cqw}
+.kmenu .kl{font-family:Lalezar,Cairo,sans-serif;font-size:1.2cqw;color:#ffe2a0;background:rgba(15,8,22,.55);border:0;padding:.15cqw 1cqw;border-radius:.4cqw;box-shadow:0 0 0 .1cqw rgba(255,200,100,.4);cursor:pointer;text-shadow:.1cqw .1cqw 0 #000}
+.kmenu .kl:hover,.kmenu .kl:focus-visible{background:var(--gold);color:#1a0f08;outline:none}
+.kmenu .sndx{position:absolute;left:7.6%;top:3%;width:2.4%;height:4.2%;pointer-events:none;display:none;background:linear-gradient(45deg,transparent 44%,#ff4a5a 44%,#ff4a5a 56%,transparent 56%)}
+.kmenu .sndx.on{display:block}
+body:has(#menu.on) #sndBtn{display:none}
+</style>
+<section id="menu" class="scr keyart"><div class="kmenu"><button class="hs big" style="left:1.1%;top:39.5%;width:16.8%;height:8.1%" data-act="go:cpu" aria-label="ابدأ اللعب"></button><button class="hs" style="left:2.3%;top:49.1%;width:14.6%;height:5.6%" data-act="go:tourney" aria-label="طور القصة"></button><button class="hs" style="left:2.3%;top:56.1%;width:14.6%;height:5.6%" data-act="go:vs" aria-label="اللعب الجماعي"></button><button class="hs" style="left:2.3%;top:63.1%;width:14.6%;height:5.6%" data-act="go:collection" aria-label="المتجر"></button><button class="hs" style="left:2.3%;top:70.1%;width:14.6%;height:5.6%" data-act="go:achievements" aria-label="الإنجازات"></button><button class="hs" style="left:2.3%;top:77.2%;width:14.6%;height:5.6%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs" style="left:2.3%;top:84.2%;width:14.6%;height:5.8%" data-act="exit" aria-label="خروج"></button><button class="hs" style="left:78.3%;top:76.3%;width:20.2%;height:17.2%" data-act="daily" aria-label="معركة الأساطير"></button><button class="hs rnd" style="left:3.2%;top:2.4%;width:3%;height:5.4%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs rnd" style="left:7.3%;top:2.4%;width:3%;height:5.4%" data-act="snd" aria-label="الصوت"></button><div class="klinks"><button class="kl" data-act="go:training">التدريب</button><button class="kl" data-act="go:watch">مشاهدة</button><span class="gap"></span><button class="kl" data-act="go:history">السجل</button><button class="kl" data-act="go:howto">طريقة اللعب</button></div><span class="sndx" id="sndX"></span></div>
   <div class="mtop">
     <div class="card px" id="dailyCard"><h3>التحدي اليومي</h3><p id="dailyText"></p><div style="margin-top:.5cqw"><button class="btn small" id="dailyBtn">ابدأ التحدي</button></div></div>
     <div class="lw small">
@@ -3437,7 +3454,7 @@ const UI = {
   },
   // ---------- per-frame (menus) ----------
   tick(ts) {
-    if (!G.running && ['title', 'menu', 'settings', 'howto', 'collection', 'achievements', 'history', 'tsetup', 'tourney'].includes(this.cur)) { if (this.cur !== 'title') { drawMenuBg(); if (artReady) drawShowcase(); } }
+    if (!G.running && ['title', 'menu', 'settings', 'howto', 'collection', 'achievements', 'history', 'tsetup', 'tourney'].includes(this.cur)) { if (this.cur !== 'title' && this.cur !== 'menu') { drawMenuBg(); if (artReady) drawShowcase(); } }
     if (this.cur === 'results' && this.resHero) { const { cv, f } = this.resHero, t = (this.frame = (this.frame || 0) + 1);
       if (t % 2 === 0) { const pose = lerpPose(POSES.victory, POSES.victory2, (Math.sin(t * .06) + 1) / 2); const r = renderBody(f.look, pose, { t, pal: f.pal }); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(r.canvas, 0, 0, cv.width, cv.height); } }
     if (this.cur === 'results') stepConfetti();
@@ -3658,6 +3675,14 @@ loadArt(p => { $('startBtn').textContent = 'جارِ تحميل المقاتلي
 if (document.fonts && document.fonts.load) { document.fonts.load('20px "Press Start 2P"'); document.fonts.load('20px Lalezar'); }
 
 (function(){const k=document.getElementById('kfx');if(!k)return;for(let i=0;i<34;i++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.setProperty('--dx',((Math.random()-.5)*14)+'cqw');e.style.animationDuration=(5+Math.random()*7)+'s';e.style.animationDelay=(-Math.random()*12)+'s';const s=.2+Math.random()*.35;e.style.width=e.style.height=s+'cqw';k.appendChild(e);}})();
+
+(function(){const syncX=()=>{const x=document.getElementById('sndX');if(x)x.classList.toggle('on',!!Audio.userMuted);};
+document.querySelectorAll('#menu [data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act;
+ if(a.startsWith('go:')){const t=document.querySelector('#menuBtns [data-go="'+a.slice(3)+'"]');if(t)t.click();}
+ else if(a==='daily'){const d=document.getElementById('dailyBtn');if(d&&!d.disabled)d.click();}
+ else if(a==='snd'){document.getElementById('sndBtn').click();setTimeout(syncX,30);}
+ else if(a==='exit'){try{Audio.sfx('back')}catch(e){}UI.show('title',false);}
+}));setInterval(syncX,500);})();
 
 // ---- 10b_showcase.js ----
 // ---------- title / menu showcase: live arena + two fighters trading blows on the sides ----------
