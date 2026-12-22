@@ -262,9 +262,39 @@ body:has(#menu.on) #sndBtn{display:none}
 .acell:hover,.acell:focus-visible,.acell.sel{box-shadow:0 0 0 .2cqw #0c0714,0 0 0 .55cqw var(--gold);outline:none}
 .acell.locked canvas{filter:brightness(.15) saturate(0)}
 </style>
-<section id="arenaSel" class="scr">
+<style>
+#arenaSel.keyart{display:none;padding:0;background:#0c0714;overflow:hidden}
+#arenaSel.keyart.on{display:block}
+#arenaSel .abg{position:absolute;inset:0;background-size:cover;background-position:center;image-rendering:pixelated;transition:opacity .35s;animation:abz 18s ease-in-out infinite alternate}
+#arenaSel .abg.b{opacity:0}
+@keyframes abz{to{transform:scale(1.06) translateX(-1%)}}
+#arenaSel .ashade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,10,.55),transparent 22%,transparent 45%,rgba(8,4,10,.92) 78%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(8,4,10,.6))}
+#arenaSel.keyart .top{position:absolute;top:2.4%;left:5.5%;right:2.5%;display:flex;justify-content:space-between;align-items:center;z-index:2}
+#arenaSel.keyart h2{font-size:2.4cqw;color:#fff4d0;padding:.3cqw 4cqw;background:linear-gradient(180deg,#2a1a10,#120a08);box-shadow:0 0 0 .15cqw #c8963c,0 0 0 .35cqw #1a0f08,0 0 1.2cqw rgba(255,180,60,.45);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
+#arenaSel.keyart .top .btn{background:linear-gradient(180deg,#3a2410,#1c1008);color:#ffe9b8;box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .3cqw #140a06}
+#arenaSel.keyart .top .btn:hover,#arenaSel.keyart .top .btn:focus-visible{background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);color:#2a1405}
+#arenaSel .ainfo{position:absolute;left:0;right:0;top:44%;text-align:center;z-index:2;pointer-events:none}
+#arenaSel .ainfo .an{font-family:Lalezar,Cairo;font-size:5cqw;line-height:1;background:linear-gradient(180deg,#fff3c0,#f0b030 55%,#b8660c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .25cqw 0 #2a1205) drop-shadow(0 0 1.5cqw rgba(0,0,0,.8))}
+#arenaSel .ainfo .ae{font-family:"Press Start 2P";font-size:1.1cqw;letter-spacing:.5cqw;color:#ffe9b8;text-shadow:0 0 .6cqw #000;margin-top:.6cqw}
+#arenaSel .ainfo.pop .an{animation:apop .4s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes apop{from{transform:scale(.85);opacity:0}}
+#arenaSel.keyart #agrid{position:absolute;left:3%;right:3%;bottom:13%;display:flex;justify-content:center;gap:1.3cqw;overflow:visible;padding:0;z-index:2}
+#arenaSel.keyart .acell{flex:0 0 16.5cqw;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .34cqw #140a06,0 .6cqw 1.2cqw rgba(0,0,0,.6);transition:transform .18s,box-shadow .18s;overflow:hidden}
+#arenaSel.keyart .acell img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;transition:transform .3s}
+#arenaSel.keyart .acell .lbl{background:linear-gradient(0deg,rgba(10,5,4,.95),rgba(10,5,4,.4));color:#ffe9b8;text-align:center;font-size:1.2cqw}
+#arenaSel.keyart .acell.sel,#arenaSel.keyart .acell:hover,#arenaSel.keyart .acell:focus-visible{transform:translateY(-.9cqw) scale(1.08);box-shadow:0 0 0 .18cqw #ffe08a,0 0 0 .4cqw #140a06,0 0 2cqw .3cqw rgba(255,190,60,.8);outline:none;z-index:1}
+#arenaSel.keyart .acell.sel img{transform:scale(1.08)}
+#arenaSel.keyart .acell.locked img{filter:brightness(.12) saturate(0)}
+#arenaSel.keyart .acell.locked .lbl{font-size:.9cqw}
+#aGo{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;font-family:Lalezar,Cairo;font-size:2.4cqw;color:#2a1405;padding:.45cqw 5cqw;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);box-shadow:0 0 0 .18cqw #5a3008,0 0 0 .4cqw #e8b24a,0 0 2cqw rgba(255,180,40,.7);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);animation:kglow2 1.6s ease-in-out infinite}
+#aGo:hover,#aGo:focus-visible{filter:brightness(1.15);outline:none}
+</style>
+<section id="arenaSel" class="scr keyart">
+  <div class="abg a" id="abgA"></div><div class="abg b" id="abgB"></div><div class="ashade"></div>
   <div class="top"><button class="btn small" data-back>رجوع</button><h2>اختر الساحة</h2><button class="btn small" id="arandBtn">ساحة عشوائية</button></div>
+  <div class="ainfo" id="aInfo"><div class="an" id="aName"></div><div class="ae" id="aEn"></div></div>
   <div id="agrid"></div>
+  <button id="aGo">ابدأ القتال</button>
 </section>
 
 <!-- VS -->
@@ -289,19 +319,37 @@ body:has(#menu.on) #sndBtn{display:none}
 <style>
 #hud{pointer-events:none}
 #pauseBtn{pointer-events:auto;position:absolute;bottom:1.2cqw;left:50%;transform:translateX(-50%);font-size:1.2cqw;padding:.2cqw 1cqw;min-height:0;opacity:.75}
-#touch{display:none;position:absolute;inset:auto 0 0 0;height:22cqw;pointer-events:none}
+#touch{display:none;position:absolute;inset:0;pointer-events:none;direction:ltr;--bu:8.6cqw;--js:18cqw;--op:.85}
+#touch[data-size=s]{--bu:7.2cqw;--js:15cqw}#touch[data-size=l]{--bu:10.2cqw;--js:21cqw}
+#touch[data-alpha=s]{--op:.5}#touch[data-alpha=l]{--op:1}
 #touch.on{display:block}
-#touch .pad,#touch .acts{position:absolute;bottom:6cqw;display:grid;gap:.8cqw;pointer-events:auto}
-#touch .pad{left:2cqw;grid-template-columns:repeat(3,7cqw);grid-template-rows:repeat(2,7cqw)}
-#touch .acts{right:2cqw;grid-template-columns:repeat(3,7.5cqw);grid-template-rows:repeat(2,7.5cqw)}
-#touch button{border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-family:Lalezar;font-size:1.6cqw;touch-action:none;box-shadow:inset 0 0 0 .25cqw rgba(255,255,255,.35)}
-#touch button:active,#touch button.down{background:rgba(255,211,77,.5)}
+#touch .joy{position:absolute;left:4cqw;bottom:8cqw;width:var(--js);height:var(--js);border-radius:50%;pointer-events:auto;touch-action:none;opacity:var(--op);background:radial-gradient(circle,rgba(30,18,10,.25) 30%,rgba(20,10,6,.6));box-shadow:0 0 0 .22cqw rgba(232,178,74,.8),0 0 0 .45cqw rgba(20,10,6,.5),inset 0 0 1.6cqw rgba(0,0,0,.6)}
+#touch .joy .ar{position:absolute;font-size:calc(var(--js)*.1);color:rgba(255,230,170,.75);line-height:1;display:flex;flex-direction:column;align-items:center;font-weight:400;pointer-events:none}
+#touch .joy .ar small{font-family:Lalezar,Cairo;font-size:calc(var(--js)*.075);color:#ffe9b8}
+#touch .joy .u{top:5%;left:50%;transform:translateX(-50%)}#touch .joy .d{bottom:4%;left:50%;transform:translateX(-50%);flex-direction:column-reverse}
+#touch .joy .l{left:6%;top:50%;transform:translateY(-50%)}#touch .joy .r{right:6%;top:50%;transform:translateY(-50%)}
+#touch .joy .ar.hot{color:#ffd34d;text-shadow:0 0 .8cqw #ffb52e}
+#touch .knob{position:absolute;left:50%;top:50%;width:40%;height:40%;margin:-20% 0 0 -20%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#f0b030 55%,#9a5a0c);box-shadow:0 0 1.2cqw rgba(255,180,40,.7),0 .3cqw .6cqw rgba(0,0,0,.5);transition:transform .08s}
+#touch .joy.active .knob{transition:none}
+#touch .acts{position:absolute;right:3cqw;bottom:7.5cqw;width:calc(var(--bu)*3.6);height:calc(var(--bu)*2.7);pointer-events:none}
+#touch .acts button{position:absolute;border:0;border-radius:50%;pointer-events:auto;touch-action:none;opacity:var(--op);width:var(--bu);height:var(--bu);display:grid;place-items:center;font-family:Lalezar,Cairo;font-size:calc(var(--bu)*.2);color:#fff;text-shadow:0 .1cqw .2cqw #000;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 45%,#000));box-shadow:0 0 0 .2cqw #e8b24a,0 0 0 .42cqw rgba(20,10,6,.7),0 .35cqw .7cqw rgba(0,0,0,.5),inset 0 -.4cqw .6cqw rgba(0,0,0,.35);transition:transform .06s,filter .06s}
+#touch .acts button span{pointer-events:none}
+#touch .acts button.down{transform:scale(.9);filter:brightness(1.35)}
+#touch .ta{--c:#3a7ad8;right:0;bottom:0;width:calc(var(--bu)*1.3)!important;height:calc(var(--bu)*1.3)!important;font-size:calc(var(--bu)*.25)!important}
+#touch .tb{--c:#c8303a;right:calc(var(--bu)*1.5);bottom:0}
+#touch .ts{--c:#7a3ac8;right:0;bottom:calc(var(--bu)*1.5)}
+#touch .tx{--c:#c88a10;right:calc(var(--bu)*1.35);bottom:calc(var(--bu)*1.3)}
+#touch .tdg{--c:#4a5a6a;right:calc(var(--bu)*2.75);bottom:calc(var(--bu)*.15);width:calc(var(--bu)*.8)!important;height:calc(var(--bu)*.8)!important;font-size:calc(var(--bu)*.17)!important}
+#touch .acts button.off{filter:grayscale(.85) brightness(.7)}
+#touch .tx.ready{animation:txr .8s ease-in-out infinite}
+@keyframes txr{50%{box-shadow:0 0 0 .2cqw #fff3c0,0 0 0 .42cqw rgba(20,10,6,.7),0 0 2.4cqw .6cqw rgba(255,190,40,.95)}}
+#touch.swap .joy{left:auto;right:4cqw}#touch.swap .acts{right:auto;left:3cqw;transform:scaleX(-1)}#touch.swap .acts button span{display:inline-block;transform:scaleX(-1)}
 </style>
 <section id="hud" class="scr">
   <button class="btn small" id="pauseBtn">إيقاف ⏸</button>
-  <div id="touch">
-    <div class="pad"><span></span><button data-k="u">قفز</button><span></span><button data-k="l">◀</button><button data-k="d">صد</button><button data-k="r">▶</button></div>
-    <div class="acts"><button data-k="dg">مراوغة</button><button data-k="s">خاصة</button><button data-k="x">خارقة</button><button data-k="a">خفيفة</button><button data-k="b">ثقيلة</button><span></span></div>
+  <div id="touch" data-size="m" data-alpha="m">
+    <div class="joy" id="joy"><b class="ar u">▲<small>قفز</small></b><b class="ar d">▼<small>صد</small></b><b class="ar l">◀</b><b class="ar r">▶</b><span class="knob" id="knob"></span></div>
+    <div class="acts"><button data-k="a" class="ta"><span>خفيفة</span></button><button data-k="b" class="tb"><span>ثقيلة</span></button><button data-k="s" class="ts" id="tbS"><span>خاصة</span></button><button data-k="x" class="tx" id="tbX"><span>خارقة</span></button><button data-k="dg" class="tdg"><span>مراوغة</span></button></div>
   </div>
 </section>
 
@@ -543,7 +591,7 @@ const Save = {
   data: null,
   defaults() {
     return {
-      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2' },
+      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false },
       xp: {}, skin: {}, history: [], achievements: {}, stats: { wins: 0, matches: 0, ultKOs: 0, perfects: 0, parries: 0, maxCombo: 0, arenasPlayed: {}, charsWon: {}, hardWins: 0, tourneyWins: 0 },
       daily: { date: '', done: false }, portraits: {}
     };
@@ -3394,14 +3442,19 @@ const UI = {
   openArena() {
     const g = $('agrid'); g.innerHTML = '';
     ARENAS.forEach((a, i) => { const b = document.createElement('button'); b.className = 'acell' + (arenaUnlocked(a) ? '' : ' locked'); b.dataset.i = i;
-      const cv = document.createElement('canvas'); cv.width = 240; cv.height = 135; b.appendChild(cv);
+      let cv = null; if (a.img) { const im = new Image(); im.src = 'assets/maps/' + a.id + '.webp'; im.alt = ''; b.appendChild(im); } else { cv = document.createElement('canvas'); cv.width = 240; cv.height = 135; b.appendChild(cv); }
       const l = document.createElement('div'); l.className = 'lbl'; l.textContent = arenaUnlocked(a) ? a.name : 'ساحة سرية 🔒 (اجمع 4 إنجازات)'; b.appendChild(l);
       b.onclick = () => { if (!arenaUnlocked(a)) { Audio.sfx('back'); return; } this.arenaCur = i; this.pickArena(a.id); };
-      b.onfocus = () => { this.arenaCur = i; this.markArena(); };
-      g.appendChild(b); setTimeout(() => drawArenaThumb(cv, a), 30 + i * 40); });
+      b.onfocus = () => { this.arenaCur = i; this.markArena(); }; b.onmouseenter = () => { this.arenaCur = i; this.markArena(); };
+      g.appendChild(b); if (cv) setTimeout(() => drawArenaThumb(cv, a), 30 + i * 40); });
     this.show('arenaSel'); this.arenaCur = Math.min(this.arenaCur, ARENAS.length - 1); this.markArena();
   },
-  markArena() { document.querySelectorAll('#agrid .acell').forEach((c, i) => c.classList.toggle('sel', i === this.arenaCur)); },
+  markArena() { document.querySelectorAll('#agrid .acell').forEach((c, i) => c.classList.toggle('sel', i === this.arenaCur));
+    const a = ARENAS[this.arenaCur]; if (!a || this._aLast === a.id) return; this._aLast = a.id; const ok = arenaUnlocked(a);
+    const A = $('abgA'), B = $('abgB'), show = this._aFlip ? A : B, hide = this._aFlip ? B : A; this._aFlip = !this._aFlip;
+    show.style.backgroundImage = a.img && ok ? `url(assets/maps/${a.id}.webp)` : 'url(assets/panel_bg.webp)'; show.style.opacity = 1; hide.style.opacity = 0;
+    $('aName').textContent = ok ? a.name : 'ساحة سرّية'; $('aEn').textContent = ok ? (a.en || a.id.toUpperCase()) : 'LOCKED — اجمع 4 إنجازات';
+    const inf = $('aInfo'); inf.classList.remove('pop'); void inf.offsetWidth; inf.classList.add('pop'); },
   pickArena(id) { Audio.sfx('select'); this.pending.arena = id; this.openVS(this.pending); },
   // ---------- VS ----------
   openVS(setup) {
@@ -3482,6 +3535,9 @@ const UI = {
       <div class="set"><span>صعوبة الكمبيوتر</span>${seg('cpu', [['easy', 'سهل'], ['normal', 'متوسط'], ['hard', 'صعب']])}</div>
       <div class="set"><span>اهتزاز الشاشة</span>${seg('shake', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
       <div class="set"><span>أرقام الضرر</span>${seg('dmgNums', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
+      <div class="set"><span>حجم أزرار الجوال</span>${seg('tSize', [['s', 'صغير'], ['m', 'متوسط'], ['l', 'كبير']])}</div>
+      <div class="set"><span>وضوح أزرار الجوال</span>${seg('tAlpha', [['s', 'شفاف'], ['m', 'متوسط'], ['l', 'واضح']])}</div>
+      <div class="set"><span>مكان عصا التحريك</span>${seg('tSwap', [[false, 'يسار'], [true, 'يمين']])}</div>
       <div class="set"><label for="sP1">اسم اللاعب 1</label><input id="sP1" type="text" maxlength="16" value=""></div>
       <div class="set"><label for="sP2">اسم اللاعب 2</label><input id="sP2" type="text" maxlength="16" value=""></div>
       <div class="set"><span>التقدم المحفوظ</span><div><button class="btn small" id="sReset">مسح كل التقدم</button></div></div>`;
@@ -3802,6 +3858,23 @@ function drawBracket() { const el = $('tBr'); if (!el) return; const on = docume
   const pool = ROSTER.filter(c => isUnlocked(c.id) && PAINTED.has(c.id)).map(c => c.id).sort(() => Math.random() - .5);
   let h = ''; for (let i = 0; i < n / 2; i++) { const a = i === 0 ? '<div class="q">؟</div>' : `<img src="assets/fc_${pool[(i * 2) % pool.length]}.webp" alt="">`; const b = `<img src="assets/fc_${pool[(i * 2 + 1) % pool.length]}.webp" alt="">`; h += `<div class="m">${a}<span class="vs">VS</span>${b}</div>`; }
   el.innerHTML = h + `<div class="cup">🏆 ${n === 8 ? 'ربع النهائي ← نصف النهائي ← النهائي' : 'نصف النهائي ← النهائي'}</div>`; }
+
+function applyTouchCfg() { const t = $('touch'), s = Save.data.settings; if (!t) return; t.dataset.size = s.tSize || 'm'; t.dataset.alpha = s.tAlpha || 'm'; t.classList.toggle('swap', !!s.tSwap); }
+(function () {
+  applyTouchCfg(); document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#setBody .seg')) setTimeout(applyTouchCfg, 0); }, true);
+  const joy = $('joy'), knob = $('knob'); if (!joy) return; let pid = null;
+  const arr = { u: joy.querySelector('.u'), d: joy.querySelector('.d'), l: joy.querySelector('.l'), r: joy.querySelector('.r') };
+  const set = (k, v) => { Touch[k] = v; arr[k].classList.toggle('hot', v); };
+  const move = e => { const r = joy.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R); const m = Math.hypot(dx, dy), lim = R * .55; if (m > lim) { dx *= lim / m; dy *= lim / m; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`; const nx = dx / lim, ny = dy / lim; set('l', nx < -.4); set('r', nx > .4); set('u', ny < -.55); set('d', ny > .55); };
+  const end = e => { if (e.pointerId !== pid) return; pid = null; joy.classList.remove('active'); knob.style.transform = ''; ['u', 'd', 'l', 'r'].forEach(k => set(k, false)); };
+  joy.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; try { joy.setPointerCapture(pid); } catch (_) {} joy.classList.add('active'); Audio.init(); move(e); });
+  joy.addEventListener('pointermove', e => { if (e.pointerId === pid) { e.preventDefault(); move(e); } });
+  joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
+  setInterval(() => { if (!G.running || !G.f || !G.f[0] || !$('touch').classList.contains('on')) return; const f = G.f[0], full = f.en >= MAX_EN; $('tbX').classList.toggle('ready', full); $('tbX').classList.toggle('off', !full); $('tbS').classList.toggle('off', f.en < MAX_EN * .3); }, 150);
+})();
+
+(function () { const g = $('aGo'); if (g) g.onclick = () => { const a = ARENAS[UI.arenaCur]; if (!a || !arenaUnlocked(a)) { Audio.sfx('back'); return; } UI.pickArena(a.id); }; })();
 
 // ---- 10b_showcase.js ----
 // ---------- title / menu showcase: live arena + two fighters trading blows on the sides ----------
