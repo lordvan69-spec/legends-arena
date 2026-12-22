@@ -3316,7 +3316,7 @@ const UI = {
         <div class="moves"><b>قوة:</b> ${c.strengths.join('، ')}<br><b>ضعف:</b> ${c.weaknesses.join('، ')}<br><b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${sp[0]}:</b> ${sp[1]}<br><b>خارقة – ${ul[0]}:</b> ${ul[1]}</div>
         <div class="ok">READY</div>`;
       el.classList.toggle('done', p.done);
-      const pv = el.querySelector('.pv'); pv.style.setProperty('--g', c.look.glow); let im; if (PAINTED.has(c.id)) { im = new Image(); im.src = 'assets/pt_' + c.id + '.webp'; im.className = 'prev big' + (k === 1 ? ' flip' : '') + (c.id === 'amira' || c.id === 'tigran' ? ' rect' : ''); } else im = artEl(c.id, p.skin, 'prev'); if (!im.classList.contains('big')) { if (k === 1 && (ART[artId(c.id)] || {}).src !== -1) im.style.transform = 'scaleX(-1)'; if (k === 0 && (ART[artId(c.id)] || {}).src === -1) im.style.transform = 'scaleX(-1)'; } pv.appendChild(im);
+      const pv = el.querySelector('.pv'); pv.style.setProperty('--g', c.look.glow); let im; if (PAINTED.has(c.id)) { im = new Image(); im.src = 'assets/pt_' + c.id + '.webp'; im.className = 'prev big' + (k === 1 ? ' flip' : ''); } else im = artEl(c.id, p.skin, 'prev'); if (!im.classList.contains('big')) { if (k === 1 && (ART[artId(c.id)] || {}).src !== -1) im.style.transform = 'scaleX(-1)'; if (k === 0 && (ART[artId(c.id)] || {}).src === -1) im.style.transform = 'scaleX(-1)'; } pv.appendChild(im);
     }
   },
   afterSelect() {
