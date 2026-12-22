@@ -4110,7 +4110,7 @@ const Intro = {
   sfx(n, p) { try { Audio.sfx(n, p); } catch (e) {} },
   play(force) {
     const el = $('intro'); if (!el) return;
-    if (!force && Save.data.introSeen) { el.remove && el.classList.remove('on'); return; }
+
     this.on = true; el.classList.add('on'); el.className = 'on'; const tx = $('itx'), bg = $('ibg'), fig = $('ifig'), vs = $('ivs');
     tx.innerHTML = ''; fig.innerHTML = ''; vs.className = 'ivs'; bg.style.backgroundImage = ''; bg.className = 'ibg';
     let t = 300;
