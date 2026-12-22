@@ -128,7 +128,7 @@ body::before{content:'';position:fixed;inset:-6%;background:url(assets/title.web
 .kmenu .sndx.on{display:block}
 body:has(#menu.on) #sndBtn{display:none}
 </style>
-<section id="menu" class="scr keyart"><div class="kmenu"><button class="hs big" style="left:1.1%;top:39.5%;width:16.8%;height:8.1%" data-act="go:cpu" aria-label="ابدأ اللعب"></button><button class="hs" style="left:2.3%;top:49.1%;width:14.6%;height:5.6%" data-act="go:tourney" aria-label="طور القصة"></button><button class="hs" style="left:2.3%;top:56.1%;width:14.6%;height:5.6%" data-act="go:vs" aria-label="اللعب الجماعي"></button><button class="hs" style="left:2.3%;top:63.1%;width:14.6%;height:5.6%" data-act="go:collection" aria-label="المتجر"></button><button class="hs" style="left:2.3%;top:70.1%;width:14.6%;height:5.6%" data-act="go:achievements" aria-label="الإنجازات"></button><button class="hs" style="left:2.3%;top:77.2%;width:14.6%;height:5.6%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs" style="left:2.3%;top:84.2%;width:14.6%;height:5.8%" data-act="exit" aria-label="خروج"></button><button class="hs" style="left:78.3%;top:76.3%;width:20.2%;height:17.2%" data-act="daily" aria-label="معركة الأساطير"></button><button class="hs rnd" style="left:3.2%;top:2.4%;width:3%;height:5.4%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs rnd" style="left:7.3%;top:2.4%;width:3%;height:5.4%" data-act="snd" aria-label="الصوت"></button><div class="klinks"><button class="kl" data-act="go:training">التدريب</button><button class="kl" data-act="go:watch">مشاهدة</button><span class="gap"></span><button class="kl" data-act="go:history">السجل</button><button class="kl" data-act="go:howto">طريقة اللعب</button></div><span class="sndx" id="sndX"></span></div>
+<section id="menu" class="scr keyart"><div class="kmenu"><button class="hs big" style="left:1.1%;top:39.5%;width:16.8%;height:8.1%" data-act="go:cpu" aria-label="ابدأ اللعب"></button><button class="hs" style="left:2.3%;top:49.1%;width:14.6%;height:5.6%" data-act="go:tourney" aria-label="طور القصة"></button><button class="hs" style="left:2.3%;top:56.1%;width:14.6%;height:5.6%" data-act="go:vs" aria-label="اللعب الجماعي"></button><button class="hs" style="left:2.3%;top:63.1%;width:14.6%;height:5.6%" data-act="go:collection" aria-label="المتجر"></button><button class="hs" style="left:2.3%;top:70.1%;width:14.6%;height:5.6%" data-act="go:achievements" aria-label="الإنجازات"></button><button class="hs" style="left:2.3%;top:77.2%;width:14.6%;height:5.6%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs" style="left:2.3%;top:84.2%;width:14.6%;height:5.8%" data-act="exit" aria-label="خروج"></button><button class="hs" style="left:78.3%;top:76.3%;width:20.2%;height:17.2%" data-act="daily" aria-label="معركة الأساطير"></button><button class="hs rnd" style="left:3.2%;top:2.4%;width:3%;height:5.4%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs rnd" style="left:7.3%;top:2.4%;width:3%;height:5.4%" data-act="snd" aria-label="الصوت"></button><div class="klinks"><button class="kl" data-act="go:training">التدريب</button><button class="kl" data-act="go:watch">مشاهدة</button><span class="gap"></span><button class="kl" data-act="go:history">السجل</button><button class="kl" data-act="go:howto">طريقة اللعب</button></div><span class="sndx" id="sndX"></span><div class="kprof"><span class="pn" id="profName"></span><span class="pl" id="profLv"></span><span class="pb"><i id="profBar"></i></span><img class="pa" id="profAv" alt=""></div></div>
   <div class="mtop">
     <div class="card px" id="dailyCard"><h3>التحدي اليومي</h3><p id="dailyText"></p><div style="margin-top:.5cqw"><button class="btn small" id="dailyBtn">ابدأ التحدي</button></div></div>
     <div class="lw small">
@@ -349,28 +349,85 @@ table{width:100%;border-collapse:collapse;font-size:1.35cqw}th,td{padding:.4cqw 
   <button class="btn" id="pQuit">الخروج للقائمة</button>
 </div></section>
 
-<section id="settings" class="scr dim"><div class="panel px">
+<style>
+/* profile overlay */
+.kprof{position:absolute;inset:0;pointer-events:none}
+.kprof .pn,.kprof .pl{position:absolute;left:83.6%;width:9.1%;display:flex;align-items:center;justify-content:center;background:#1b1016;white-space:nowrap;overflow:hidden}
+.kprof .pn{top:3.1%;height:3.4%;font-family:Lalezar,Cairo;font-size:1.25cqw;color:#f2c46a;text-shadow:0 .1cqw 0 #000}
+.kprof .pl{top:7.5%;height:2.8%;font-family:Cairo;font-weight:700;font-size:.95cqw;color:#f4ecdc}
+.kprof .pb{position:absolute;left:83.25%;top:10.55%;width:9.45%;height:1.25%;background:#140a0c;box-shadow:inset 0 0 0 .08cqw #6a4a26;border-radius:.3cqw;overflow:hidden}
+.kprof .pb i{position:absolute;inset:0;right:auto;width:0;background:linear-gradient(90deg,#c87a10,#ffe07a);transition:width .8s}
+.kprof .pa{position:absolute;left:93.5%;top:2.3%;width:5.2%;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#1a0606}
+/* themed panel screens */
+.scr.themed{background:url(assets/panel_bg.webp) center/cover no-repeat;align-items:flex-end;justify-content:center;padding:0 0 2.2cqh}
+.scr.themed::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,rgba(8,4,10,.15),rgba(8,4,10,.55));pointer-events:none}
+.scr.themed .panel{position:relative;margin:0 auto;width:min(72cqw,100%);max-height:70cqh;background:linear-gradient(180deg,rgba(28,16,12,.9),rgba(12,7,8,.93));backdrop-filter:blur(4px);box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .34cqw #160a06,0 0 0 .48cqw #7a5424,0 1.2cqw 3cqw rgba(0,0,0,.6),0 0 2.4cqw rgba(255,170,60,.25);clip-path:polygon(1.4cqw 0,calc(100% - 1.4cqw) 0,100% 1.4cqw,100% calc(100% - 1.4cqw),calc(100% - 1.4cqw) 100%,1.4cqw 100%,0 calc(100% - 1.4cqw),0 1.4cqw);padding:1.4cqw 2.2cqw 1.6cqw}
+.scr.themed.on .panel{animation:pin .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pin{from{opacity:0;transform:translateY(4cqw) scale(.96)}}
+.scr.themed .panel h2{font-size:2.6cqw;background:linear-gradient(180deg,#fff3c0,#f0b030 55%,#b8660c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .15cqw 0 #2a1205)}
+.scr.themed .panel>.row:first-child{border-bottom:.12cqw solid rgba(200,150,60,.45);padding-bottom:.6cqw}
+.scr.themed .btn{background:linear-gradient(180deg,#3a2410,#1c1008);color:#ffe9b8;box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .3cqw #140a06;clip-path:polygon(.8cqw 0,calc(100% - .8cqw) 0,100% 50%,calc(100% - .8cqw) 100%,.8cqw 100%,0 50%);padding-inline:2cqw}
+.scr.themed .btn:hover,.scr.themed .btn:focus-visible{background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);color:#2a1405;transform:translateY(-.15cqw)}
+.scr.themed #tStart{font-size:2cqw;background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);color:#2a1405;animation:kglow2 1.6s ease-in-out infinite}
+.scr.themed .set{border-bottom:.1cqw solid rgba(200,150,60,.22);color:#f3e6c8;font-size:1.45cqw}
+.scr.themed .seg button{background:rgba(40,24,14,.9);color:#e8d8b8;box-shadow:inset 0 0 0 .1cqw rgba(200,150,60,.45);transition:background .12s,transform .12s}
+.scr.themed .seg button:hover{transform:translateY(-.1cqw);box-shadow:inset 0 0 0 .12cqw #ffd34d}
+.scr.themed .seg button.on{background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);color:#2a1405;box-shadow:0 0 .9cqw rgba(255,180,40,.6)}
+.scr.themed .set input[type=text]{background:#120a08;box-shadow:0 0 0 .14cqw #8a6430}
+.scr.themed .scrollin{scrollbar-color:#c8963c #1a0f0a}
+.scr.themed table th{color:#f2c46a}.scr.themed th,.scr.themed td{border-bottom-color:rgba(200,150,60,.2)}
+.scr.themed .bar{background:#22140c;box-shadow:inset 0 0 0 .08cqw #6a4a26;border-radius:.4cqw;overflow:hidden}
+.scr.themed .bar::after{background:linear-gradient(90deg,#c87a10,#ffe07a);animation:bfill 1s ease-out both}
+@keyframes bfill{from{width:0}}
+/* achievements */
+.scr.themed .ach{border-bottom:.1cqw solid rgba(200,150,60,.2);padding:.8cqw .4cqw;transition:background .15s}
+.scr.themed .ach:hover{background:rgba(255,200,90,.06)}
+.scr.themed .ach .ic{width:4.2cqw;height:4.2cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a4a40,#241a14);color:#8a7a6a;font-size:1.4cqw;box-shadow:0 0 0 .14cqw #5a4630}
+.scr.themed .ach.got .ic{background:radial-gradient(circle at 35% 30%,#fff4c0,#f0b030 50%,#9a5a0c);color:#5a2a04;box-shadow:0 0 0 .14cqw #ffe08a,0 0 1.2cqw rgba(255,190,60,.8);position:relative;overflow:hidden}
+.scr.themed .ach.got .ic::after{content:'';position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);animation:mshine 3s ease-in-out infinite}
+@keyframes mshine{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.scr.themed .ach b{color:#fff1d0}.scr.themed .ach:not(.got) b{color:#b8a890}
+.scr.themed .ach small{color:#c8b89a}
+/* collection */
+.scr.themed .ccard{background:linear-gradient(90deg,rgba(40,24,14,.85),rgba(18,10,8,.85));box-shadow:0 0 0 .12cqw rgba(200,150,60,.55);border-inline-start:.35cqw solid var(--cg,#c8963c);transition:transform .15s,box-shadow .15s}
+.scr.themed .ccard:hover{transform:translateY(-.25cqw);box-shadow:0 0 0 .14cqw #ffd34d,0 0 1.6cqw color-mix(in srgb,var(--cg,#ffd34d) 60%,transparent)}
+.scr.themed .ccard canvas,.scr.themed .ccard img{box-shadow:0 0 0 .14cqw #c8963c;object-position:50% 20%}
+.scr.themed .ccard b{color:#fff1d0}.scr.themed .ccard .meta{color:#e0d0b0}
+.scr.themed .ccard label{color:#f2c46a}
+.scr.themed .chip{background:rgba(40,24,14,.9);box-shadow:inset 0 0 0 .08cqw rgba(200,150,60,.4);color:#e8d8b8}
+/* tournament bracket preview */
+.tbr{display:flex;justify-content:center;align-items:center;gap:1cqw;padding:1cqw 0 .4cqw;flex-wrap:wrap}
+.tbr .m{display:flex;align-items:center;gap:.4cqw;padding:.4cqw .6cqw;background:rgba(40,24,14,.85);box-shadow:0 0 0 .12cqw rgba(200,150,60,.55)}
+.tbr img,.tbr .q{width:4.4cqw;height:4.4cqw;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 .12cqw #c8963c;background:#1a0f0a}
+.tbr .q{display:grid;place-items:center;font-family:Lalezar;font-size:2cqw;color:#ffd34d;animation:kpulse 1.2s ease-in-out infinite}
+.tbr .vs{font-family:"Press Start 2P";font-size:.8cqw;color:#ff6a4a;text-shadow:0 0 .5cqw #ff3a1a}
+.tbr .cup{width:100%;text-align:center;font-family:Lalezar;font-size:1.3cqw;color:#f2c46a}
+.tkfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tkfx i{position:absolute;bottom:-2%;width:.3cqw;height:.3cqw;background:#ffcf6a;box-shadow:0 0 .6cqw #ff9a2a;animation:kember linear infinite;opacity:0}
+.tkfx i.p{background:#c890ff;box-shadow:0 0 .6cqw #9a4aff}
+</style>
+<section id="settings" class="scr dim themed"><div class="panel px">
   <div class="row" style="justify-content:space-between"><h2>الإعدادات</h2><button class="btn small" data-back>رجوع</button></div>
   <div class="scrollin" id="setBody"></div>
 </div></section>
 
-<section id="howto" class="scr dim"><div class="panel px">
+<section id="howto" class="scr dim themed"><div class="panel px">
   <div class="row" style="justify-content:space-between"><h2>طريقة اللعب</h2><button class="btn small" data-back>رجوع</button></div>
   <div class="scrollin" id="howBody"></div>
 </div></section>
 
-<section id="collection" class="scr dim"><div class="panel px">
+<section id="collection" class="scr dim themed"><div class="panel px">
   <div class="row" style="justify-content:space-between"><h2>المقاتلون والتطوير</h2><button class="btn small" data-back>رجوع</button></div>
   <p style="margin:0;font-size:1.3cqw;color:var(--muted)">كل مقاتل يكسب خبرة من المباريات. المستوى 2 و4 و6 تفتح أزياء جديدة، والمستوى 8 يفتح هالة الأسطورة. يمكنك وضع صورة من جهازك لأي مقاتل لتظهر في الاختيار والنتائج.</p>
   <div class="scrollin"><div class="colgrid" id="colBody"></div></div>
 </div></section>
 
-<section id="achievements" class="scr dim"><div class="panel px">
+<section id="achievements" class="scr dim themed"><div class="panel px">
   <div class="row" style="justify-content:space-between"><h2>الإنجازات</h2><button class="btn small" data-back>رجوع</button></div>
   <div class="scrollin" id="achBody"></div>
 </div></section>
 
-<section id="history" class="scr dim"><div class="panel px">
+<section id="history" class="scr dim themed"><div class="panel px">
   <div class="row" style="justify-content:space-between"><h2>سجل المباريات</h2><button class="btn small" data-back>رجوع</button></div>
   <div class="scrollin" id="histBody"></div>
 </div></section>
@@ -390,17 +447,17 @@ table{width:100%;border-collapse:collapse;font-size:1.35cqw}th,td{padding:.4cqw 
 .match canvas{width:2.6cqw;height:2.6cqw;image-rendering:pixelated}
 .match .w{background:#3a2e10;color:var(--gold)}.match .l{opacity:.45}.match .you{font-weight:900}
 </style>
-<section id="tourney" class="scr dim"><div class="panel px" style="width:94cqw;max-height:94cqh">
+<section id="tourney" class="scr dim themed"><div class="panel px" style="width:94cqw;max-height:94cqh">
   <div class="row" style="justify-content:space-between"><h2 id="tTitle">البطولة</h2><div class="row"><button class="btn small" id="tQuit">انسحاب</button><button class="btn small" id="tNext">المباراة التالية</button></div></div>
   <div class="bracket" id="tBody"></div>
 </div></section>
 
-<section id="tsetup" class="scr dim"><div class="panel px" style="width:60cqw">
+<section id="tsetup" class="scr dim themed"><div class="panel px" style="width:60cqw">
   <div class="row" style="justify-content:space-between"><h2>بطولة جديدة</h2><button class="btn small" data-back>رجوع</button></div>
   <div class="set"><span>عدد المشاركين</span><div class="seg" id="tSize"><button data-v="4">4</button><button data-v="8" class="on">8</button></div></div>
   <div class="set"><span>صعوبة المنافسين</span><div class="seg" id="tDiff"><button data-v="easy">سهل</button><button data-v="normal" class="on">متوسط</button><button data-v="hard">صعب</button></div></div>
   <div class="set"><span>اللاعب الثاني</span><div class="seg" id="tP2"><button data-v="0" class="on">كمبيوتر فقط</button><button data-v="1">لاعب 2 يشارك</button></div></div>
-  <div class="row end"><button class="btn" id="tStart">اختيار المقاتل</button></div>
+  <div class="tbr" id="tBr"></div><div class="row end"><button class="btn" id="tStart">اختيار المقاتل</button></div>
 </div></section>
 
 <!-- Results -->
@@ -3465,8 +3522,8 @@ const UI = {
   openCollection() {
     const b = $('colBody'); b.innerHTML = '';
     ROSTER.forEach(c => { const xp = Save.data.xp[c.id] || 0, lv = levelOf(xp), nx = xpFor(lv + 1), cur = xpFor(lv); const locked = !isUnlocked(c.id);
-      const d = document.createElement('div'); d.className = 'ccard';
-      const pic = locked ? (() => { const cv = faceFor(c.id, 0, 96); const x = document.createElement('canvas'); x.width = x.height = 96; const g = x.getContext('2d'); g.filter = 'brightness(0)'; g.drawImage(cv, 0, 0); return x; })() : portraitEl(c.id, Save.data.skin[c.id] || 0, 96, true);
+      const d = document.createElement('div'); d.className = 'ccard'; d.style.setProperty('--cg', c.look.glow);
+      const pic = (!customPortrait(c.id) && PAINTED.has(c.id)) ? (() => { const im = new Image(); im.src = 'assets/fc_' + c.id + '.webp'; if (locked) im.style.filter = 'brightness(0)'; return im; })() : locked ? (() => { const cv = faceFor(c.id, 0, 96); const x = document.createElement('canvas'); x.width = x.height = 96; const g = x.getContext('2d'); g.filter = 'brightness(0)'; g.drawImage(cv, 0, 0); return x; })() : portraitEl(c.id, Save.data.skin[c.id] || 0, 96, true);
       d.appendChild(pic);
       const info = document.createElement('div');
       info.innerHTML = `<b>${locked ? '؟؟؟' : c.name}</b> <span class="meta">${locked ? 'افز بـ 5 مباريات لفتحها' : c.title}</span>
@@ -3728,6 +3785,23 @@ document.querySelectorAll('#menu [data-act]').forEach(b=>b.addEventListener('cli
 }));setInterval(syncX,500);})();
 
 (function(){const g=document.getElementById('selGo');if(g)g.onclick=()=>{const s=UI.sel;if(!s)return;const k=UI.activePicker();if(s.p[k].done)return;UI.selConfirm(k);};})();
+
+function updateProfile() { try {
+  let best = null, bx = -1; for (const c of ROSTER) { if (!isUnlocked(c.id)) continue; const x = Save.data.xp[c.id] || 0; if (x > bx) { bx = x; best = c; } }
+  if (!best) return; const lv = levelOf(bx), cur = xpFor(lv), nx = xpFor(lv + 1);
+  $('profName').textContent = (Save.data.settings.p1Name || 'لاعب 1');
+  $('profLv').textContent = 'المستوى ' + lv;
+  $('profBar').style.width = (lv >= 10 ? 100 : Math.max(4, Math.round((bx - cur) / (nx - cur) * 100))) + '%';
+  const av = $('profAv'); av.src = PAINTED.has(best.id) ? 'assets/fc_' + best.id + '.webp' : ''; av.title = best.name;
+} catch (e) {} }
+(function () { const _s = UI.show; UI.show = function (id) { const r = _s.apply(this, arguments); if (id === 'menu') updateProfile(); if (id === 'tsetup') drawBracket(); return r; }; updateProfile();
+  document.querySelectorAll('.scr.themed').forEach(sc => { const k = document.createElement('div'); k.className = 'tkfx'; for (let i = 0; i < 22; i++) { const e = document.createElement('i'); if (Math.random() < .3) e.className = 'p'; e.style.left = (Math.random() * 100) + '%'; e.style.setProperty('--dx', ((Math.random() - .5) * 12) + 'cqw'); e.style.animationDuration = (6 + Math.random() * 8) + 's'; e.style.animationDelay = (-Math.random() * 14) + 's'; k.appendChild(e); } sc.prepend(k); });
+  document.querySelectorAll('#tSize button').forEach(b => b.addEventListener('click', () => setTimeout(drawBracket, 0)));
+})();
+function drawBracket() { const el = $('tBr'); if (!el) return; const on = document.querySelector('#tSize button.on'); const n = on ? +on.dataset.v : 8;
+  const pool = ROSTER.filter(c => isUnlocked(c.id) && PAINTED.has(c.id)).map(c => c.id).sort(() => Math.random() - .5);
+  let h = ''; for (let i = 0; i < n / 2; i++) { const a = i === 0 ? '<div class="q">؟</div>' : `<img src="assets/fc_${pool[(i * 2) % pool.length]}.webp" alt="">`; const b = `<img src="assets/fc_${pool[(i * 2 + 1) % pool.length]}.webp" alt="">`; h += `<div class="m">${a}<span class="vs">VS</span>${b}</div>`; }
+  el.innerHTML = h + `<div class="cup">🏆 ${n === 8 ? 'ربع النهائي ← نصف النهائي ← النهائي' : 'نصف النهائي ← النهائي'}</div>`; }
 
 // ---- 10b_showcase.js ----
 // ---------- title / menu showcase: live arena + two fighters trading blows on the sides ----------
