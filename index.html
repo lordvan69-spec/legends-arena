@@ -2270,7 +2270,7 @@ class Fighter {
     let size = (this.look.size || 1) * 1.02 * FSCALE, hh = 100 * size / a.body, ww = hh * S.w / S.h, ax = a.head[0], posed = false;
     if (a.poses) { const k = a.anim ? this.animFrame(a.anim) : this.poseKey(), ps = poseSprite(aid, k, this.id === 'mirage' ? 0 : this.skin);
       if (ps) { const ref = a.poses.idle[1], sc = 100 * size / ref; S = ps; hh = ps.h * sc; ww = ps.w * sc; ax = a.poses[a.poses[k] && a.poses[k][3] || k][2]; posed = true;
-        if (!p.rot) p = Object.assign({}, p, { fr: p.fr * .35, fdx: p.fdx * .4, fdy: p.fdy * .4, fsx: 1 + (p.fsx - 1) * .4, fsy: 1 + (p.fsy - 1) * .4 }); } }
+        p = Object.assign({}, p, { rot: 0, fr: (k === 'down' ? 0 : p.fr * .35), fdx: p.fdx * .4, fdy: p.fdy * .4, fsx: 1 + (p.fsx - 1) * .4, fsy: 1 + (p.fsy - 1) * .4 }); } }
     const breath = (this.state === 'idle' || this.state === 'intro') ? Math.sin(this.animT * .08) * .012 : 0;
     const bob = this.state === 'walk' ? -Math.abs(Math.sin(this.animT * .22)) * 1.6 : 0;
     const flip = this.facing === a.src ? 1 : -1;
