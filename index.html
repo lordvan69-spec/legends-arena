@@ -2847,16 +2847,28 @@ function readHuman(side) {
 
 // ---------- CPU ----------
 const AI_LEVEL = {
-  easy: { react: 26, block: .2, aggro: .35, combo: .3, special: .15, dodge: .05, anti: .2 },
-  normal: { react: 15, block: .5, aggro: .55, combo: .65, special: .35, dodge: .15, anti: .5 },
-  hard: { react: 7, block: .8, aggro: .7, combo: .95, special: .55, dodge: .3, anti: .85 },
+  // gap: frames the CPU waits after each attack; maxHits: longest combo it will do before backing off; atk: attack eagerness
+  easy:   { react: 34, block: .1,  aggro: .26, combo: .12, special: .08, dodge: .02, anti: .08, gap: 70, maxHits: 2, atk: .06 },
+  normal: { react: 16, block: .4,  aggro: .46, combo: .45, special: .28, dodge: .1,  anti: .4,  gap: 22, maxHits: 3, atk: .18 },
+  hard:   { react: 8,  block: .68, aggro: .62, combo: .8,  special: .5,  dodge: .22, anti: .8,  gap: 8,  maxHits: 5, atk: .3 },
 };
 class AI {
-  constructor(f, level) { this.f = f; this.L = AI_LEVEL[level] || AI_LEVEL.normal; this.hold = {}; this.cool = 0; this.plan = null; this.reactT = 0; this.blockT = 0; this.dummy = null; }
+  constructor(f, level) { this.f = f; this.L = AI_LEVEL[level] || AI_LEVEL.normal; this.hold = {}; this.cool = 0; this.plan = null; this.reactT = 0; this.blockT = 0; this.dummy = null; this.gapT = 0; this.wasAtk = false; }
   pref() { // preferred fighting distance by kit
     const k = this.f.c.kit; return { spear: 66, greatsword: 54, katana: 48, dual: 34, claws: 30, book: 90, fists: 30 }[k] || 34;
   }
   read() {
+    const f = this.f, o = f.opp, L = this.L, out = this.think();
+    if (this.dummy) return out;
+    const atk = f.state === 'attack' || f.state === 'action';
+    if (this.wasAtk && !atk) this.gapT = L.gap + rndi(0, L.gap >> 1);
+    this.wasAtk = atk;
+    // stop the string once the combo is long enough, then step back and give the player room
+    if (o && o.comboTaken >= L.maxHits) { this.gapT = Math.max(this.gapT, L.gap * 1.6 | 0); this.plan = { t: rndi(20, 40), mode: 'space' }; }
+    if (this.gapT > 0) { this.gapT--; out.a = out.b = out.s = out.x = 0; }
+    return out;
+  }
+  think() {
     const f = this.f, o = f.opp, L = this.L, out = { l: 0, r: 0, u: 0, d: 0, a: 0, b: 0, s: 0, x: 0, dg: 0 };
     if (this.dummy) { if (this.dummy === 'block') out.d = 1; if (this.dummy === 'jump' && f.grounded && G.frame % 50 === 0) out.u = 1; return out; }
     if (G.state !== 'fight') return out;
@@ -2892,7 +2904,7 @@ class AI {
       this.plan = { t: rndi(12, 40), mode: r < L.aggro ? 'press' : r < L.aggro + .2 ? 'space' : r < .93 ? 'wait' : 'jumpin' };
     }
     const P = this.plan.mode;
-    if (P === 'press') { if (dist > want * .8) out[toward] = 1; else if (Math.random() < .35) { out[Math.random() < .25 ? 'b' : 'a'] = 1; } }
+    if (P === 'press') { if (dist > want * .8) out[toward] = 1; else if (Math.random() < L.atk) { out[Math.random() < .25 ? 'b' : 'a'] = 1; } }
     else if (P === 'space') { if (dist < want * .9) out[away] = 1; else if (dist > want * 1.4) out[toward] = 1; else if (Math.random() < .08) out.a = 1;
       if (dist > 100 && f.en >= SPECIAL_COST && ['morgana', 'elysia', 'kairo', 'nefri', 'zahir'].includes(f.spId) && Math.random() < .03) out.s = 1; }
     else if (P === 'jumpin') { if (f.grounded && dist < 140) { out.u = 1; out[toward] = 1; this.plan.mode = 'press'; } else out[toward] = 1; }
