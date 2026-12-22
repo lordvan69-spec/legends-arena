@@ -199,7 +199,49 @@ body:has(#menu.on) #sndBtn{display:none}
 .cell .tag.t1{background:var(--blue);color:#06121c}.cell .tag.t2{background:var(--red);inset-inline-start:auto;inset-inline-end:.2cqw}
 #select .hint{direction:rtl;font-size:1.15cqw;color:var(--muted);text-align:center}
 </style>
-<section id="select" class="scr">
+<style>
+#select.keyart{background:url(assets/select_bg.webp) center/cover no-repeat;padding:0;display:none}
+#select.keyart.on{display:block}
+#select.keyart .top{position:absolute;top:26.5%;left:50%;transform:translateX(-50%);width:40%;z-index:3;display:flex;align-items:center;justify-content:center}
+#select.keyart .top h2{font-size:2.1cqw;color:#fff4d0;padding:.25cqw 3.5cqw;background:linear-gradient(180deg,#2a1a10,#120a08);box-shadow:0 0 0 .15cqw #c8963c,0 0 0 .35cqw #1a0f08,0 0 1.2cqw rgba(255,180,60,.45);clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%)}
+#select.keyart .top [data-back]{position:fixed;position:absolute;left:-58%;top:-370%}
+#select.keyart .top #randBtn{position:absolute;right:-58%;top:-370%}
+#select.keyart .top .btn.small{font-size:1.2cqw;background:rgba(20,10,8,.75);box-shadow:0 0 0 .12cqw #c8963c}
+#select.keyart .body{position:absolute;inset:0;display:block}
+#select.keyart .body>div:nth-child(2){position:absolute;left:30%;right:30%;top:35%;bottom:16%;z-index:2}
+#select.keyart #grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.6cqw}
+#select.keyart .cell{aspect-ratio:.82;background:#140c0a;box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .32cqw #140a06;transition:transform .1s,box-shadow .1s}
+#select.keyart .cell img.pface{object-fit:cover;object-position:50% 20%}
+#select.keyart .cell .lbl{font-size:1cqw;background:linear-gradient(0deg,rgba(10,5,4,.92),rgba(10,5,4,.5));color:#ffe9b8}
+#select.keyart .cell.c1{box-shadow:0 0 0 .18cqw #ffd34d,0 0 0 .4cqw #140a06,0 0 1.4cqw .3cqw rgba(255,200,60,.85);transform:translateY(-.3cqw) scale(1.04);z-index:1}
+#select.keyart .cell.c2{box-shadow:0 0 0 .18cqw #ff4a5a,0 0 0 .4cqw #140a06,0 0 1.4cqw .3cqw rgba(255,60,80,.7)}
+#select.keyart .cell.c1.c2{box-shadow:0 0 0 .18cqw #ffd34d,0 0 0 .45cqw #ff4a5a,0 0 1.4cqw .3cqw rgba(255,160,60,.8)}
+#select.keyart .cell.locked img.pface{filter:brightness(0)}
+#select.keyart .cell .tag{font-size:.7cqw}
+#select.keyart .hint{font-size:.75cqw;opacity:.85;color:#e8dcc0;text-shadow:0 0 .4cqw #000;margin-top:.6cqw}
+#select.keyart .pside{position:absolute;top:0;bottom:0;width:31%;padding:0;box-shadow:none;background:none;display:block;z-index:1}
+#select.keyart .pside.p1{left:0}#select.keyart .pside.p2{right:0}
+#select.keyart .pside .pv{position:absolute;inset:0;height:auto;margin:0;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--g,#ffd34d) 35%,transparent),transparent 60%)}
+#select.keyart .pside img.prev.big{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);height:78%;width:96%;max-width:none;object-fit:contain;object-position:50% 100%;animation:kbreath 3.2s ease-in-out infinite;filter:drop-shadow(0 0 1cqw var(--g,#ffd34d));-webkit-mask:linear-gradient(0deg,transparent 0,#000 18%);mask:linear-gradient(0deg,transparent 0,#000 18%)}
+#select.keyart .pside img.prev.big.rect{-webkit-mask:radial-gradient(ellipse 50% 55% at 50% 45%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 50% 55% at 50% 45%,#000 55%,transparent 100%)}
+#select.keyart .pside img.prev.big.flip{transform:translateX(-50%) scaleX(-1)}
+#select.keyart .pside img.prev:not(.big){position:absolute;bottom:22%;left:50%;transform:translateX(-50%);height:55%}
+@keyframes kbreath{50%{margin-bottom:.5cqw}}
+#select.keyart .pside .who{position:absolute;top:2.5%;inset-inline:6%;font-size:1cqw;color:#ffe9b8;text-shadow:0 0 .4cqw #000;z-index:2}
+#select.keyart .pside.p1 .who{top:auto;bottom:1.5%}#select.keyart .pside.p2 .who{top:auto;bottom:1.5%}
+#select.keyart .pside .nm{position:absolute;bottom:31%;inset-inline:12%;text-align:center;font-size:2.6cqw;padding:.4cqw .5cqw .2cqw;background:linear-gradient(180deg,rgba(30,18,10,.92),rgba(12,6,4,.92));box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .32cqw #140a06;clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%);z-index:2}
+#select.keyart .pside .nm .en{display:block;font-size:.95cqw!important;color:#e8c98a!important;letter-spacing:.2cqw;font-family:Cairo}
+#select.keyart .pside .tt{position:absolute;bottom:27.5%;inset-inline:6%;text-align:center;font-size:1cqw;color:#ffd34d;text-shadow:0 0 .4cqw #000;z-index:2}
+#select.keyart .pside .statbox{position:absolute;bottom:6%;inset-inline:6%;padding:.7cqw 1cqw;background:rgba(12,6,4,.88);box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .32cqw #140a06;z-index:2;display:flex;flex-direction:column;gap:.35cqw}
+#select.keyart .stat{font-size:1cqw;color:#f3e6c8;grid-template-columns:5cqw minmax(0,1fr)}
+#select.keyart .stat i{height:.75cqw;background:#2a1a12;box-shadow:inset 0 0 0 .08cqw #6a4a26}
+#select.keyart .pside .moves{display:none}
+#select.keyart .pside .ok{z-index:3;background:rgba(12,6,4,.45);font-size:2.4cqw;text-shadow:0 0 1cqw #ffb52e}
+#selGo{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:3;font-family:Lalezar,Cairo;font-size:2.6cqw;color:#2a1405;padding:.5cqw 5cqw;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);box-shadow:0 0 0 .18cqw #5a3008,0 0 0 .4cqw #e8b24a,0 0 2cqw rgba(255,180,40,.7);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);animation:kglow2 1.6s ease-in-out infinite}
+#selGo:hover,#selGo:focus-visible{filter:brightness(1.15);outline:none}
+@keyframes kglow2{50%{filter:brightness(1.12)}}
+</style>
+<section id="select" class="scr keyart"><button id="selGo">ابدأ اللعب</button>
   <div class="top"><button class="btn small" data-back>رجوع</button><h2 id="selTitle">اختر مقاتلك</h2><button class="btn small" id="randBtn">عشوائي</button></div>
   <div class="body">
     <div class="pside px p1" id="ps0"></div>
@@ -3175,6 +3217,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ---- 10_ui.js ----
+const PAINTED = new Set(['akram','zahir','nefri','amira','morgana','kairo','tigran','itzel','mirage']);
 // ===== UI: menus, selection, results, progression, tournament =====
 const ACH = [
   { id: 'first_win', name: 'أول انتصار', desc: 'افز بأول مباراة', test: s => s.wins >= 1, prog: s => [Math.min(s.wins, 1), 1] },
@@ -3230,7 +3273,7 @@ const UI = {
     const g = $('grid'); g.innerHTML = '';
     ROSTER.forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'cell' + (isUnlocked(c.id) ? '' : ' locked'); b.dataset.i = i; b.setAttribute('aria-label', c.name);
-      b.appendChild(portraitEl(c.id, 0, 96, true)); const l = document.createElement('div'); l.className = 'lbl'; l.textContent = isUnlocked(c.id) ? c.name : '؟؟؟'; b.appendChild(l);
+      if (PAINTED.has(c.id)) { const fi = new Image(); fi.src = 'assets/fc_' + c.id + '.webp'; fi.className = 'pface'; fi.alt = ''; b.appendChild(fi); } else b.appendChild(portraitEl(c.id, 0, 96, true)); const l = document.createElement('div'); l.className = 'lbl'; l.textContent = isUnlocked(c.id) ? c.name : '؟؟؟'; b.appendChild(l);
       b.onclick = () => this.selClick(i); b.ondblclick = () => this.selConfirm(this.activePicker());
       g.appendChild(b);
     });
@@ -3269,11 +3312,11 @@ const UI = {
       el.innerHTML = `<div class="who"><b>${who}</b><span>المستوى ${lv} • زي: ${SKIN_NAMES[p.skin]}</span></div>
         <div class="pv"></div>
         <div class="nm">${c.name} <span class="en" style="font-size:1cqw;color:#a99cc4">${c.en}</span></div><div class="tt">${c.title} — ${c.style}</div>
-        ${[['الحياة', st.hp, '#3ee08a'], ['الهجوم', st.atk, '#ff5a6a'], ['الدفاع', st.def, '#3fb0ff'], ['السرعة', st.spd, '#ffd34d']].map(([n, v, col]) => `<div class="stat"><span>${n}</span><i style="--v:${v * 10}%;--c:${col}"></i></div>`).join('')}
+        <div class="statbox">${[['الحياة', st.hp, '#3ee08a'], ['الهجوم', st.atk, '#ff5a6a'], ['الدفاع', st.def, '#3fb0ff'], ['السرعة', st.spd, '#ffd34d']].map(([n, v, col]) => `<div class="stat"><span>${n}</span><i style="--v:${v * 10}%;--c:${col}"></i></div>`).join('')}</div>
         <div class="moves"><b>قوة:</b> ${c.strengths.join('، ')}<br><b>ضعف:</b> ${c.weaknesses.join('، ')}<br><b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${sp[0]}:</b> ${sp[1]}<br><b>خارقة – ${ul[0]}:</b> ${ul[1]}</div>
         <div class="ok">READY</div>`;
       el.classList.toggle('done', p.done);
-      const pv = el.querySelector('.pv'); pv.style.setProperty('--g', c.look.glow); const im = artEl(c.id, p.skin, 'prev'); if (k === 1 && (ART[artId(c.id)] || {}).src !== -1) im.style.transform = 'scaleX(-1)'; if (k === 0 && (ART[artId(c.id)] || {}).src === -1) im.style.transform = 'scaleX(-1)'; pv.appendChild(im);
+      const pv = el.querySelector('.pv'); pv.style.setProperty('--g', c.look.glow); let im; if (PAINTED.has(c.id)) { im = new Image(); im.src = 'assets/pt_' + c.id + '.webp'; im.className = 'prev big' + (k === 1 ? ' flip' : '') + (c.id === 'amira' || c.id === 'tigran' ? ' rect' : ''); } else im = artEl(c.id, p.skin, 'prev'); if (!im.classList.contains('big')) { if (k === 1 && (ART[artId(c.id)] || {}).src !== -1) im.style.transform = 'scaleX(-1)'; if (k === 0 && (ART[artId(c.id)] || {}).src === -1) im.style.transform = 'scaleX(-1)'; } pv.appendChild(im);
     }
   },
   afterSelect() {
@@ -3683,6 +3726,8 @@ document.querySelectorAll('#menu [data-act]').forEach(b=>b.addEventListener('cli
  else if(a==='snd'){document.getElementById('sndBtn').click();setTimeout(syncX,30);}
  else if(a==='exit'){try{Audio.sfx('back')}catch(e){}UI.show('title',false);}
 }));setInterval(syncX,500);})();
+
+(function(){const g=document.getElementById('selGo');if(g)g.onclick=()=>{const s=UI.sel;if(!s)return;const k=UI.activePicker();if(s.p[k].done)return;UI.selConfirm(k);};})();
 
 // ---- 10b_showcase.js ----
 // ---------- title / menu showcase: live arena + two fighters trading blows on the sides ----------
