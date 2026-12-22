@@ -93,6 +93,43 @@ body::before{content:'';position:fixed;inset:-6%;background:url(assets/title.web
   <div class="marq"><div class="trk" id="marq"></div></div>
 </section>
 
+<style>
+#intro{display:none;position:absolute;inset:0;z-index:80;direction:ltr;background:#050208;overflow:hidden;--flash:#ffd34d}
+#intro.on{display:block}
+#intro.out{animation:iout .6s ease forwards}@keyframes iout{to{opacity:0}}
+#intro .ibg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity .5s;image-rendering:pixelated}
+#intro .ibg.show{opacity:.9}#intro .ibg.show.k0{animation:ik0 1.4s linear forwards}#intro .ibg.show.k1{animation:ik1 1.4s linear forwards}
+#intro .ibg.dark{opacity:.28;filter:blur(3px) saturate(1.3)}
+@keyframes ik0{from{transform:scale(1.15) translateX(3%)}to{transform:scale(1.05) translateX(-3%)}}
+@keyframes ik1{from{transform:scale(1.05) translateX(-3%)}to{transform:scale(1.15) translateX(3%)}}
+#intro .itx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity .45s;padding:0 8cqw}
+#intro .itx.show{opacity:1}
+#intro .itx span{font-family:Lalezar,Cairo;font-size:4.2cqw;background:linear-gradient(180deg,#fff3c0,#f0b030 60%,#b8660c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1.4cqw rgba(255,160,40,.45));animation:itx 1.5s ease-out}
+@keyframes itx{from{letter-spacing:.6cqw;transform:scale(1.08)}}
+#intro .if{position:absolute;bottom:0;left:0;right:0;height:92%;display:flex;align-items:flex-end;justify-content:flex-start;filter:drop-shadow(0 0 2cqw var(--g))}
+#intro .if.R{justify-content:flex-end}
+#intro .if img{height:100%;width:auto;max-width:55cqw;object-fit:contain;object-position:bottom;margin:0 5%}
+#intro .if.L{animation:inL .32s cubic-bezier(.2,.9,.3,1.2)}#intro .if.R{animation:inR .32s cubic-bezier(.2,.9,.3,1.2)}
+#intro .if.R img{transform:scaleX(-1)}
+@keyframes inL{from{transform:translateX(-40cqw) skewX(-8deg);opacity:0}}@keyframes inR{from{transform:translateX(40cqw) skewX(8deg);opacity:0}}
+#intro .if .in{position:absolute;bottom:12%;display:flex;flex-direction:column;white-space:nowrap}
+#intro .if.L .in{right:9%;align-items:flex-end}#intro .if.R .in{left:9%;align-items:flex-start}
+#intro .if .in b{font-family:Lalezar,Cairo;font-size:6cqw;line-height:1;color:#fff;text-shadow:0 0 1.5cqw var(--g),.3cqw .3cqw 0 #000;animation:inm .4s ease-out}
+#intro .if .in small{font-family:Cairo;font-weight:700;font-size:1.8cqw;color:var(--g);text-shadow:0 0 .8cqw #000}
+@keyframes inm{from{transform:scale(1.6);opacity:0}}
+#intro .if.vsL,#intro .if.vsR{height:96%}#intro .if.vsL img,#intro .if.vsR img{margin:0 1%;max-width:48cqw}
+#intro.fl::after{content:'';position:absolute;inset:0;background:var(--flash);mix-blend-mode:screen;animation:ifl .35s ease-out forwards;pointer-events:none}
+@keyframes ifl{from{opacity:.55}to{opacity:0}}
+#intro .ivs{position:absolute;inset:0;display:grid;place-items:center;font-family:"Press Start 2P";font-size:10cqw;color:#fff;opacity:0;pointer-events:none;text-shadow:0 0 2cqw #ff3a1a,.5cqw .5cqw 0 #8a1010}
+#intro .ivs.show{opacity:1;animation:ivs .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes ivs{from{transform:scale(3);opacity:0}}
+#intro.shake{animation:ish .45s linear}@keyframes ish{20%{transform:translate(1cqw,-.6cqw)}40%{transform:translate(-.8cqw,.5cqw)}60%{transform:translate(.6cqw,.3cqw)}80%{transform:translate(-.3cqw,-.2cqw)}}
+#intro.white::before{content:'';position:absolute;inset:0;background:#fff;z-index:5;animation:iw .45s ease-in forwards}@keyframes iw{from{opacity:0}to{opacity:1}}
+#iskip{position:absolute;bottom:3%;left:3%;z-index:6;font-family:Lalezar,Cairo;font-size:1.5cqw;color:#ffe9b8;background:rgba(20,10,6,.7);border:0;padding:.4cqw 1.6cqw;box-shadow:0 0 0 .12cqw #c8963c;cursor:pointer}
+#iskip:hover{background:#ffd34d;color:#2a1405}
+</style>
+<div id="intro"><div class="ibg" id="ibg"></div><div id="ifig"></div><div class="itx" id="itx"></div><div class="ivs" id="ivs">VS</div><button id="iskip">تخطّي ⏭</button></div>
+
 <!-- Main menu -->
 <style>
 #menu{flex-direction:column;align-items:center;justify-content:space-between;padding:1.6cqw 2cqw 1.4cqw}
@@ -591,7 +628,7 @@ const Save = {
   data: null,
   defaults() {
     return {
-      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false },
+      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false, voices: true },
       xp: {}, skin: {}, history: [], achievements: {}, stats: { wins: 0, matches: 0, ultKOs: 0, perfects: 0, parries: 0, maxCombo: 0, arenasPlayed: {}, charsWon: {}, hardWins: 0, tourneyWins: 0 },
       daily: { date: '', done: false }, portraits: {}
     };
@@ -2811,6 +2848,110 @@ const ULTS = {
 SPECIALS.mirage = f => SPECIALS[f.spId](f); ULTS.mirage = (f, o) => ULTS[f.ultId](f, o);
 Fighter.prototype.setPoseHint = function (p) { if (this.act) { this.act.kf = [[0, p], [9999, p]]; } };
 
+// ---- 01b_voice.js ----
+// ===== Fighter voices (synthesized grunts + Arabic callouts) and weapon sounds =====
+// p: base pitch (Hz), fem: female formants, growl: tiger rasp, w: weapon family
+const VOICE = {
+  akram: { p: 118, w: 'sword', win: 'النصر لي' },
+  zahir: { p: 130, w: 'sand', win: 'الرمال لا تُهزم' },
+  kairo: { p: 150, w: 'fist', win: 'هذا كل ما عندك؟' },
+  tigran: { p: 80, growl: 1, w: 'claw', win: 'أنا ملك الساحة' },
+  nefri: { p: 235, fem: 1, w: 'magic', win: 'الكثبان تحكم' },
+  amira: { p: 255, fem: 1, w: 'sword', win: 'سيفاي لا يخطئان' },
+  morgana: { p: 205, fem: 1, w: 'magic', win: 'استسلم للظلام' },
+  itzel: { p: 245, fem: 1, w: 'fist', win: 'الشمس معي' },
+  mirage: { p: 190, fem: 1, w: 'magic', win: 'من أنا؟' },
+};
+const voiceOf = f => (f && (VOICE[f.id] || VOICE[f.spId])) || { p: 140, w: 'fist' };
+const VOWELS = { a: [780, 1250], e: [520, 1850], o: [480, 900], u: [380, 820] };
+
+Object.assign(Audio, {
+  _vcool: {},
+  // a short voiced shout shaped by two formant filters
+  grunt(f, kind) {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    const v = voiceOf(f), now = this.ctx.currentTime, key = f.side + kind;
+    if ((this._vcool[f.side] || 0) > now && kind !== 'ko') return;
+    const spec = { l: ['a', .11, .9, 1.15, .32], h: ['a', .24, 1, .8, .42], hurt: ['u', .2, 1.12, .7, .36], down: ['o', .45, 1.08, .55, .42], ko: ['a', .9, 1.15, .45, .48], sp: ['e', .32, .95, 1.25, .46], jump: ['e', .1, 1, 1.2, .22] }[kind];
+    if (!spec) return; const [vw, dur, p0, p1, vol] = spec;
+    this._vcool[f.side] = now + dur * .8;
+    const ctx = this.ctx, t = now, fs = v.fem ? 1.17 : 1, pitch = v.p * (.94 + Math.random() * .12);
+    const out = ctx.createGain(); out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(vol, t + .018); out.gain.setValueAtTime(vol, t + dur * .45); out.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    out.connect(this.sfxBus);
+    const src = ctx.createGain(); src.gain.value = 1;
+    const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(pitch * p0, t); o.frequency.exponentialRampToValueAtTime(pitch * p1, t + dur);
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 6 + Math.random() * 3; lg.gain.value = pitch * .025; lfo.connect(lg); lg.connect(o.frequency);
+    o.connect(src);
+    if (v.growl) { // rough throat: detuned saw + AM noise
+      const o2 = ctx.createOscillator(); o2.type = 'sawtooth'; o2.frequency.setValueAtTime(pitch * p0 * .5, t); o2.frequency.exponentialRampToValueAtTime(pitch * p1 * .5, t + dur); o2.detune.value = 18;
+      const g2 = ctx.createGain(); g2.gain.value = .7; o2.connect(g2); g2.connect(src); o2.start(t); o2.stop(t + dur + .05);
+      const am = ctx.createOscillator(), amg = ctx.createGain(); am.frequency.value = 28; amg.gain.value = .5; src.gain.value = .6; am.connect(amg); amg.connect(src.gain); am.start(t); am.stop(t + dur + .05);
+    }
+    const [F1, F2] = VOWELS[vw];
+    [[F1 * fs, 6, 1], [F2 * fs, 9, .55], [2700 * fs, 10, .18]].forEach(([fr, q, g]) => { const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = q; const gg = ctx.createGain(); gg.gain.value = g * 3.2; src.connect(bp); bp.connect(gg); gg.connect(out); });
+    // breath at the start (the "h" of "ha")
+    const n = ctx.createBufferSource(); n.buffer = this.noiseBuf; const nf = ctx.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 1600 * fs; nf.Q.value = .8;
+    const ng = ctx.createGain(); ng.gain.setValueAtTime(v.growl ? .5 : .35, t); ng.gain.exponentialRampToValueAtTime(.0001, t + Math.min(.09, dur)); n.connect(nf); nf.connect(ng); ng.connect(out);
+    o.start(t); o.stop(t + dur + .05); lfo.start(t); lfo.stop(t + dur + .05); n.start(t, Math.random() * .5); n.stop(t + .12);
+  },
+  // spoken Arabic line through the device's speech engine (silently skipped when no Arabic voice exists)
+  say(text, f, loud) {
+    try {
+      if (this.userMuted || !this.ctx || this.ctx.state !== 'running' || !('speechSynthesis' in window) || !text) return;
+      const s = Save.data.settings; if (s.voices === false || s.sfx <= 0.01) return;
+      const syn = speechSynthesis; if (!this._arVoice) { const vs = syn.getVoices(); this._arVoice = vs.find(v => /^ar/i.test(v.lang)) || null; if (!this._arVoice && vs.length) this._arVoice = false; }
+      if (this._arVoice === false) return;
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; if (this._arVoice) u.voice = this._arVoice;
+      const v = f ? voiceOf(f) : { p: 130 };
+      u.pitch = v.growl ? .2 : v.fem ? 1.35 : Math.max(.5, Math.min(1.2, v.p / 140));
+      u.rate = loud ? .95 : 1.15; u.volume = Math.min(1, s.sfx * (loud ? 1.1 : .95));
+      syn.cancel(); syn.speak(u);
+    } catch (e) {}
+  },
+  // weapon swing (attack start)
+  weapon(f, kind) {
+    if (!this.ctx) return; const w = voiceOf(f).w, heavy = kind === 'heavy' || kind === 'airH' || kind === 'low' && false;
+    const k = heavy ? .75 : 1.15;
+    switch (w) {
+      case 'sword': this.noise(heavy ? .22 : .14, { vol: heavy ? .32 : .24, filter: 'bandpass', freq: 3200 * k, q: 1.4, slide: .25 }); if (heavy) { this.tone(2350, .35, { vol: .05, type: 'sine', at: .04 }); this.tone(3510, .3, { vol: .035, type: 'sine', at: .04 }); } break;
+      case 'claw': for (let i = 0; i < 3; i++) this.noise(.07, { vol: .2, filter: 'bandpass', freq: (2200 + i * 500) * k, q: 2, slide: .5, at: i * .035 }); break;
+      case 'magic': this.noise(.18, { vol: .14, filter: 'bandpass', freq: 1400 * k, q: 1, slide: 2 }); this.tone(660 * k, .16, { vol: .05, type: 'triangle', slide: 1.6 }); break;
+      case 'sand': this.noise(.2, { vol: .2, filter: 'bandpass', freq: 1100 * k, q: .6, slide: .6 }); break;
+      default: this.noise(heavy ? .16 : .1, { vol: heavy ? .26 : .18, filter: 'bandpass', freq: 1300 * k, q: 1.1, slide: .45 });
+    }
+  },
+  // extra impact layer on a clean hit, flavoured by the attacker's weapon
+  impact(att, heavy) {
+    if (!this.ctx || !att) return; const w = voiceOf(att).w;
+    switch (w) {
+      case 'sword': this.noise(.08, { vol: .22, filter: 'highpass', freq: 3500 }); this.tone(1900, .18, { vol: .05, type: 'sine', slide: .9 }); break;
+      case 'claw': this.noise(.12, { vol: .25, filter: 'bandpass', freq: 2600, q: 3, slide: .4 }); this.noise(.1, { vol: .15, filter: 'bandpass', freq: 1800, q: 3, slide: .4, at: .03 }); break;
+      case 'magic': this.tone(880, .2, { vol: .06, type: 'triangle', slide: .5 }); this.tone(1320, .15, { vol: .04, type: 'sine', slide: .5 }); break;
+      default: this.tone(heavy ? 70 : 95, .12, { vol: heavy ? .4 : .28, type: 'sine', slide: .5 }); this.noise(.05, { vol: .2, freq: 1200 });
+    }
+  },
+  thud() { this.tone(55, .3, { vol: .5, type: 'sine', slide: .5 }); this.noise(.22, { vol: .35, freq: 500, slide: .4 }); }
+});
+
+// ---- hooks into the fighter ----
+(function () {
+  const P = Fighter.prototype;
+  const sm = P.startMove; P.startMove = function (m, kind) { const r = sm.apply(this, arguments); try { Audio.weapon(this, kind); const ch = kind === 'heavy' || kind === 'airH' ? .9 : .45; if (Math.random() < ch) Audio.grunt(this, kind === 'heavy' || kind === 'airH' ? 'h' : 'l'); } catch (e) {} return r; };
+  const sp = P.special; P.special = function () { const r = sp.apply(this, arguments); try { Audio.grunt(this, 'sp'); Audio.say((this.c.sp ? this.c : CHAR[this.spId]).special[0], this); } catch (e) {} return r; };
+  const ul = P.ultimate; P.ultimate = function () { const r = ul.apply(this, arguments); try { Audio.grunt(this, 'sp'); Audio.say((this.c.ul ? this.c : CHAR[this.ultId]).ult[0] + '!', this, true); } catch (e) {} return r; };
+  const ss = P.setState; P.setState = function (s) { const prev = this.state; const r = ss.apply(this, arguments);
+    try {
+      if (s === prev) return r;
+      if (s === 'down') { Audio.thud(); Audio.grunt(this, 'down'); }
+      else if (s === 'ko') Audio.grunt(this, 'ko');
+      else if (s === 'victory') { const line = voiceOf(this).win; setTimeout(() => Audio.say(line, this, true), 450); }
+      else if (s === 'jump' && Math.random() < .3) Audio.grunt(this, 'jump');
+    } catch (e) {} return r; };
+  const hf = hitFighter; hitFighter = function (att, def, h) { const before = def.hp; const r = hf.apply(this, arguments);
+    try { if (r !== 'none' && r !== 'block' && r !== 'parry' && r !== 'countered' && def.hp < before) { Audio.impact(att, h.dmg >= 60 || h.knock); if (def.state === 'hit' && Math.random() < .55) Audio.grunt(def, 'hurt'); } } catch (e) {} return r; };
+  if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { Audio._arVoice = undefined; }; }
+})();
+
 // ---- 07_input_ai.js ----
 // ===== Input (keyboard, gamepad, touch) and CPU AI =====
 const KEYMAP = [
@@ -3547,13 +3688,15 @@ const UI = {
       <div class="set"><span>صعوبة الكمبيوتر</span>${seg('cpu', [['easy', 'سهل'], ['normal', 'متوسط'], ['hard', 'صعب']])}</div>
       <div class="set"><span>اهتزاز الشاشة</span>${seg('shake', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
       <div class="set"><span>أرقام الضرر</span>${seg('dmgNums', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
+      <div class="set"><span>أصوات المقاتلين</span>${seg('voices', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
+      <div class="set"><span>مقدمة اللعبة</span><div><button class="btn small" id="sIntro">إعادة عرض المقدمة</button></div></div>
       <div class="set"><span>حجم أزرار الجوال</span>${seg('tSize', [['s', 'صغير'], ['m', 'متوسط'], ['l', 'كبير']])}</div>
       <div class="set"><span>وضوح أزرار الجوال</span>${seg('tAlpha', [['s', 'شفاف'], ['m', 'متوسط'], ['l', 'واضح']])}</div>
       <div class="set"><span>مكان عصا التحريك</span>${seg('tSwap', [[false, 'يسار'], [true, 'يمين']])}</div>
       <div class="set"><label for="sP1">اسم اللاعب 1</label><input id="sP1" type="text" maxlength="16" value=""></div>
       <div class="set"><label for="sP2">اسم اللاعب 2</label><input id="sP2" type="text" maxlength="16" value=""></div>
       <div class="set"><span>التقدم المحفوظ</span><div><button class="btn small" id="sReset">مسح كل التقدم</button></div></div>`;
-    $('sP1').value = s.p1Name; $('sP2').value = s.p2Name;
+    $('sIntro').onclick = () => { Intro.play(true); }; $('sP1').value = s.p1Name; $('sP2').value = s.p2Name;
     $('sMusic').oninput = e => { s.music = +e.target.value; Audio.applyVolumes(); Save.write(); };
     $('sSfx').oninput = e => { s.sfx = +e.target.value; Audio.applyVolumes(); Audio.sfx('hit'); Save.write(); };
     $('sP1').oninput = e => { s.p1Name = e.target.value || 'لاعب 1'; Save.write(); }; $('sP2').oninput = e => { s.p2Name = e.target.value || 'لاعب 2'; Save.write(); };
@@ -3955,6 +4098,51 @@ function drawShowcase() {
   if (SC.flash > .02) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rgba(SC.flashC, SC.flash * .5); g.fillRect(0, 0, 1920, 1080); }
   g.setTransform(1, 0, 0, 1, 0, 0);
 }
+
+// ---- 10c_intro.js ----
+// ===== Opening cinematic (plays once before the title screen; skippable) =====
+const INTRO_LINES = ['في أرضٍ تتصارع فيها الأساطير…', 'ثمانية مقاتلين… ساحةٌ واحدة', 'ولقبٌ لا يحمله إلا واحد'];
+const INTRO_FIGHTERS = ['akram', 'amira', 'zahir', 'nefri', 'kairo', 'morgana', 'itzel', 'tigran'];
+const INTRO_ARENAS = ['riyadh', 'alula', 'jeddah', 'alahsa'];
+const Intro = {
+  timers: [], on: false,
+  at(ms, fn) { this.timers.push(setTimeout(() => { if (this.on) fn(); }, ms)); },
+  sfx(n, p) { try { Audio.sfx(n, p); } catch (e) {} },
+  play(force) {
+    const el = $('intro'); if (!el) return;
+    if (!force && Save.data.introSeen) { el.remove && el.classList.remove('on'); return; }
+    this.on = true; el.classList.add('on'); el.className = 'on'; const tx = $('itx'), bg = $('ibg'), fig = $('ifig'), vs = $('ivs');
+    tx.innerHTML = ''; fig.innerHTML = ''; vs.className = 'ivs'; bg.style.backgroundImage = ''; bg.className = 'ibg';
+    let t = 300;
+    // 1) story lines on black
+    INTRO_LINES.forEach((l, i) => { this.at(t, () => { tx.innerHTML = `<span>${l}</span>`; tx.className = 'itx show'; this.sfx('whoosh', .5); try { Audio.tone(110 + i * 30, 1.2, { vol: .12, type: 'sawtooth', slide: 1.02 }); } catch (e) {} }); t += 1500; this.at(t - 250, () => { tx.className = 'itx'; }); });
+    // 2) sweep across the arenas
+    INTRO_ARENAS.forEach((a, i) => { this.at(t, () => { bg.style.backgroundImage = `url(assets/maps/${a}.webp)`; bg.className = 'ibg show k' + (i % 2); this.sfx('whoosh', .4); }); t += 900; });
+    this.at(t, () => { bg.className = 'ibg dark'; });
+    // 3) fighters flash in one by one
+    INTRO_FIGHTERS.forEach((id, i) => { this.at(t, () => {
+      const c = CHAR[id]; if (!c) return; const left = i % 2 === 0;
+      fig.innerHTML = `<div class="if ${left ? 'L' : 'R'}" style="--g:${c.look.glow}"><img src="assets/pt_${id}.webp" alt=""><div class="in"><b>${c.name}</b><small>${c.title}</small></div></div>`;
+      $('intro').style.setProperty('--flash', c.look.glow); $('intro').classList.remove('fl'); void $('intro').offsetWidth; $('intro').classList.add('fl');
+      this.sfx(i === INTRO_FIGHTERS.length - 1 ? 'heavy' : 'hit', 1); try { Audio.say(c.name, { id }); } catch (e) {}
+    }); t += 720; });
+    // 4) face-off
+    this.at(t, () => { fig.innerHTML = `<div class="if L vsL" style="--g:#ffd34d"><img src="assets/pt_akram.webp" alt=""></div><div class="if R vsR" style="--g:#ff7a1a"><img src="assets/pt_tigran.webp" alt=""></div>`; vs.className = 'ivs show'; this.sfx('vs'); $('intro').classList.add('shake'); }); t += 1700;
+    // 5) flash to the title
+    this.at(t, () => { this.sfx('boom'); $('intro').classList.add('white'); }); t += 450;
+    this.at(t, () => this.end());
+  },
+  end() {
+    if (!this.on) return; this.on = false; this.timers.forEach(clearTimeout); this.timers = [];
+    const el = $('intro'); el.classList.add('out'); setTimeout(() => { el.className = ''; }, 600);
+    Save.data.introSeen = true; Save.write();
+  }
+};
+(function () {
+  const sk = $('iskip'); if (sk) sk.onclick = e => { e.stopPropagation(); Intro.end(); };
+  addEventListener('keydown', e => { if (Intro.on && (e.code === 'Escape' || e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); e.stopImmediatePropagation(); Intro.end(); } }, true);
+  Intro.play(false);
+})();
 
 </script>
 </body></html>
