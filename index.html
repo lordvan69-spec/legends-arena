@@ -268,7 +268,7 @@ body:has(#menu.on) #sndBtn{display:none}
 #select.keyart .pside.p1 .who{top:auto;bottom:1.5%}#select.keyart .pside.p2 .who{top:auto;bottom:1.5%}
 #select.keyart .pside .nm{position:absolute;bottom:31%;inset-inline:12%;text-align:center;font-size:2.6cqw;padding:.4cqw .5cqw .2cqw;background:linear-gradient(180deg,rgba(30,18,10,.92),rgba(12,6,4,.92));box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .32cqw #140a06;clip-path:polygon(6% 0,94% 0,100% 50%,94% 100%,6% 100%,0 50%);z-index:2}
 #select.keyart .pside .nm .en{display:block;font-size:.95cqw!important;color:#e8c98a!important;letter-spacing:.2cqw;font-family:Cairo}
-#select.keyart .pside .tt{position:absolute;bottom:27.5%;inset-inline:6%;text-align:center;font-size:1cqw;color:#ffd34d;text-shadow:0 0 .4cqw #000;z-index:2}
+#select.keyart .pside .tt{position:absolute;bottom:27.5%;left:50%;transform:translateX(-50%);max-width:88%;width:max-content;text-align:center;font-size:1cqw;color:#111;background:rgba(255,244,220,.88);padding:0 .6cqw;border-radius:.3cqw;z-index:2}
 #select.keyart .pside .statbox{position:absolute;bottom:6%;inset-inline:6%;padding:.7cqw 1cqw;background:rgba(12,6,4,.88);box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .32cqw #140a06;z-index:2;display:flex;flex-direction:column;gap:.35cqw}
 #select.keyart .stat{font-size:1cqw;color:#f3e6c8;grid-template-columns:5cqw minmax(0,1fr)}
 #select.keyart .stat i{height:.75cqw;background:#2a1a12;box-shadow:inset 0 0 0 .08cqw #6a4a26}
@@ -631,7 +631,7 @@ const Save = {
   data: null,
   defaults() {
     return {
-      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false, voices: true },
+      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false, voices: true, voiceVol: .5 },
       xp: {}, skin: {}, history: [], achievements: {}, stats: { wins: 0, matches: 0, ultKOs: 0, perfects: 0, parries: 0, maxCombo: 0, arenasPlayed: {}, charsWon: {}, hardWins: 0, tourneyWins: 0 },
       daily: { date: '', done: false }, portraits: {}
     };
@@ -2876,7 +2876,7 @@ Object.assign(Audio, {
     const v = voiceOf(f), now = this.ctx.currentTime, key = f.side + kind;
     if ((this._vcool[f.side] || 0) > now && kind !== 'ko') return;
     const spec = { l: ['a', .11, .9, 1.15, .32], h: ['a', .24, 1, .8, .42], hurt: ['u', .2, 1.12, .7, .36], down: ['o', .45, 1.08, .55, .42], ko: ['a', .9, 1.15, .45, .48], sp: ['e', .32, .95, 1.25, .46], jump: ['e', .1, 1, 1.2, .22] }[kind];
-    if (!spec) return; const [vw, dur, p0, p1, vol] = spec;
+    if (!spec) return; const [vw, dur, p0, p1, vol0] = spec; const vv = Save.data.settings.voiceVol == null ? .5 : Save.data.settings.voiceVol; if (vv <= .01) return; const vol = vol0 * .5 * (vv / .5);
     this._vcool[f.side] = now + dur * .8;
     const ctx = this.ctx, t = now, fs = v.fem ? 1.17 : 1, pitch = v.p * (.94 + Math.random() * .12);
     const out = ctx.createGain(); out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(vol, t + .018); out.gain.setValueAtTime(vol, t + dur * .45); out.gain.exponentialRampToValueAtTime(.0001, t + dur);
@@ -2907,7 +2907,7 @@ Object.assign(Audio, {
       const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; if (this._arVoice) u.voice = this._arVoice;
       const v = f ? voiceOf(f) : { p: 130 };
       u.pitch = v.growl ? .2 : v.fem ? 1.35 : Math.max(.5, Math.min(1.2, v.p / 140));
-      u.rate = loud ? .95 : 1.15; u.volume = Math.min(1, s.sfx * (loud ? 1.1 : .95));
+      u.rate = loud ? .95 : 1.15; const vv = s.voiceVol == null ? .5 : s.voiceVol; if (vv <= .01) return; u.volume = Math.min(1, s.sfx * vv * 1.4);
       syn.cancel(); syn.speak(u);
     } catch (e) {}
   },
@@ -2939,7 +2939,7 @@ Object.assign(Audio, {
 // ---- hooks into the fighter ----
 (function () {
   const P = Fighter.prototype;
-  const sm = P.startMove; P.startMove = function (m, kind) { const r = sm.apply(this, arguments); try { Audio.weapon(this, kind); const ch = kind === 'heavy' || kind === 'airH' ? .9 : .45; if (Math.random() < ch) Audio.grunt(this, kind === 'heavy' || kind === 'airH' ? 'h' : 'l'); } catch (e) {} return r; };
+  const sm = P.startMove; P.startMove = function (m, kind) { const r = sm.apply(this, arguments); try { Audio.weapon(this, kind); if ((kind === 'heavy' || kind === 'airH') && Math.random() < .7) Audio.grunt(this, 'h'); } catch (e) {} return r; };
   const sp = P.special; P.special = function () { const r = sp.apply(this, arguments); try { Audio.grunt(this, 'sp'); Audio.say((this.c.sp ? this.c : CHAR[this.spId]).special[0], this); } catch (e) {} return r; };
   const ul = P.ultimate; P.ultimate = function () { const r = ul.apply(this, arguments); try { Audio.grunt(this, 'sp'); Audio.say((this.c.ul ? this.c : CHAR[this.ultId]).ult[0] + '!', this, true); } catch (e) {} return r; };
   const ss = P.setState; P.setState = function (s) { const prev = this.state; const r = ss.apply(this, arguments);
@@ -2948,10 +2948,10 @@ Object.assign(Audio, {
       if (s === 'down') { Audio.thud(); Audio.grunt(this, 'down'); }
       else if (s === 'ko') Audio.grunt(this, 'ko');
       else if (s === 'victory') { const line = voiceOf(this).win; setTimeout(() => Audio.say(line, this, true), 450); }
-      else if (s === 'jump' && Math.random() < .3) Audio.grunt(this, 'jump');
+      
     } catch (e) {} return r; };
   const hf = hitFighter; hitFighter = function (att, def, h) { const before = def.hp; const r = hf.apply(this, arguments);
-    try { if (r !== 'none' && r !== 'block' && r !== 'parry' && r !== 'countered' && def.hp < before) { Audio.impact(att, h.dmg >= 60 || h.knock); if (def.state === 'hit' && Math.random() < .55) Audio.grunt(def, 'hurt'); } } catch (e) {} return r; };
+    try { if (r !== 'none' && r !== 'block' && r !== 'parry' && r !== 'countered' && def.hp < before) { Audio.impact(att, h.dmg >= 60 || h.knock);  } } catch (e) {} return r; };
   if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { Audio._arVoice = undefined; }; }
 })();
 
@@ -3573,7 +3573,7 @@ const UI = {
       el.innerHTML = `<div class="who"><b>${who}</b><span>المستوى ${lv} • زي: ${SKIN_NAMES[p.skin]}</span></div>
         <div class="pv"></div>
         <div class="nm">${c.name} <span class="en" style="font-size:1cqw;color:#a99cc4">${c.en}</span></div><div class="tt">${c.title} — ${c.style}</div>
-        <div class="statbox">${[['الحياة', st.hp, '#3ee08a'], ['الهجوم', st.atk, '#ff5a6a'], ['الدفاع', st.def, '#3fb0ff'], ['السرعة', st.spd, '#ffd34d']].map(([n, v, col]) => `<div class="stat"><span>${n}</span><i style="--v:${v * 10}%;--c:${col}"></i></div>`).join('')}</div>
+        <div class="statbox">${[['الحيوية', st.hp, '#3ee08a'], ['الهجوم', st.atk, '#ff5a6a'], ['الدفاع', st.def, '#3fb0ff'], ['السرعة', st.spd, '#ffd34d']].map(([n, v, col]) => `<div class="stat"><span>${n}</span><i style="--v:${v * 10}%;--c:${col}"></i></div>`).join('')}</div>
         <div class="moves"><b>قوة:</b> ${c.strengths.join('، ')}<br><b>ضعف:</b> ${c.weaknesses.join('، ')}<br><b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${sp[0]}:</b> ${sp[1]}<br><b>خارقة – ${ul[0]}:</b> ${ul[1]}</div>
         <div class="ok">READY</div>`;
       el.classList.toggle('done', p.done);
@@ -3686,6 +3686,7 @@ const UI = {
     b.innerHTML = `
       <div class="set"><label for="sMusic">الموسيقى</label><input id="sMusic" type="range" min="0" max="1" step=".05" value="${s.music}"></div>
       <div class="set"><label for="sSfx">المؤثرات الصوتية</label><input id="sSfx" type="range" min="0" max="1" step=".05" value="${s.sfx}"></div>
+      <div class="set"><label for="sVoice">أصوات المقاتلين</label><input id="sVoice" type="range" min="0" max="1" step=".05" value="${s.voiceVol == null ? .5 : s.voiceVol}"></div>
       <div class="set"><span>عدد الجولات</span>${seg('rounds', [[1, 'جولة واحدة'], [3, 'أفضل 3'], [5, 'أفضل 5']])}</div>
       <div class="set"><span>وقت الجولة</span>${seg('timer', [[60, '60'], [99, '99'], [180, '180']])}</div>
       <div class="set"><span>صعوبة الكمبيوتر</span>${seg('cpu', [['easy', 'سهل'], ['normal', 'متوسط'], ['hard', 'صعب']])}</div>
@@ -3701,7 +3702,7 @@ const UI = {
       <div class="set"><span>التقدم المحفوظ</span><div><button class="btn small" id="sReset">مسح كل التقدم</button></div></div>`;
     $('sIntro').onclick = () => { Intro.play(true); }; $('sP1').value = s.p1Name; $('sP2').value = s.p2Name;
     $('sMusic').oninput = e => { s.music = +e.target.value; Audio.applyVolumes(); Save.write(); };
-    $('sSfx').oninput = e => { s.sfx = +e.target.value; Audio.applyVolumes(); Audio.sfx('hit'); Save.write(); };
+    $('sVoice').oninput = e => { s.voiceVol = +e.target.value; Save.write(); }; $('sVoice').onchange = () => { try { Audio.grunt({ id: 'akram', side: 9 }, 'h'); } catch (_) {} }; $('sSfx').oninput = e => { s.sfx = +e.target.value; Audio.applyVolumes(); Audio.sfx('hit'); Save.write(); };
     $('sP1').oninput = e => { s.p1Name = e.target.value || 'لاعب 1'; Save.write(); }; $('sP2').oninput = e => { s.p2Name = e.target.value || 'لاعب 2'; Save.write(); };
     b.querySelectorAll('.seg').forEach(g => g.querySelectorAll('button').forEach(btn => btn.onclick = () => { const k = g.dataset.key; let v = btn.dataset.v; v = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v; s[k] = v; Save.write(); Audio.sfx('menu');
       g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn)); }));
