@@ -275,13 +275,6 @@ body:has(#menu.on) #sndBtn{display:none}
 #select.keyart .pside .moves{display:none}
 #select.keyart .pside .ok{z-index:3;background:rgba(12,6,4,.45);font-size:2.4cqw;text-shadow:0 0 1cqw #ffb52e}
 
-#select.keyart .pside .tt{bottom:26.5%;inset-inline:8%;font-size:1.25cqw;font-weight:700;color:#ffe08a;background:rgba(12,6,4,.82);padding:.25cqw .6cqw;border-radius:.4cqw;box-shadow:0 0 0 .1cqw rgba(200,150,60,.5)}
-#select.keyart .pside .who{font-size:1.2cqw;font-weight:700;background:rgba(12,6,4,.82);padding:.2cqw .6cqw;border-radius:.4cqw;inset-inline:6%;width:fit-content}
-#select.keyart .pside.p2 .who{margin-inline-start:auto}
-#select.keyart .hint{font-size:1cqw;opacity:1;background:rgba(12,6,4,.8);padding:.3cqw .6cqw;border-radius:.4cqw;color:#f3e6c8;margin-top:.8cqw;text-align:center}
-@media (pointer:coarse){#select.keyart .hint{display:none}}
-#select.keyart .cell .tag{font-family:Lalezar,Cairo;font-size:.85cqw;padding:0 .3cqw}
-#select.keyart .stat{font-size:1.15cqw;font-weight:700}
 #selGo{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:3;font-family:Lalezar,Cairo;font-size:2.6cqw;color:#2a1405;padding:.5cqw 5cqw;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);box-shadow:0 0 0 .18cqw #5a3008,0 0 0 .4cqw #e8b24a,0 0 2cqw rgba(255,180,40,.7);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);animation:kglow2 1.6s ease-in-out infinite}
 #selGo:hover,#selGo:focus-visible{filter:brightness(1.15);outline:none}
 @keyframes kglow2{50%{filter:brightness(1.12)}}
@@ -3570,12 +3563,12 @@ const UI = {
     const s = this.sel;
     document.querySelectorAll('#grid .cell').forEach(c => { const i = +c.dataset.i; c.classList.toggle('c1', s.p[0].idx === i); c.classList.toggle('c2', !s.single && s.p[1].idx === i);
       c.querySelectorAll('.tag').forEach(t => t.remove());
-      if (s.p[0].idx === i) { const t = document.createElement('span'); t.className = 'tag t1'; t.textContent = 'لاعب 1'; c.appendChild(t); }
-      if (!s.single && s.p[1].idx === i) { const t = document.createElement('span'); t.className = 'tag t2'; t.textContent = s.simul ? 'لاعب 2' : 'الكمبيوتر'; c.appendChild(t); } });
+      if (s.p[0].idx === i) { const t = document.createElement('span'); t.className = 'tag t1'; t.textContent = 'P1'; c.appendChild(t); }
+      if (!s.single && s.p[1].idx === i) { const t = document.createElement('span'); t.className = 'tag t2'; t.textContent = s.simul ? 'P2' : 'CPU'; c.appendChild(t); } });
     for (let k = 0; k < 2; k++) {
       const el = $('ps' + k); if (s.single && k === 1) { el.innerHTML = '<div class="nm" style="margin:auto;text-align:center;font-size:2cqw;color:#a99cc4">المنافسون يُختارون عشوائيًا</div>'; continue; }
       const p = s.p[k], c = ROSTER[p.idx], lv = levelOf(Save.data.xp[c.id]); const st = c.stats;
-      const who = k === 0 ? (s.mode === 'watch' ? 'الكمبيوتر 1' : 'لاعب 1') : (s.simul ? 'لاعب 2' : 'الكمبيوتر');
+      const who = k === 0 ? (s.mode === 'watch' ? 'CPU 1' : 'P1') : (s.simul ? 'P2' : 'CPU');
       const sp = c.id === 'mirage' ? c.special : c.special, ul = c.ult;
       el.innerHTML = `<div class="who"><b>${who}</b><span>المستوى ${lv} • زي: ${SKIN_NAMES[p.skin]}</span></div>
         <div class="pv"></div>
