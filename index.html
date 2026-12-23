@@ -274,6 +274,14 @@ body:has(#menu.on) #sndBtn{display:none}
 #select.keyart .stat i{height:.75cqw;background:#2a1a12;box-shadow:inset 0 0 0 .08cqw #6a4a26}
 #select.keyart .pside .moves{display:none}
 #select.keyart .pside .ok{z-index:3;background:rgba(12,6,4,.45);font-size:2.4cqw;text-shadow:0 0 1cqw #ffb52e}
+
+#select.keyart .pside .tt{bottom:26.5%;inset-inline:8%;font-size:1.25cqw;font-weight:700;color:#ffe08a;background:rgba(12,6,4,.82);padding:.25cqw .6cqw;border-radius:.4cqw;box-shadow:0 0 0 .1cqw rgba(200,150,60,.5)}
+#select.keyart .pside .who{font-size:1.2cqw;font-weight:700;background:rgba(12,6,4,.82);padding:.2cqw .6cqw;border-radius:.4cqw;inset-inline:6%;width:fit-content}
+#select.keyart .pside.p2 .who{margin-inline-start:auto}
+#select.keyart .hint{font-size:1cqw;opacity:1;background:rgba(12,6,4,.8);padding:.3cqw .6cqw;border-radius:.4cqw;color:#f3e6c8;margin-top:.8cqw;text-align:center}
+@media (pointer:coarse){#select.keyart .hint{display:none}}
+#select.keyart .cell .tag{font-family:Lalezar,Cairo;font-size:.85cqw;padding:0 .3cqw}
+#select.keyart .stat{font-size:1.15cqw;font-weight:700}
 #selGo{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);z-index:3;font-family:Lalezar,Cairo;font-size:2.6cqw;color:#2a1405;padding:.5cqw 5cqw;border:0;cursor:pointer;background:linear-gradient(180deg,#ffe58a,#f0a820 60%,#c87a10);box-shadow:0 0 0 .18cqw #5a3008,0 0 0 .4cqw #e8b24a,0 0 2cqw rgba(255,180,40,.7);clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);animation:kglow2 1.6s ease-in-out infinite}
 #selGo:hover,#selGo:focus-visible{filter:brightness(1.15);outline:none}
 @keyframes kglow2{50%{filter:brightness(1.12)}}
@@ -360,6 +368,8 @@ body:has(#menu.on) #sndBtn{display:none}
 #touch[data-size=s]{--bu:7.2cqw;--js:15cqw}#touch[data-size=l]{--bu:10.2cqw;--js:21cqw}
 #touch[data-alpha=s]{--op:.5}#touch[data-alpha=l]{--op:1}
 #touch.on{display:block}
+#touch .joy,#touch .acts button{transition:opacity .25s,transform .06s,filter .06s}
+#touch.fadeJ .joy{opacity:calc(var(--op)*.35)}#touch.fadeA .acts button{opacity:calc(var(--op)*.35)}
 #touch .joy{position:absolute;left:4cqw;bottom:8cqw;width:var(--js);height:var(--js);border-radius:50%;pointer-events:auto;touch-action:none;opacity:var(--op);background:radial-gradient(circle,rgba(30,18,10,.25) 30%,rgba(20,10,6,.6));box-shadow:0 0 0 .22cqw rgba(232,178,74,.8),0 0 0 .45cqw rgba(20,10,6,.5),inset 0 0 1.6cqw rgba(0,0,0,.6)}
 #touch .joy .ar{position:absolute;font-size:calc(var(--js)*.1);color:rgba(255,230,170,.75);line-height:1;display:flex;flex-direction:column;align-items:center;font-weight:400;pointer-events:none}
 #touch .joy .ar small{font-family:Lalezar,Cairo;font-size:calc(var(--js)*.075);color:#ffe9b8}
@@ -553,10 +563,10 @@ table{width:100%;border-collapse:collapse;font-size:1.35cqw}th,td{padding:.4cqw 
 #results .stage .beam{position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 80%,transparent 0 10deg,rgba(255,211,77,.18) 10deg 20deg,transparent 20deg 40deg,rgba(255,211,77,.12) 40deg 50deg,transparent 50deg 80deg,rgba(255,211,77,.16) 80deg 90deg,transparent 90deg);animation:spin 12s linear infinite;z-index:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 #results .info{flex:1;display:flex;flex-direction:column;gap:1cqw}
-#results .big{font-family:"Press Start 2P";font-size:3.6cqw;color:var(--gold);text-shadow:.4cqw .4cqw 0 #6a2a10;animation:pulse .7s ease-in-out infinite alternate;transform-origin:center;text-align:center;white-space:nowrap}
+#results .big{font-family:Lalezar,Cairo;font-size:6cqw;line-height:1.1;color:var(--gold);text-shadow:.4cqw .4cqw 0 #6a2a10;animation:pulse .7s ease-in-out infinite alternate;transform-origin:center;text-align:center;white-space:nowrap}
 #results .vs2{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1cqw}
 #results .pl{padding:1cqw;direction:rtl}
-#results .pl .tag{font-family:"Press Start 2P";font-size:1.6cqw}
+#results .pl .tag{font-family:Lalezar,Cairo;font-size:2cqw}
 #results .pl .tag.v{color:var(--gold)}#results .pl .tag.d{color:#8a7aa8}
 #results .pl .n{font-family:Lalezar;font-size:2.3cqw;line-height:1.1}
 #results .pl .m{font-size:1.25cqw;color:#ddd3f0}
@@ -568,7 +578,7 @@ table{width:100%;border-collapse:collapse;font-size:1.35cqw}th,td{padding:.4cqw 
   <canvas id="confetti" width="960" height="540"></canvas>
   <div class="stage"><div class="beam"></div><div id="resHero"></div></div>
   <div class="info">
-    <div class="big en">VICTORY</div>
+    <div class="big">فوز!</div>
     <div class="ttl" id="resWinner" style="font-size:3.4cqw"></div>
     <div class="vs2"><div class="pl px" id="resP0"></div><div class="pl px" id="resP1"></div></div>
     <div class="score en" id="resScore"></div>
@@ -3416,7 +3426,7 @@ function drawHUD(ctx) {
     ctx.fillStyle = ec; ctx.fillRect(left ? ex : ex + ew * (1 - ep), ey, ew * ep, 16);
     ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(left ? ex : ex + ew * (1 - ep), ey, ew * ep, 4);
     ctx.fillStyle = '#ffd34d'; const sx = left ? ex + ew * .3 : ex + ew * .7; ctx.fillRect(sx - 1, ey - 4, 3, 24);
-    txt(ctx, full ? 'ULTIMATE READY!' : 'ENERGY', left ? ex : ex + ew, ey - 14, 9, full ? '#ffd34d' : '#9fd6ff', left ? 'left' : 'right');
+    txt(ctx, full ? 'الخارقة جاهزة!' : 'الطاقة', left ? ex : ex + ew, ey - 16, 17, full ? '#ffd34d' : '#9fd6ff', left ? 'left' : 'right', FONT_AR, '#120a1a', 5);
     // status chips
     const st = []; const S = f.status; if (S.burn) st.push(['حرق', '#ff7a1a']); if (S.freeze) st.push(['تجمّد', '#8fe3ff']); if (S.stun) st.push(['صعق', '#ffe25a']); if (S.slow) st.push(['بطء', '#e8c36a']); if (S.shield) st.push(['درع', '#ffd56a']);
     st.forEach((s, k) => txt(ctx, s[0], left ? x0 + 6 + k * 56 : x0 + bw - 6 - k * 56, by + 80, 16, s[1], left ? 'left' : 'right', FONT_AR, '#120a1a', 4));
@@ -3425,17 +3435,17 @@ function drawHUD(ctx) {
   const tx = Wd / 2; ctx.fillStyle = '#120a1a'; ctx.fillRect(tx - 46, 12, 92, 64); ctx.fillStyle = '#2a1e40'; ctx.fillRect(tx - 42, 16, 84, 56);
   const tt = G.timer === Infinity ? '∞' : String(Math.max(0, G.timer)).padStart(2, '0');
   txt(ctx, tt, tx, 46, 30, G.timer <= 10 && G.frame % 30 < 15 ? '#ff4a5a' : '#ffd34d');
-  txt(ctx, G.arena.en, tx, 90, 8, '#c8bfe0');
+  txt(ctx, G.arena.name.split(' – ')[0], tx, 92, 15, '#e8dcff', 'center', FONT_AR, '#120a1a', 5);
   // combo counter
   if (G.comboShow && G.comboShow.n >= 2) { const c = G.comboShow, left = c.side === 0, x = left ? 70 : Wd - 70, k = Math.min(1, c.t / 20);
-    ctx.globalAlpha = k; txt(ctx, c.n + ' HITS', x, 200, 22, '#ffd34d', left ? 'left' : 'right'); txt(ctx, c.dmg + ' DMG', x, 232, 10, '#ffffff', left ? 'left' : 'right'); ctx.globalAlpha = 1; }
+    ctx.globalAlpha = k; txt(ctx, c.n + ' ضربات', x, 200, 40, '#ffd34d', left ? 'left' : 'right', FONT_AR, '#120a1a', 7); txt(ctx, 'ضرر ' + c.dmg, x, 240, 22, '#ffffff', left ? 'left' : 'right', FONT_AR, '#120a1a', 5); ctx.globalAlpha = 1; }
   // banners
-  if (G.state === 'intro') { const t = G.stateT; if (t < 66) { const s = Math.min(1, t / 10); txt(ctx, 'ROUND ' + G.round, Wd / 2, 250, 44 * s, '#ffffff'); txt(ctx, 'الجولة ' + G.round, Wd / 2, 310, 34 * s, '#ffd34d', 'center', FONT_AR); }
-    else { const s = Math.min(1.2, (t - 66) / 8); txt(ctx, 'FIGHT!', Wd / 2, 270, 64 * s, '#ff4a5a'); txt(ctx, 'قاتل!', Wd / 2, 340, 40 * s, '#ffffff', 'center', FONT_AR); } }
+  if (G.state === 'intro') { const t = G.stateT; if (t < 66) { const s = Math.min(1, t / 10); txt(ctx, 'الجولة ' + G.round, Wd / 2, 270, 78 * s, '#ffd34d', 'center', FONT_AR, '#120a1a', 9); }
+    else { const s = Math.min(1.2, (t - 66) / 8); txt(ctx, 'قاتل!', Wd / 2, 280, 110 * s, '#ff4a5a', 'center', FONT_AR, '#120a1a', 10); } }
   if (G.state === 'ko' && G.stateT < 140) {
     const t = G.stateT, s = Math.min(1, t / 8) * (1 + Math.max(0, 6 - t) * .1);
-    if (G.koInfo && G.koInfo.timeout) txt(ctx, G.koInfo.draw ? 'DRAW' : 'TIME', Wd / 2, 260, 60 * s, '#ffd34d');
-    else { txt(ctx, 'K.O.', Wd / 2, 260, 90 * s, '#ff3a4a', 'center', FONT_EN, '#120a1a', 10); if (G.koInfo && G.koInfo.perfect) txt(ctx, 'PERFECT!', Wd / 2, 350, 30, '#ffd34d'); }
+    if (G.koInfo && G.koInfo.timeout) txt(ctx, G.koInfo.draw ? 'تعادل!' : 'انتهى الوقت!', Wd / 2, 260, 80 * s, '#ffd34d', 'center', FONT_AR, '#120a1a', 9);
+    else { txt(ctx, 'ضربة قاضية!', Wd / 2, 260, 96 * s, '#ff3a4a', 'center', FONT_AR, '#120a1a', 10); if (G.koInfo && G.koInfo.perfect) txt(ctx, 'جولة مثالية!', Wd / 2, 350, 40, '#ffd34d', 'center', FONT_AR, '#120a1a', 6); }
     if (t > 60 && G.koInfo && G.koInfo.winner) txt(ctx, G.koInfo.winner.c.name + ' تفوز بالجولة', Wd / 2, 410, 30, '#ffffff', 'center', FONT_AR);
   }
   if (G.eventBanner && G.eventBanner.t > 0) { G.eventBanner.t--; ctx.globalAlpha = Math.min(1, G.eventBanner.t / 20); ctx.fillStyle = 'rgba(18,10,26,.7)'; ctx.fillRect(Wd / 2 - 220, 120, 440, 44); txt(ctx, G.eventBanner.text, Wd / 2, 142, 24, '#ffd34d', 'center', FONT_AR, null); ctx.globalAlpha = 1; }
@@ -3453,13 +3463,13 @@ function drawCinematic(ctx) {
   ctx.fillStyle = rgba(f.look.glow, .4); const r = seeded(t * 7 + 1); for (let i = 0; i < 26; i++) { const y = (r() - .5) * bandH, x = ((r() * Wd * 2 + t * 60 * (left ? 1 : -1)) % (Wd * 2)) - Wd; ctx.fillRect(x, y, 80 + r() * 120, 2); }
   ctx.restore();
   ctx.save(); ctx.globalAlpha = out; const slide = (1 - k) * 300 * (left ? -1 : 1);
-  const pw = c.portrait.width, ph = c.portrait.height, px = left ? 40 + slide : Wd - 40 - pw + slide;
-  ctx.imageSmoothingEnabled = true; ctx.translate(px + (left ? 0 : pw), Hd / 2 - ph / 2 + 10); ctx.scale(left ? 1 : -1, 1); ctx.drawImage(c.portrait, 0, 0, pw, ph); ctx.restore();
+  const pti = typeof PT_IMG !== 'undefined' && PT_IMG[f.id] && PT_IMG[f.id].complete && PT_IMG[f.id].naturalWidth ? PT_IMG[f.id] : null; const src = pti || c.portrait; const ph = pti ? Hd * .78 : c.portrait.height, pw = pti ? ph * pti.naturalWidth / pti.naturalHeight : c.portrait.width, px = left ? 40 + slide : Wd - 40 - pw + slide;
+  ctx.imageSmoothingEnabled = true; ctx.translate(px + (left ? 0 : pw), Hd / 2 - ph / 2 + 10); ctx.scale(left ? 1 : -1, 1); ctx.drawImage(src, 0, 0, pw, ph); ctx.restore();
   ctx.globalAlpha = out;
   const tx = left ? Wd * .66 : Wd * .34;
-  txt(ctx, 'ULTIMATE', tx, Hd / 2 - 44, 16, f.look.glow);
+  txt(ctx, 'الضربة الخارقة', tx, Hd / 2 - 50, 26, f.look.glow, 'center', FONT_AR, '#120a1a', 5);
   txt(ctx, c.name, tx, Hd / 2 + 10, 54, '#ffffff', 'center', FONT_AR, '#120a1a', 8);
-  txt(ctx, CHAR[f.ultId].en + (f.id === 'mirage' ? ' (MIRAGE)' : ''), tx, Hd / 2 + 60, 12, '#c8bfe0');
+  txt(ctx, f.c.name + (f.id === 'mirage' ? ' (السراب)' : ''), tx, Hd / 2 + 66, 22, '#e8dcff', 'center', FONT_AR, '#120a1a', 5);
   ctx.globalAlpha = 1;
 }
 
@@ -3560,12 +3570,12 @@ const UI = {
     const s = this.sel;
     document.querySelectorAll('#grid .cell').forEach(c => { const i = +c.dataset.i; c.classList.toggle('c1', s.p[0].idx === i); c.classList.toggle('c2', !s.single && s.p[1].idx === i);
       c.querySelectorAll('.tag').forEach(t => t.remove());
-      if (s.p[0].idx === i) { const t = document.createElement('span'); t.className = 'tag t1'; t.textContent = 'P1'; c.appendChild(t); }
-      if (!s.single && s.p[1].idx === i) { const t = document.createElement('span'); t.className = 'tag t2'; t.textContent = s.simul ? 'P2' : 'CPU'; c.appendChild(t); } });
+      if (s.p[0].idx === i) { const t = document.createElement('span'); t.className = 'tag t1'; t.textContent = 'لاعب 1'; c.appendChild(t); }
+      if (!s.single && s.p[1].idx === i) { const t = document.createElement('span'); t.className = 'tag t2'; t.textContent = s.simul ? 'لاعب 2' : 'الكمبيوتر'; c.appendChild(t); } });
     for (let k = 0; k < 2; k++) {
       const el = $('ps' + k); if (s.single && k === 1) { el.innerHTML = '<div class="nm" style="margin:auto;text-align:center;font-size:2cqw;color:#a99cc4">المنافسون يُختارون عشوائيًا</div>'; continue; }
       const p = s.p[k], c = ROSTER[p.idx], lv = levelOf(Save.data.xp[c.id]); const st = c.stats;
-      const who = k === 0 ? (s.mode === 'watch' ? 'CPU 1' : 'P1') : (s.simul ? 'P2' : 'CPU');
+      const who = k === 0 ? (s.mode === 'watch' ? 'الكمبيوتر 1' : 'لاعب 1') : (s.simul ? 'لاعب 2' : 'الكمبيوتر');
       const sp = c.id === 'mirage' ? c.special : c.special, ul = c.ult;
       el.innerHTML = `<div class="who"><b>${who}</b><span>المستوى ${lv} • زي: ${SKIN_NAMES[p.skin]}</span></div>
         <div class="pv"></div>
@@ -3606,7 +3616,7 @@ const UI = {
     const a = ARENAS[this.arenaCur]; if (!a || this._aLast === a.id) return; this._aLast = a.id; const ok = arenaUnlocked(a);
     const A = $('abgA'), B = $('abgB'), show = this._aFlip ? A : B, hide = this._aFlip ? B : A; this._aFlip = !this._aFlip;
     show.style.backgroundImage = a.img && ok ? `url(assets/maps/${a.id}.webp)` : 'url(assets/panel_bg.webp)'; show.style.opacity = 1; hide.style.opacity = 0;
-    $('aName').textContent = ok ? a.name : 'ساحة سرّية'; $('aEn').textContent = ok ? (a.en || a.id.toUpperCase()) : 'LOCKED — اجمع 4 إنجازات';
+    $('aName').textContent = ok ? a.name : 'ساحة سرّية'; $('aEn').textContent = ok ? (a.name.split(' – ')[1] || '') : 'مقفلة — اجمع 4 إنجازات';
     const inf = $('aInfo'); inf.classList.remove('pop'); void inf.offsetWidth; inf.classList.add('pop'); },
   pickArena(id) { Audio.sfx('select'); this.pending.arena = id; this.openVS(this.pending); },
   // ---------- VS ----------
@@ -3650,13 +3660,13 @@ const UI = {
     const big = document.querySelector('#results .big');
     const humanSide = G.f.filter(f => f.ctrl === 'human');
     const youLost = set.mode !== 'vs' && humanSide.length === 1 && w.ctrl !== 'human';
-    big.textContent = youLost ? 'DEFEAT' : 'VICTORY'; big.style.color = youLost ? '#8a7aa8' : '';
+    big.textContent = youLost ? 'هزيمة' : 'فوز!'; big.style.color = youLost ? '#8a7aa8' : '';
     $('resWinner').innerHTML = `<span style="color:${w.look.glow}">${w.c.name}</span> تفوز! <span style="font-size:1.8cqw;color:#ddd3f0">(${w.pname})</span>`;
     const hero = $('resHero'); hero.innerHTML = ''; const im = true;
-    if (im) { hero.appendChild(artEl(w.id, w.skin, 'hero')); this.resHero = null; }
+    if (im) { if (PAINTED.has(w.id)) { const pi = new Image(); pi.src = 'assets/pt_' + w.id + '.webp'; pi.className = 'hero'; hero.appendChild(pi); } else hero.appendChild(artEl(w.id, w.skin, 'hero')); this.resHero = null; }
     else { const cv = document.createElement('canvas'); cv.className = 'hero'; cv.width = SPR_W * 3; cv.height = SPR_H * 3; hero.appendChild(cv); this.resHero = { cv, f: w }; }
     const pcard = (f, k) => { const win = f === w, g = gains.find(x => x[0] === f);
-      return `<div class="tag ${win ? 'v' : 'd'} en">${win ? 'VICTORY' : 'DEFEAT'}</div><div class="n">${f.pname}</div><div class="m">${f.c.name} • جولات: ${f.roundsWon}<br>أعلى كومبو: ${f.stats.maxCombo} • ضرر: ${Math.round(f.stats.dmg)} • خارقة: ${f.stats.ults}${g ? `<br>+${g[1]} خبرة • المستوى ${g[3]}${g[3] > g[2] ? ' ⬆' : ''}` : ''}</div>`; };
+      return `<div class="tag ${win ? 'v' : 'd'}">${win ? '🏆 الفائز' : 'الخاسر'}</div><div class="n">${f.pname}</div><div class="m">${f.c.name} • جولات: ${f.roundsWon}<br>أعلى كومبو: ${f.stats.maxCombo} • ضرر: ${Math.round(f.stats.dmg)} • خارقة: ${f.stats.ults}${g ? `<br>+${g[1]} خبرة • المستوى ${g[3]}${g[3] > g[2] ? ' ⬆' : ''}` : ''}</div>`; };
     $('resP0').innerHTML = pcard(G.f[0], 0); $('resP1').innerHTML = pcard(G.f[1], 1);
     $('resP0').style.boxShadow = `0 0 0 .25cqw #0c0714,0 0 0 .5cqw ${G.f[0] === w ? '#ffd34d' : '#3a2a5a'}`; $('resP1').style.boxShadow = `0 0 0 .25cqw #0c0714,0 0 0 .5cqw ${G.f[1] === w ? '#ffd34d' : '#3a2a5a'}`;
     $('resScore').textContent = `${res.score[0]} - ${res.score[1]}`;
@@ -4030,6 +4040,13 @@ function applyTouchCfg() { const t = $('touch'), s = Save.data.settings; if (!t)
 })();
 
 (function () { const g = $('aGo'); if (g) g.onclick = () => { const a = ARENAS[UI.arenaCur]; if (!a || !arenaUnlocked(a)) { Audio.sfx('back'); return; } UI.pickArena(a.id); }; })();
+
+const PT_IMG = {}; PAINTED.forEach(id => { const im = new Image(); im.src = 'assets/pt_' + id + '.webp'; PT_IMG[id] = im; });
+// fade the touch controls when a fighter walks behind them
+(function () { setInterval(() => { const tc = $('touch'); if (!tc || !tc.classList.contains('on') || !G.running || !G.f || !G.f[0]) return;
+  const camL = G.cam.x - W / 2; let L = false, Rr = false; const swap = tc.classList.contains('swap');
+  for (const f of G.f) { const fr = (f.x - camL) / W; if (fr < .27) L = true; if (fr > .66) Rr = true; }
+  const joyHid = swap ? Rr : L, actHid = swap ? L : Rr; tc.classList.toggle('fadeJ', joyHid); tc.classList.toggle('fadeA', actHid); }, 100); })();
 
 // ---- 10b_showcase.js ----
 // ---------- title / menu showcase: live arena + two fighters trading blows on the sides ----------
