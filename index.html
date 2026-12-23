@@ -37,6 +37,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <div id="safeProbe" style="position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)"></div>
+<style>
+#rotate{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 38%,#3a1f52,#0c0714 70%)}
+#rotate.on{display:flex}
+#rotate svg{width:min(46vw,210px);height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,190,60,.45))}
+#rotate .ph{transform-origin:60px 60px;animation:rotph 2.6s cubic-bezier(.6,0,.3,1) infinite}@keyframes rotph{0%,18%{transform:rotate(0)}52%,82%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate b{font-family:Lalezar,Cairo;font-weight:400;font-size:min(10vw,44px);line-height:1.2;background:linear-gradient(180deg,#fff3c0,#f0b030 60%,#c87408);-webkit-background-clip:text;background-clip:text;color:transparent}
+#rotate p{margin:-12px 0 0;font-size:17px;color:#e6dcfa;max-width:22em}
+#rotate button{min-height:44px;padding:6px 20px;border:0;background:none;color:#cbbfe6;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){#rotate .ph{transform:rotate(-90deg)}}
+</style>
+<div id="rotate" role="dialog" aria-labelledby="rotT"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="ph"><rect x="34" y="12" width="52" height="96" rx="9" fill="#1b1230" stroke="#ffd34d" stroke-width="4"/><rect x="40" y="22" width="40" height="74" rx="2" fill="#5a2a8a"/><path d="M47 49 H73 L60 71 Z" fill="#ffd34d" stroke="#ffd34d" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="102" r="2.500" fill="#ffd34d"/></g></svg>
+<b id="rotT">لف جوالك للعرض</b><p>اللعبة تصير أكبر وتعبّي الشاشة كاملة</p><button id="rotSkip">ألعب بالطول</button></div>
 <div id="wrap">
 <style>#sndBtn{position:absolute;top:1cqw;left:calc(1cqw - var(--side) + var(--sal)*.4);z-index:50;width:3.4cqw;height:3.4cqw;font-size:1.8cqw;line-height:1;border:0;background:rgba(20,12,36,.75);box-shadow:0 0 0 .15cqw #5a4590;cursor:pointer;padding:0}
 #sndBtn.off{animation:sndp 1s ease-in-out infinite;box-shadow:0 0 0 .2cqw #ffd34d}@keyframes sndp{50%{transform:scale(1.12)}}</style>
@@ -3176,6 +3188,13 @@ function layout() {
     if (typeof G !== 'undefined' && G.f) { for (const f of G.f) f.x = clamp(f.x, 14, STAGE_W - 14); G.cam.x = clamp(G.cam.x, W / 2, STAGE_W - W / 2); } }
   const cs = getComputedStyle($('safeProbe')), out = (vw - gw) / 2, k = SW / gw; SAFE_L = Math.max(0, (parseFloat(cs.paddingLeft) || 0) - out) * k; SAFE_R = Math.max(0, (parseFloat(cs.paddingRight) || 0) - out) * k;
 }
+// phones held upright: ask to turn the phone, and pause a running fight
+const Rotate = { skip: false, wait: null,
+  upright() { return !this.skip && matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth; },
+  check() { const up = this.upright(); $('rotate').classList.toggle('on', up);
+    if (up) { if (typeof UI !== 'undefined' && UI.cur === 'hud') UI.pause(); } else if (this.wait) { const f = this.wait; this.wait = null; f(); } } };
+$('rotSkip').onclick = () => { Rotate.skip = true; Rotate.check(); };
+addEventListener('resize', () => Rotate.check()); addEventListener('orientationchange', () => setTimeout(() => Rotate.check(), 300));
 addEventListener('resize', layout); addEventListener('orientationchange', () => { layout(); setTimeout(layout, 300); });
 
 const G = {
@@ -3203,7 +3222,7 @@ function startMatch(setup) {
   Save.data.stats.arenasPlayed[setup.arena] = 1; Save.write();
   Audio.play(G.arena.music);
   startRound();
-  G.running = true; G.paused = false; UI.show('hud');
+  G.running = true; G.paused = false; UI.show('hud'); Rotate.check();
 }
 function startRound() {
   G.ents = []; G.slashes = []; G.bolts = []; G.timers = []; G.parts.list = []; G.weather = null; G.tintScreen = null; G.cine = null; G.timeStop = 0; G.pendingHit = null;
@@ -4279,7 +4298,8 @@ const Intro = {
 (function () {
   const sk = $('iskip'); if (sk) sk.onclick = e => { e.stopPropagation(); Intro.end(); };
   addEventListener('keydown', e => { if (Intro.on && (e.code === 'Escape' || e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); e.stopImmediatePropagation(); Intro.end(); } }, true);
-  Intro.play(false);
+  if (Rotate.upright()) Rotate.wait = () => Intro.play(false); else Intro.play(false); // the intro waits until the phone is turned
+  Rotate.check();
 })();
 
 // ---- 11_story.js ----
