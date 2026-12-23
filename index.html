@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ساحة الأساطير – Legends Arena</title>
 <meta name="claude:search" content="A complete pixel-art 2D fighting game playable in the browser, with 13 fighters plus a secret one, each with unique moves, specials and cinematic ultimates. Players pick fighters and world-landmark arenas such as Paris, the Pyramids, Tokyo, Dubai and London, then fight versus a friend or the computer, in tournaments or training. Arcade fighting game in Arabic with chiptune music, combos, progression and achievements.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,6 +10,8 @@
 <style>
 :root{color-scheme:dark;--bg:#0c0714;--ink:#f4eefc;--panel:#1b1230;--line:#3a2a5a;--gold:#ffd34d;--red:#ff4a5a;--blue:#3fb0ff;--muted:#a99cc4}
 *{box-sizing:border-box;min-width:0}
+*{touch-action:pan-x pan-y}input[type=range]{touch-action:pan-y}#game,#hud,#hud *,#storyScene,#storyScene *{touch-action:none}
+@media (pointer:coarse){input[type=text]{font-size:max(16px,1.4cqw)!important}}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Cairo,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 #wrap{position:fixed;inset:0;margin:auto;width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));container-type:size;background:#000}
 #game{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -158,14 +160,14 @@ body::before{content:'';position:fixed;inset:-6%;background:url(assets/title.web
 .kmenu .hs.big{animation:kglow 1.6s ease-in-out infinite}
 @keyframes kglow{50%{box-shadow:0 0 1.6cqw .3cqw rgba(255,90,40,.7)}}
 .kmenu .klinks{position:absolute;left:0;right:0;bottom:1.2%;display:flex;justify-content:center;gap:1.2cqw;direction:rtl}
-.kmenu .klinks .gap{width:9cqw}
+.kmenu .klinks .gap{width:9cqw}.kmenu .klinks .ks{flex:1;display:flex;gap:1.2cqw}.kmenu .klinks .ks.e{justify-content:flex-end}
 .kmenu .kl{font-family:Lalezar,Cairo,sans-serif;font-size:1.2cqw;color:#ffe2a0;background:rgba(15,8,22,.55);border:0;padding:.15cqw 1cqw;border-radius:.4cqw;box-shadow:0 0 0 .1cqw rgba(255,200,100,.4);cursor:pointer;text-shadow:.1cqw .1cqw 0 #000}
 .kmenu .kl:hover,.kmenu .kl:focus-visible{background:var(--gold);color:#1a0f08;outline:none}
 .kmenu .sndx{position:absolute;left:7.6%;top:3%;width:2.4%;height:4.2%;pointer-events:none;display:none;background:linear-gradient(45deg,transparent 44%,#ff4a5a 44%,#ff4a5a 56%,transparent 56%)}
 .kmenu .sndx.on{display:block}
 body:has(#menu.on) #sndBtn{display:none}
 </style>
-<section id="menu" class="scr keyart"><div class="kmenu"><button class="hs big" style="left:1.1%;top:39.5%;width:16.8%;height:8.1%" data-act="go:cpu" aria-label="ابدأ اللعب"></button><button class="hs" style="left:2.3%;top:49.1%;width:14.6%;height:5.6%" data-act="go:tourney" aria-label="طور القصة"></button><button class="hs" style="left:2.3%;top:56.1%;width:14.6%;height:5.6%" data-act="go:vs" aria-label="اللعب الجماعي"></button><button class="hs" style="left:2.3%;top:63.1%;width:14.6%;height:5.6%" data-act="go:collection" aria-label="المتجر"></button><button class="hs" style="left:2.3%;top:70.1%;width:14.6%;height:5.6%" data-act="go:achievements" aria-label="الإنجازات"></button><button class="hs" style="left:2.3%;top:77.2%;width:14.6%;height:5.6%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs" style="left:2.3%;top:84.2%;width:14.6%;height:5.8%" data-act="exit" aria-label="خروج"></button><button class="hs" style="left:78.3%;top:76.3%;width:20.2%;height:17.2%" data-act="daily" aria-label="معركة الأساطير"></button><button class="hs rnd" style="left:3.2%;top:2.4%;width:3%;height:5.4%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs rnd" style="left:7.3%;top:2.4%;width:3%;height:5.4%" data-act="snd" aria-label="الصوت"></button><div class="klinks"><button class="kl" data-act="go:training">التدريب</button><button class="kl" data-act="go:watch">مشاهدة</button><span class="gap"></span><button class="kl" data-act="go:history">السجل</button><button class="kl" data-act="go:howto">طريقة اللعب</button></div><span class="sndx" id="sndX"></span><div class="kprof"><span class="pn" id="profName"></span><span class="pl" id="profLv"></span><span class="pb"><i id="profBar"></i></span><img class="pa" id="profAv" alt=""></div></div>
+<section id="menu" class="scr keyart"><div class="kmenu"><button class="hs big" style="left:1.1%;top:39.5%;width:16.8%;height:8.1%" data-act="go:cpu" aria-label="ابدأ اللعب"></button><button class="hs" style="left:2.3%;top:49.1%;width:14.6%;height:5.6%" data-act="go:story" aria-label="طور القصة"></button><button class="hs" style="left:2.3%;top:56.1%;width:14.6%;height:5.6%" data-act="go:vs" aria-label="اللعب الجماعي"></button><button class="hs" style="left:2.3%;top:63.1%;width:14.6%;height:5.6%" data-act="go:collection" aria-label="المتجر"></button><button class="hs" style="left:2.3%;top:70.1%;width:14.6%;height:5.6%" data-act="go:achievements" aria-label="الإنجازات"></button><button class="hs" style="left:2.3%;top:77.2%;width:14.6%;height:5.6%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs" style="left:2.3%;top:84.2%;width:14.6%;height:5.8%" data-act="exit" aria-label="خروج"></button><button class="hs" style="left:78.3%;top:76.3%;width:20.2%;height:17.2%" data-act="daily" aria-label="معركة الأساطير"></button><button class="hs rnd" style="left:3.2%;top:2.4%;width:3%;height:5.4%" data-act="go:settings" aria-label="الإعدادات"></button><button class="hs rnd" style="left:7.3%;top:2.4%;width:3%;height:5.4%" data-act="snd" aria-label="الصوت"></button><div class="klinks"><span class="ks e"><button class="kl" data-act="go:tourney">البطولة</button><button class="kl" data-act="go:training">التدريب</button><button class="kl" data-act="go:watch">مشاهدة</button></span><span class="gap"></span><span class="ks"><button class="kl" data-act="go:history">السجل</button><button class="kl" data-act="go:howto">طريقة اللعب</button></span></div><span class="sndx" id="sndX"></span><div class="kprof"><span class="pn" id="profName"></span><span class="pl" id="profLv"></span><span class="pb"><i id="profBar"></i></span><img class="pa" id="profAv" alt=""></div></div>
   <div class="mtop">
     <div class="card px" id="dailyCard"><h3>التحدي اليومي</h3><p id="dailyText"></p><div style="margin-top:.5cqw"><button class="btn small" id="dailyBtn">ابدأ التحدي</button></div></div>
     <div class="lw small">
@@ -184,6 +186,7 @@ body:has(#menu.on) #sndBtn{display:none}
     <div class="r1">
       <button class="btn" data-go="cpu">ضد الكمبيوتر</button>
       <button class="btn" data-go="vs">لاعب ضد لاعب</button>
+      <button class="btn" data-go="story">طور القصة</button>
       <button class="btn" data-go="tourney">البطولة</button>
       <button class="btn" data-go="training">التدريب</button>
     </div>
@@ -548,6 +551,48 @@ table{width:100%;border-collapse:collapse;font-size:1.35cqw}th,td{padding:.4cqw 
   <div class="tbr" id="tBr"></div><div class="row end"><button class="btn" id="tStart">اختيار المقاتل</button></div>
 </div></section>
 
+<!-- Story mode -->
+<style>
+#story .panel{width:78cqw}#story .row.end{margin-top:.4cqw}
+#story .sh{display:flex;align-items:center;gap:1.2cqw;margin:.4cqw 0}
+#story .sh img{width:4.6cqw;height:4.6cqw;object-fit:cover;object-position:50% 15%;box-shadow:0 0 0 .16cqw #c8963c,0 0 1.4cqw rgba(255,180,60,.5)}
+#story .sh b{display:block;font-family:Lalezar,Cairo;font-weight:400;font-size:2.6cqw;line-height:1.1;color:#ffe9b8}#story .sh small{font-size:1.4cqw;color:#cdbb95}
+#stMap{display:grid;grid-template-columns:repeat(8,1fr);gap:.8cqw;margin:.6cqw 0}
+#stMap .sc{text-align:center;padding:.5cqw .3cqw;background:rgba(40,24,14,.75);box-shadow:inset 0 0 0 .1cqw rgba(200,150,60,.4)}
+#stMap img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;display:block}
+#stMap b{display:block;font-family:Lalezar,Cairo;font-weight:400;font-size:1.6cqw;color:#ffe9b8}#stMap small{display:block;font-size:1cqw;color:#cdbb95;white-space:nowrap}
+#stMap .l img{filter:brightness(0) opacity(.75)}#stMap .w img{filter:saturate(.35) brightness(.75)}#stMap .w small{color:#7de0a0}
+#stMap .c{box-shadow:inset 0 0 0 .2cqw #ffd34d,0 0 1.6cqw rgba(255,190,60,.65)}
+#stDone{font-size:1.3cqw;color:#cdbb95;margin-inline-end:auto}
+#storyScene{background:#050208;overflow:hidden;cursor:pointer}
+#ssBg{position:absolute;inset:-3%;background-size:cover;background-position:center;filter:brightness(.62) saturate(1.1)}
+#ssBg.pan{animation:sspan 26s ease-out forwards}@keyframes sspan{from{transform:scale(1.02) translateX(-1.4%)}to{transform:scale(1.14) translateX(1.4%)}}
+#storyScene::before,#storyScene::after{content:'';position:absolute;left:0;right:0;height:6.5%;background:#050208;z-index:4}#storyScene::before{top:0}#storyScene::after{bottom:0}
+#storyScene .sp{position:absolute;bottom:4%;height:82%;width:46%;display:flex;align-items:flex-end;opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.3,1.1),filter .3s;filter:brightness(.5)}
+#storyScene .sp img{height:100%;max-width:100%;object-fit:contain;object-position:bottom}
+#storyScene .sp.l{left:2%;justify-content:flex-start;transform:translateX(-14cqw)}#storyScene .sp.r{right:2%;justify-content:flex-end;transform:translateX(14cqw)}
+#storyScene .sp.r img{transform:scaleX(-1)}
+#storyScene .sp.in{opacity:1;transform:none}#storyScene .sp.talk{filter:drop-shadow(0 0 1.6cqw var(--g))}
+#storyScene .sp.beat.in{transform:translateY(5cqw)}
+#storyScene.end .sp.l{left:27%;justify-content:center}
+#ssBox{position:absolute;left:9%;right:9%;bottom:8.5%;min-height:21%;z-index:5;direction:rtl;padding:1.5cqw 2.6cqw 1.6cqw;background:linear-gradient(180deg,rgba(28,16,12,.94),rgba(10,6,8,.96));box-shadow:0 0 0 .14cqw #c8963c,0 0 0 .34cqw #160a06,0 0 2.4cqw rgba(0,0,0,.7);opacity:0;transition:opacity .25s}
+#ssBox.on{opacity:1}#ssBox.nar{text-align:center;display:grid;place-items:center}
+#ssName{font-family:Lalezar,Cairo;font-size:2.7cqw;line-height:1.1;color:var(--g);text-shadow:0 .15cqw 0 #000}#ssBox.nar #ssName{display:none}
+#ssText{font-size:2.3cqw;font-weight:700;line-height:1.6;color:#fff6e0;min-height:1.6em}#ssBox.nar #ssText{color:#ffe2a0}
+#ssBox i{position:absolute;left:1.6cqw;bottom:.7cqw;font-style:normal;font-size:1.6cqw;color:#ffd34d;opacity:0}#ssBox.full i{opacity:1;animation:ssb .8s ease-in-out infinite alternate}@keyframes ssb{to{transform:translateY(.4cqw)}}
+#ssCard{position:absolute;inset:0;z-index:6;display:grid;place-content:center;text-align:center;background:rgba(5,2,8,.6);opacity:0;pointer-events:none;transition:opacity .4s;direction:rtl}
+#ssCard.on{opacity:1}#ssCard b{font-family:Lalezar,Cairo;font-weight:400;font-size:8cqw;line-height:1.15;background:linear-gradient(180deg,#fff3c0,#f0b030 60%,#b8660c);-webkit-background-clip:text;background-clip:text;color:transparent}#ssCard small{font-size:2.6cqw;font-weight:700;color:#ffe9b8;text-shadow:0 0 1cqw #000}
+#ssSkip{position:absolute;top:8.5%;left:2.5%;z-index:7;font-family:Lalezar,Cairo;font-size:1.7cqw;min-height:44px;padding:.2cqw 1.6cqw;border:0;color:#ffe9b8;background:rgba(20,10,6,.8);box-shadow:0 0 0 .14cqw #c8963c;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#ssBg.pan,#ssBox.full i{animation:none}}
+</style>
+<section id="story" class="scr dim themed"><div class="panel px">
+  <div class="row" style="justify-content:space-between"><h2>طور القصة</h2><button class="btn small" data-back>رجوع</button></div>
+  <div class="sh" id="stHero"></div><div id="stMap"></div>
+  <div class="row end"><span id="stDone"></span><button class="btn small" id="stNew">قصة جديدة</button><button class="btn" id="stGo">متابعة القصة</button></div>
+</div></section>
+<section id="storyScene" class="scr"><div id="ssBg"></div><div class="sp l" id="ssL"></div><div class="sp r" id="ssR"></div>
+  <div id="ssBox"><div id="ssName"></div><div id="ssText"></div><i>▼</i></div><div id="ssCard"></div><button id="ssSkip">تخطّي ⏭</button></section>
+
 <!-- Results -->
 <style>
 #results{background:radial-gradient(ellipse at 30% 50%,#3a2a10,#0c0714 70%);align-items:center;padding:2cqw 3cqw;gap:2cqw}
@@ -631,9 +676,9 @@ const Save = {
   data: null,
   defaults() {
     return {
-      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 99, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false, voices: true, voiceVol: .5 },
+      settings: { music: 0.55, sfx: 0.8, rounds: 3, timer: 90, cpu: 'normal', shake: true, dmgNums: true, p1Name: 'لاعب 1', p2Name: 'لاعب 2', tSize: 'm', tAlpha: 'm', tSwap: false, voices: true, voiceVol: .5 },
       xp: {}, skin: {}, history: [], achievements: {}, stats: { wins: 0, matches: 0, ultKOs: 0, perfects: 0, parries: 0, maxCombo: 0, arenasPlayed: {}, charsWon: {}, hardWins: 0, tourneyWins: 0 },
-      daily: { date: '', done: false }, portraits: {}
+      daily: { date: '', done: false }, portraits: {}, story: { hero: null, skin: 0, ch: 0, phase: 'intro', done: {} }
     };
   },
   load() {
@@ -644,6 +689,7 @@ const Save = {
     for (const k in def) if (d[k] === undefined) d[k] = def[k];
     for (const k in def.settings) if (d.settings[k] === undefined) d.settings[k] = def.settings[k];
     for (const k in def.stats) if (d.stats[k] === undefined) d.stats[k] = def.stats[k];
+    if (![30, 60, 90, 120].includes(d.settings.timer)) d.settings.timer = d.settings.timer > 99 ? 120 : 90; // old choices: 99 -> 90, 180 -> 120
     this.data = d;
   },
   write() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data)); } catch (e) { /* storage unavailable or full */ } }
@@ -3526,9 +3572,9 @@ const UI = {
     // mode: cpu | vs | training | watch | tourney | daily
     const sel = this.sel = { mode, p: [{ idx: 0, skin: 0, done: false }, { idx: 1, skin: 0, done: false }], turn: 0 };
     const twoHumans = mode === 'vs' || (mode === 'tourney' && this.tcfg && this.tcfg.p2);
-    sel.simul = twoHumans; sel.single = mode === 'tourney' && !twoHumans;
+    sel.simul = twoHumans; sel.single = mode === 'story' || (mode === 'tourney' && !twoHumans);
     const lastP = Save.data.lastPick || {}; if (lastP[0] !== undefined) sel.p[0].idx = lastP[0]; if (lastP[1] !== undefined) sel.p[1].idx = lastP[1];
-    $('selTitle').textContent = { cpu: 'لاعب ضد الكمبيوتر', vs: 'لاعب ضد لاعب', training: 'التدريب', watch: 'كمبيوتر ضد كمبيوتر', tourney: 'البطولة' }[mode] || 'اختر مقاتلك';
+    $('selTitle').textContent = { cpu: 'لاعب ضد الكمبيوتر', vs: 'لاعب ضد لاعب', training: 'التدريب', watch: 'كمبيوتر ضد كمبيوتر', tourney: 'البطولة', story: 'اختر بطل قصتك' }[mode] || 'اختر مقاتلك';
     $('selHint').innerHTML = twoHumans ? `لاعب 1: <span class="kbd">WASD</span> تحريك <span class="kbd">F</span> تأكيد <span class="kbd">H</span> زيّ <span class="kbd">G</span> إلغاء &nbsp; لاعب 2: <span class="kbd">الأسهم</span> <span class="kbd">K</span> تأكيد <span class="kbd">O</span> زيّ <span class="kbd">L</span> إلغاء`
       : `<span class="kbd">WASD/الأسهم</span> تحريك <span class="kbd">F/Enter</span> تأكيد <span class="kbd">H</span> تغيير الزي <span class="kbd">G/Esc</span> رجوع — أو اضغط بالفأرة. ${sel.single ? '' : 'اختر مقاتلك ثم الخصم.'}`;
     const g = $('grid'); g.innerHTML = '';
@@ -3566,7 +3612,7 @@ const UI = {
       if (s.p[0].idx === i) { const t = document.createElement('span'); t.className = 'tag t1'; t.textContent = 'P1'; c.appendChild(t); }
       if (!s.single && s.p[1].idx === i) { const t = document.createElement('span'); t.className = 'tag t2'; t.textContent = s.simul ? 'P2' : 'CPU'; c.appendChild(t); } });
     for (let k = 0; k < 2; k++) {
-      const el = $('ps' + k); if (s.single && k === 1) { el.innerHTML = '<div class="nm" style="margin:auto;text-align:center;font-size:2cqw;color:#a99cc4">المنافسون يُختارون عشوائيًا</div>'; continue; }
+      const el = $('ps' + k); if (s.single && k === 1) { el.innerHTML = '<div class="nm" style="margin:auto;text-align:center;font-size:2cqw;color:#a99cc4">' + (s.mode === 'story' ? 'خصومك ينتظرونك في القصة' : 'المنافسون يُختارون عشوائيًا') + '</div>'; continue; }
       const p = s.p[k], c = ROSTER[p.idx], lv = levelOf(Save.data.xp[c.id]); const st = c.stats;
       const who = k === 0 ? (s.mode === 'watch' ? 'CPU 1' : 'P1') : (s.simul ? 'P2' : 'CPU');
       const sp = c.id === 'mirage' ? c.special : c.special, ul = c.ult;
@@ -3586,6 +3632,7 @@ const UI = {
     const set = Save.data.settings;
     const pl = (k, id, human, level) => ({ char: id, skin: s.p[k].skin, human, name: human ? (k === 0 ? set.p1Name : set.p2Name) : 'الكمبيوتر', level: level || set.cpu, aura: levelOf(Save.data.xp[id]) >= 8 });
     if (s.mode === 'tourney') { startTourney(a, s.p[0].skin, s.simul ? { char: b, skin: s.p[1].skin } : null); return; }
+    if (s.mode === 'story') { this.prev = ['menu']; Story.begin(a, s.p[0].skin); return; }
     let players;
     if (s.mode === 'vs') players = [pl(0, a, true), pl(1, b, true)];
     else if (s.mode === 'watch') players = [pl(0, a, false), pl(1, b, false)];
@@ -3614,6 +3661,7 @@ const UI = {
   pickArena(id) { Audio.sfx('select'); this.pending.arena = id; this.openVS(this.pending); },
   // ---------- VS ----------
   openVS(setup) {
+    this.lastSetup = setup; // tapping the VS screen starts lastSetup, so it must be this match
     const side = (el, p) => { el.innerHTML = ''; const node = artEl(p.char, p.skin, 'vsart'); const src = (ART[artId(p.char)] || {}).src || 1;
       if (!customPortrait(p.char) && ((el.id === 'vsR' && src === 1) || (el.id === 'vsL' && src === -1))) node.style.transform = 'scaleX(-1)'; el.style.setProperty('--g', CHAR[p.char].look.glow); el.appendChild(node);
       el.insertAdjacentHTML('beforeend', `<div class="nm">${CHAR[p.char].name}</div><div class="pl">${p.name} • ${CHAR[p.char].title}</div>`); };
@@ -3640,6 +3688,7 @@ const UI = {
       if (after > before) { setTimeout(() => this.toast(`${f.c.name} وصلت للمستوى ${after}!`), 900); if (SKIN_LEVEL.includes(after)) setTimeout(() => this.toast('زيّ جديد مفتوح: ' + SKIN_NAMES[SKIN_LEVEL.indexOf(after)]), 1600); } }
     // daily
     if (set.mode === 'daily' && !(Save.data.daily.date === todayStr() && Save.data.daily.done)) { const d = daily(); if (d.check(res, w)) { Save.data.daily = { date: todayStr(), done: true }; s.dailyDone = true; Save.data.xp[d.char] = (Save.data.xp[d.char] || 0) + 300; setTimeout(() => this.toast('أكملت التحدي اليومي! +300 خبرة'), 600); } }
+    if (set.mode === 'story' && humanWon) Story.won();
     // history
     Save.data.history.unshift({ d: Date.now(), mode: set.mode, arena: set.arena, p: G.f.map(f => ({ n: f.pname, c: f.id, h: f.ctrl === 'human' })), w: w.side, sc: res.score, dur: res.dur });
     Save.data.history = Save.data.history.slice(0, 40);
@@ -3667,6 +3716,10 @@ const UI = {
     const btns = $('resBtns'); btns.innerHTML = '';
     const add = (t, fn) => { const b = document.createElement('button'); b.className = 'btn small'; b.textContent = t; b.onclick = () => { Audio.sfx('select'); fn(); }; btns.appendChild(b); return b; };
     if (set.mode === 'tourney') add('متابعة البطولة', () => tourneyAfter(res));
+    else if (set.mode === 'story') {
+      if (youLost) add('إعادة المحاولة', () => this.openVS(this.lastSetup)); else add('متابعة القصة', () => Story.resume());
+      add('القائمة الرئيسية', () => { this.prev = []; this.toMenu(); });
+    }
     else {
       add('إعادة المباراة', () => { this.openVS(this.lastSetup); });
       add('تغيير المقاتل', () => { this.prev = ['menu']; this.openSelect(set.mode === 'daily' ? 'cpu' : set.mode); });
@@ -3686,9 +3739,9 @@ const UI = {
     b.innerHTML = `
       <div class="set"><label for="sMusic">الموسيقى</label><input id="sMusic" type="range" min="0" max="1" step=".05" value="${s.music}"></div>
       <div class="set"><label for="sSfx">المؤثرات الصوتية</label><input id="sSfx" type="range" min="0" max="1" step=".05" value="${s.sfx}"></div>
-      <div class="set"><label for="sVoice">أصوات المقاتلين</label><input id="sVoice" type="range" min="0" max="1" step=".05" value="${s.voiceVol == null ? .5 : s.voiceVol}"></div>
+      <div class="set"><label for="sVoice">مستوى أصوات المقاتلين</label><input id="sVoice" type="range" min="0" max="1" step=".05" value="${s.voiceVol == null ? .5 : s.voiceVol}"></div>
       <div class="set"><span>عدد الجولات</span>${seg('rounds', [[1, 'جولة واحدة'], [3, 'أفضل 3'], [5, 'أفضل 5']])}</div>
-      <div class="set"><span>وقت الجولة</span>${seg('timer', [[60, '60'], [99, '99'], [180, '180']])}</div>
+      <div class="set"><span>وقت الجولة</span>${seg('timer', [[30, '30'], [60, '60'], [90, '90'], [120, '120']])}</div>
       <div class="set"><span>صعوبة الكمبيوتر</span>${seg('cpu', [['easy', 'سهل'], ['normal', 'متوسط'], ['hard', 'صعب']])}</div>
       <div class="set"><span>اهتزاز الشاشة</span>${seg('shake', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
       <div class="set"><span>أرقام الضرر</span>${seg('dmgNums', [[true, 'تشغيل'], [false, 'إيقاف']])}</div>
@@ -3760,7 +3813,7 @@ const UI = {
   },
   openHistory() {
     const h = Save.data.history; const s = Save.data.stats;
-    const modeN = { cpu: 'ضد الكمبيوتر', vs: 'لاعب ضد لاعب', tourney: 'بطولة', daily: 'تحدٍ يومي', watch: 'مشاهدة', training: 'تدريب' };
+    const modeN = { cpu: 'ضد الكمبيوتر', vs: 'لاعب ضد لاعب', tourney: 'بطولة', daily: 'تحدٍ يومي', watch: 'مشاهدة', training: 'تدريب', story: 'قصة' };
     $('histBody').innerHTML = `<div class="row" style="margin-bottom:1cqw"><span class="chip">مباريات: ${s.matches}</span><span class="chip">انتصارات: ${s.wins}</span><span class="chip">نسبة الفوز: ${s.matches ? Math.round(s.wins / s.matches * 100) : 0}%</span><span class="chip">بطولات: ${s.tourneyWins}</span></div>`
       + (h.length ? `<table><tr><th>التاريخ</th><th>النمط</th><th>اللاعب 1</th><th>اللاعب 2</th><th>النتيجة</th><th>الفائز</th><th>الساحة</th><th>المدة</th></tr>${h.map(m => { const d = new Date(m.d);
         return `<tr><td>${d.getDate()}/${d.getMonth() + 1} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</td><td>${modeN[m.mode] || m.mode}</td><td>${esc(m.p[0].n)} (${CHAR[m.p[0].c].name})</td><td>${esc(m.p[1].n)} (${CHAR[m.p[1].c].name})</td><td class="en" style="font-size:1cqw">${m.sc[0]}-${m.sc[1]}</td><td>${esc(m.p[m.w].n)}</td><td>${ARENA[m.arena] ? ARENA[m.arena].name : ''}</td><td>${Math.floor(m.dur / 60)}:${String(m.dur % 60).padStart(2, '0')}</td></tr>`; }).join('')}</table>`
@@ -3769,7 +3822,7 @@ const UI = {
   },
   // ---------- per-frame (menus) ----------
   tick(ts) {
-    if (!G.running && ['title', 'menu', 'settings', 'howto', 'collection', 'achievements', 'history', 'tsetup', 'tourney'].includes(this.cur)) { if (this.cur !== 'title' && this.cur !== 'menu') { drawMenuBg(); if (artReady) drawShowcase(); } }
+    if (!G.running && ['title', 'menu', 'settings', 'howto', 'collection', 'achievements', 'history', 'tsetup', 'tourney', 'story'].includes(this.cur)) { if (this.cur !== 'title' && this.cur !== 'menu') { drawMenuBg(); if (artReady) drawShowcase(); } }
     if (this.cur === 'results' && this.resHero) { const { cv, f } = this.resHero, t = (this.frame = (this.frame || 0) + 1);
       if (t % 2 === 0) { const pose = lerpPose(POSES.victory, POSES.victory2, (Math.sin(t * .06) + 1) / 2); const r = renderBody(f.look, pose, { t, pal: f.pal }); const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(r.canvas, 0, 0, cv.width, cv.height); } }
     if (this.cur === 'results') stepConfetti();
@@ -3908,6 +3961,7 @@ let padPrev = {};
 function pollMenuPad() {
   const p = padState(0); if (!p) return; const pr = k => p[k] && !padPrev[k]; padPrev = Object.assign({}, p);
   if (G.running && !G.paused) { if (pr('start')) UI.pause(); return; }
+  if (UI.cur === 'storyScene') { if (pr('a')) Story.next(); if (pr('b') || pr('start')) $('ssSkip').click(); return; }
   if (UI.cur === 'select') { if (pr('l')) UI.selMove(UI.activePicker(), 1, 0); if (pr('r')) UI.selMove(UI.activePicker(), -1, 0); if (pr('u')) UI.selMove(UI.activePicker(), 0, -1); if (pr('d')) UI.selMove(UI.activePicker(), 0, 1); if (pr('a')) UI.selConfirm(UI.activePicker()); if (pr('b')) UI.selCancel(UI.activePicker()); if (pr('s')) UI.selSkin(UI.activePicker()); return; }
   if (pr('d') || pr('r')) focusMove(1); if (pr('u') || pr('l')) focusMove(-1); if (pr('a')) document.activeElement && document.activeElement.click && document.activeElement.click(); if (pr('b') || pr('start') && UI.cur === 'pause') { if (UI.cur === 'pause') UI.resume(); else if (UI.cur !== 'title' && UI.cur !== 'menu') UI.back(); }
 }
@@ -3920,6 +3974,7 @@ function bindUI() {
   document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => UI.back());
   document.querySelectorAll('#menuBtns [data-go]').forEach(b => b.onclick = () => { Audio.init(); Audio.sfx('select'); const g = b.dataset.go;
     if (['cpu', 'vs', 'training', 'watch'].includes(g)) UI.openSelect(g);
+    else if (g === 'story') Story.open();
     else if (g === 'tourney') UI.show('tsetup');
     else if (g === 'settings') UI.openSettings(); else if (g === 'howto') UI.openHowto(); else if (g === 'collection') UI.openCollection(); else if (g === 'achievements') UI.openAchievements(); else if (g === 'history') UI.openHistory(); });
   $('dailyBtn').onclick = () => { Audio.sfx('select'); const d = daily(), set = Save.data.settings;
@@ -4153,6 +4208,119 @@ const Intro = {
   const sk = $('iskip'); if (sk) sk.onclick = e => { e.stopPropagation(); Intro.end(); };
   addEventListener('keydown', e => { if (Intro.on && (e.code === 'Escape' || e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); e.stopImmediatePropagation(); Intro.end(); } }, true);
   Intro.play(false);
+})();
+
+// ---- 11_story.js ----
+// ===== Story mode: pick any fighter, collect the shards of the seal, face the final boss =====
+// To rewrite the story, edit only STORY below (n = narrator, pre = before the fight, post = after losing).
+const STORY = {
+  order: ['tigran', 'itzel', 'kairo', 'nefri', 'amira', 'zahir', 'morgana', 'akram', 'mirage'],
+  prologue: ['كان للساحة ختمٌ واحد يحفظ توازن الأساطير.', 'وفي ليلةٍ بلا قمر… انكسر الختم إلى ثماني شظايا.', 'ووقعت كل شظية في يد مقاتل.'],
+  foes: {
+    tigran: { arena: 'alula', n: 'العُلا… الصخور ما زالت ساخنة من أثر مخالبه.', pre: ['رائحة الشظية سبقتك إلى هنا.', 'لا كلام في أرضي… النار أولًا.'], post: 'ضرباتك أحرّ من ناري. الشظية لك.' },
+    itzel: { arena: 'jeddah', n: 'كورنيش جدة… موجٌ عالٍ ومقاتلة لا تتراجع.', pre: ['الشمس أعطتني هذه الشظية، ولن أسلّمها بالكلام.'], post: 'نزالٌ نظيف! الشظية لك، ومعها احترامي.' },
+    kairo: { arena: 'riyadh', n: 'الرياض… برقٌ أزرق يلمع قرب برج المملكة.', pre: ['أخيرًا، خصمٌ يستحق الانتظار!', 'إن فزتُ أنا، فشظاياك كلها لي.'], post: 'خطوة واحدة… سبقتني بخطوة واحدة فقط!' },
+    nefri: { arena: 'alahsa', n: 'الأحساء… الرمال تتحرك وحدها تحت جبل القارة.', pre: ['كل خطوة هنا بإذني.', 'والكثبان لا تنسى من مرّ فوقها.'], post: 'الرمال اختارت غيري اليوم. الشظية لك.' },
+    amira: { arena: 'jeddah', n: 'جدة عند الغروب… سيفان أزرقان ينتظران.', pre: ['وعدتُ السماء أن أحمي هذه الشظية.', 'وأنا لا أخلف وعدي.'], post: 'ربما كان وعدي أن أسلّمها لمن يستحق.' },
+    zahir: { arena: 'alula', n: 'وادي العُلا… الأرض ترتفع والحجارة تطفو.', pre: ['الختم صُنع من رمالي، وإليّ يعود.'], post: 'حتى الرمال تنحني أحيانًا. الشظية لك.' },
+    morgana: { arena: 'riyadh', n: 'ليل الرياض… خطواتٌ ثقيلة وسيفٌ قرمزي.', pre: ['الشظايا تقترب من بعضها… أسمع نبضها.', 'سأجمعها أنا، ولو بدمي.'], post: 'لم يهزمني أحدٌ منذ زمن. لكن القادم أخطر مني.' },
+    akram: { arena: 'alahsa', n: 'جبل القارة… ساموراي واقف لا يرمش.', pre: ['عين الأوني رأت هذا النزال قبل أن يبدأ.', 'ضربة واحدة تكفي.'], post: 'رأيتُ كل شيء… إلا هذه النهاية.' },
+    mirage: { arena: 'alahsa_caves', n: 'كهوف القارة… الشظايا تضيء، والجدران تعكس وجهًا واحدًا.', pre: ['أنا من كسر الختم.', 'كل مقاتل جاء بحلم… وأنا جئت لآخذ الأحلام كلها.'], post: 'لأول مرة… أرى وجهي أنا.' },
+  },
+  heroes: {
+    akram: { why: ['معلّمي حرس الختم حتى آخر يومٍ في حياته.', 'سأعيده كما كان.'], r: ['سيفي لا يخرج من غمده عبثًا.', 'الكلام ينتهي هنا.', 'رأيتُ حركتك قبل أن تبدأ.', 'الشرف قبل النصر.'], fin: 'الانعكاس لا يحمل سيفًا حقيقيًا.', end: ['عاد الختم إلى مكانه، وعاد السيف إلى غمده.', 'ومنذ تلك الليلة، صار للساحة حارسٌ جديد.'] },
+    zahir: { why: ['رمالي تهمس منذ انكسر الختم.', 'لن تهدأ حتى أجمعه.'], r: ['الأرض كلها تقاتل معي.', 'الرمال صبورة، وأنا كذلك.', 'كل قلعة تعود رملًا في النهاية.', 'خطوة أخرى وتبتلعك الأرض.'], fin: 'أنا سيد الصحراء… والسراب ابنها الضائع.', end: ['الآن أسمعها… الرمال نائمة أخيرًا.', 'ودُفن الختم حيث لا تصل إليه إلا الريح.'] },
+    nefri: { why: ['ملكةٌ بلا توازن… ملكةٌ على رماد.', 'مملكتي تحتاج هذا الختم.'], r: ['الملكات لا يطلبن مرتين.', 'فخاخي كانت جاهزة قبل وصولي.', 'انحناءة صغيرة كانت ستكفي.', 'الكثبان تشهد على ما سيحدث.'], fin: 'حكمتُ الصحراء كلها، ولن يخدعني سرابها.', end: ['ليعلم الجميع أن الكثبان بخير.', 'وعادت القوافل تعبر الصحراء آمنةً باسم الملكة.'] },
+    amira: { why: ['ليلة انكسر الختم، انطفأت نجمةٌ أعرفها.', 'سأعيد نورها.'], r: ['أسرع مما تظن العيون.', 'سيفٌ للسماء، وسيفٌ لك.', 'لن أتأخر على نجمتي.', 'رمشة واحدة، وينتهي كل شيء.'], fin: 'السماء لا تُعكس… السماء تُضيء.', end: ['انظروا… لقد عادت نجمتي.', 'وفي كل ليلة صافية، يلمع فوق الساحة خطّان أزرقان.'] },
+    morgana: { why: ['لعنة الدم التي أحملها أقدم من الساحة.', 'والختم وحده يكسرها.'], r: ['سيفي عطشان.', 'لا أحمل حقدًا… أحمل سيفًا فقط.', 'الألم صديقٌ قديم.', 'كل جرحٍ يزيدني قوة.'], fin: 'عشتُ مع الظلال عمرًا كاملًا. لستِ أول ظلٍّ أهزمه.', end: ['هدأ الدم أخيرًا. يا له من صمتٍ جميل.', 'ووضعت الفارسة سيفها، لأول مرة منذ قرون.'] },
+    kairo: { why: ['الختم؟ لا يهمني كثيرًا.', 'لكن أقوى المقاتلين كلهم في مكانٍ واحد؟ هذا يهمني!'], r: ['هيا، أرني أفضل ما عندك!', 'هذا ما كنت أنتظره!', 'التنين الأزرق استيقظ.', 'لا تراجع اليوم.'], fin: 'نسخةٌ من الجميع؟ إذًا سأهزم الجميع دفعةً واحدة!', end: ['كانت أجمل رحلة في حياتي. من التالي؟', 'وما زال البرق الأزرق يبحث عن خصمٍ جديد.'] },
+    tigran: { why: ['أحرقوا غابتي بحثًا عن الشظايا.', 'سأجدها كلها… ولن يحترق بيتٌ بعدها.'], r: ['مخالبي تتكلم عني.', 'رائحة الخوف قوية هنا.', 'النمر لا يفاوض.', 'ناري لا تنطفئ بالكلام.'], fin: 'أنفي لا يخطئ… خلف كل هذه الوجوه، خوف.', end: ['الغابة… ستنبت من جديد.', 'ونام النمر أخيرًا تحت شجرةٍ خضراء صغيرة.'] },
+    itzel: { why: ['حجر الشمس يبرد يومًا بعد يوم.', 'إن لم يعد الختم، لن تشرق على أهلي.'], r: ['قبضتي تشرق قبل الشمس.', 'قتالٌ نظيف، هذا كل ما أطلبه.', 'أهلي ينتظرون الضوء.', 'لا أسقط قبل الغروب.'], fin: 'لا سراب يصمد أمام شمس الظهيرة.', end: ['أشعر بها… الشمس دافئة من جديد.', 'وخرج أهلها كلهم ليشاهدوا أول شروق.'] },
+    mirage: { why: ['لبستُ كل الوجوه، ولا أعرف وجهي.', 'كسرتُ الختم لأرى الحقيقة… والآن أجمعه لأفهمها.'], r: ['أعرف هذه الحركة… لبستُها من قبل.', 'أي وجهٍ منّي تقاتل الآن؟', 'المرايا لا تتألم.', 'حلمك جميل. سأستعيره.'], fin: 'عينك ترى كل شيء. فقل لي: من أنا؟', end: ['ثماني شظايا… وثمانية وجوه، وكلها أنا.', 'ومن يعبر الكهوف اليوم، يرى فيها انعكاسًا يبتسم.'] },
+  },
+};
+const Story = {
+  q: [], i: 0, done: null, typeT: null, full: '',
+  s() { return Save.data.story; },
+  foes(hero) { return STORY.order.filter(id => id !== hero); },
+  foe() { const s = this.s(); return this.foes(s.hero)[s.ch]; },
+  level(ch) { return ch < 2 ? 'easy' : ch < 5 ? 'normal' : 'hard'; },
+  open() { const s = this.s(); if (s.hero && CHAR[s.hero]) this.hub(); else UI.openSelect('story'); },
+  hub(push = true) {
+    const s = this.s(), foes = this.foes(s.hero), lvN = { easy: 'سهل', normal: 'متوسط', hard: 'صعب' };
+    $('stHero').innerHTML = `<img src="assets/fc_${s.hero}.webp" alt=""><div><b>${CHAR[s.hero].name}</b><small>${CHAR[s.hero].title}</small></div>`;
+    $('stMap').innerHTML = foes.map((id, i) => { const won = i < s.ch || (i === s.ch && s.phase === 'post'), cur = i === s.ch && !won;
+      return `<div class="sc ${won ? 'w' : cur ? 'c' : 'l'}"><img src="assets/fc_${id}.webp" alt=""><b>${won || cur ? CHAR[id].name : '؟؟؟'}</b><small>${won ? 'تم ✓' : 'الفصل ' + (i + 1) + ' • ' + lvN[this.level(i)]}</small></div>`; }).join('');
+    const d = Object.keys(s.done); $('stDone').textContent = d.length ? 'أنهيت القصة بـ: ' + d.map(id => CHAR[id].name).join('، ') : '';
+    UI.show('story', push); $('stGo').focus({ preventScroll: true });
+  },
+  begin(hero, skin) { Object.assign(this.s(), { hero, skin, ch: 0, phase: 'intro' }); Save.write(); this.resume(); },
+  // lines: [who, text] where who = 'n' (narrator) or a fighter id
+  resume() {
+    const s = this.s(), H = STORY.heroes[s.hero], me = t => [s.hero, t];
+    if (s.phase === 'intro') {
+      const pro = STORY.prologue.map(t => ['n', t]);
+      pro.push(['n', s.hero === 'mirage' ? 'ومن بين الشظايا… خرجت من كسرته.' : `وواحدة منها وقعت في يد ${CHAR[s.hero].name}.`]);
+      this.scene({ arena: 'alahsa_caves', title: 'البداية', sub: CHAR[s.hero].name, L: s.hero, lines: [...pro, ...H.why.map(me)] }, () => { s.phase = 'pre'; Save.write(); this.resume(); }); return; }
+    const id = this.foe(), F = STORY.foes[id], last = s.ch === this.foes(s.hero).length - 1;
+    if (s.phase === 'pre') {
+      this.scene({ arena: F.arena, title: last ? 'الفصل الأخير' : 'الفصل ' + (s.ch + 1), sub: ARENA[F.arena].name.replace(/\s*\(.*\)$/, ''), L: s.hero, R: id, lines: [['n', F.n], ...F.pre.map(t => [id, t]), me(last ? H.fin : H.r[s.ch % H.r.length])] }, () => this.fight()); return; }
+    // after a win
+    const lines = [[id, F.post]];
+    if (!last) { const got = s.ch + (s.hero === 'mirage' ? 1 : 2); lines.push(['n', got >= 8 ? 'اكتملت الشظايا الثماني… لكن الختم لا يزال ينبض.' : `الشظايا: ${got} من 8`]); }
+    this.scene({ arena: F.arena, L: s.hero, R: id, beaten: true, lines }, () => {
+      if (last) { this.finale(); return; } s.ch++; s.phase = 'pre'; Save.write(); this.hub(false); UI.prev = ['menu']; });
+  },
+  finale() { const s = this.s(), hero = s.hero, H = STORY.heroes[hero];
+    this.scene({ arena: 'riyadh', title: 'النهاية', sub: CHAR[hero].name + ' – ' + CHAR[hero].title, L: hero, end: true, lines: [['n', 'التحمت الشظايا، وعاد الختم إلى الساحة.'], [hero, H.end[0]], ['n', H.end[1]]] }, () => {
+      s.done[hero] = 1; s.hero = null; s.ch = 0; s.phase = 'intro'; Save.write(); UI.toMenu(); UI.toast('أنهيت القصة بـ' + CHAR[hero].name + '!'); }); },
+  fight() { const s = this.s(), id = this.foe(), set = Save.data.settings;
+    UI.lastSetup = { mode: 'story', arena: STORY.foes[id].arena, rounds: set.rounds, players: [{ char: s.hero, skin: s.skin || 0, human: true, name: set.p1Name, aura: levelOf(Save.data.xp[s.hero]) >= 8 }, { char: id, skin: 0, human: false, name: 'الفصل ' + (s.ch + 1), level: this.level(s.ch) }] };
+    UI.openVS(UI.lastSetup); },
+  won() { this.s().phase = 'post'; Save.write(); },
+  // ---------- scene player ----------
+  scene(sc, done) {
+    this.q = sc.lines; this.i = -1; this.done = done; this.sc = sc; clearTimeout(this.cardT);
+    if (Audio.track !== ARENA[sc.arena].music) { try { Audio.play(ARENA[sc.arena].music); } catch (e) {} }
+    $('ssBg').style.backgroundImage = `url(assets/maps/${sc.arena}.webp)`; $('ssBg').className = ''; void $('ssBg').offsetWidth; $('ssBg').className = 'pan';
+    const put = (el, id, side) => { el.innerHTML = ''; el.className = 'sp ' + side; if (!id) return; const im = new Image(); im.src = `assets/pt_${id}.webp`; im.alt = ''; el.style.setProperty('--g', CHAR[id].look.glow); el.appendChild(im); };
+    put($('ssL'), sc.L, 'l'); put($('ssR'), sc.R, 'r'); if (sc.beaten) $('ssR').classList.add('beat');
+    $('storyScene').classList.toggle('end', !!sc.end); $('ssBox').classList.remove('on');
+    G.running = false; UI.show('storyScene', false);
+    if (sc.title) { $('ssCard').innerHTML = `<b>${sc.title}</b><small>${sc.sub || ''}</small>`; $('ssCard').className = 'on'; Audio.sfx('vs'); this.card = true; this.cardT = setTimeout(() => this.next(), 2100); }
+    else { $('ssCard').className = ''; this.next(); }
+  },
+  next() {
+    if (UI.cur !== 'storyScene') return; clearTimeout(this.cardT);
+    if (this.typeT) { clearInterval(this.typeT); this.typeT = null; $('ssText').textContent = this.full; $('ssBox').classList.add('full'); return; }
+    $('ssCard').className = ''; if (++this.i >= this.q.length) { this.finish(); return; }
+    const [who, text] = this.q[this.i], nar = who === 'n', sc = this.sc;
+    $('ssName').textContent = nar ? '' : CHAR[who].name; $('ssBox').className = 'on' + (nar ? ' nar' : who === sc.L ? ' me' : ' foe'); $('ssBox').style.setProperty('--g', nar ? '#ffd34d' : CHAR[who].look.glow);
+    $('ssL').classList.toggle('in', this.i > 0 || !nar); $('ssR').classList.toggle('in', this.i > 0 || !nar);
+    $('ssL').classList.toggle('talk', who === sc.L); $('ssR').classList.toggle('talk', who === sc.R);
+    if (nar && this.q.slice(0, this.i + 1).every(l => l[0] === 'n')) { $('ssL').classList.remove('in'); $('ssR').classList.remove('in'); }
+    Audio.sfx(nar ? 'whoosh' : 'menu', .5); this.full = text; let n = 0; $('ssText').textContent = '';
+    this.typeT = setInterval(() => { n++; $('ssText').textContent = text.slice(0, n); if (n >= text.length) { clearInterval(this.typeT); this.typeT = null; $('ssBox').classList.add('full'); } }, 28);
+  },
+  finish() { clearInterval(this.typeT); this.typeT = null; clearTimeout(this.cardT); const d = this.done; this.done = null; if (d) d(); },
+};
+(function () {
+  $('storyScene').onclick = () => Story.next();
+  $('ssSkip').onclick = e => { e.stopPropagation(); Audio.sfx('back'); Story.finish(); };
+  $('stGo').onclick = () => { Audio.sfx('select'); Story.resume(); };
+  $('stNew').onclick = () => UI.confirm('بدء قصة جديدة؟ سيُمسح تقدم القصة الحالية.', () => { Audio.sfx('select'); UI.openSelect('story'); });
+  addEventListener('keydown', e => { if (UI.cur !== 'storyScene' || Intro.on) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return;
+    if (e.code === 'Escape') $('ssSkip').click(); else if (['Enter', 'Space', 'KeyF', 'KeyK'].includes(e.code)) Story.next(); }, true);
+})();
+
+// ===== No accidental zoom (double tap / pinch) =====
+(function () {
+  const stop = e => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, stop, { passive: false }));
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener('dblclick', stop);
+  let last = 0; document.addEventListener('touchend', e => { const now = Date.now(), quick = now - last < 400; last = now;
+    if (quick && UI.cur === 'hud' && e.cancelable && !(e.target.closest && e.target.closest('#pauseBtn'))) e.preventDefault(); }, { passive: false });
 })();
 
 </script>
