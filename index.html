@@ -412,7 +412,7 @@ body:has(#menu.on) #sndBtn{display:none}
   <button class="btn small" id="pauseBtn">إيقاف ⏸</button>
   <div id="touch" data-size="m" data-alpha="m">
     <div class="joy" id="joy"><b class="ar u">▲<small>قفز</small></b><b class="ar d">▼<small>صد</small></b><b class="ar l">◀</b><b class="ar r">▶</b><span class="knob" id="knob"></span></div>
-    <div class="acts"><button data-k="a" class="ta"><span>خفيفة</span></button><button data-k="b" class="tb"><span>ثقيلة</span></button><button data-k="s" class="ts" id="tbS"><span>خاصة</span></button><button data-k="x" class="tx" id="tbX"><span>خارقة</span></button><button data-k="dg" class="tdg"><span>مراوغة</span></button></div>
+    <div class="acts"><button data-k="a" class="ta"><span>خفيفة</span></button><button data-k="b" class="tb"><span>ثقيلة</span></button><button data-k="s" class="ts" id="tbS"><span>خاصة</span></button><button data-k="x" class="tx" id="tbX"><span>أسطورية</span></button><button data-k="dg" class="tdg"><span>مراوغة</span></button></div>
   </div>
 </section>
 
@@ -3554,7 +3554,7 @@ function drawHUD(ctx) {
     ctx.fillStyle = ec; ctx.fillRect(left ? ex : ex + ew * (1 - ep), ey, ew * ep, 16);
     ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(left ? ex : ex + ew * (1 - ep), ey, ew * ep, 4);
     ctx.fillStyle = '#ffd34d'; const sx = left ? ex + ew * .3 : ex + ew * .7; ctx.fillRect(sx - 1, ey - 4, 3, 24);
-    txt(ctx, full ? 'الخارقة جاهزة!' : 'الطاقة', left ? ex : ex + ew, ey - 16, 17, full ? '#ffd34d' : '#9fd6ff', left ? 'left' : 'right', FONT_AR, '#120a1a', 5);
+    txt(ctx, full ? 'الضربة الأسطورية جاهزة!' : 'الطاقة', left ? ex : ex + ew, ey - 16, 17, full ? '#ffd34d' : '#9fd6ff', left ? 'left' : 'right', FONT_AR, '#120a1a', 5);
     // status chips
     const st = []; const S = f.status; if (S.burn) st.push(['حرق', '#ff7a1a']); if (S.freeze) st.push(['تجمّد', '#8fe3ff']); if (S.stun) st.push(['صعق', '#ffe25a']); if (S.slow) st.push(['بطء', '#e8c36a']); if (S.shield) st.push(['درع', '#ffd56a']);
     st.forEach((s, k) => txt(ctx, s[0], left ? x0 + 6 + k * 56 : x0 + bw - 6 - k * 56, by + 80, 16, s[1], left ? 'left' : 'right', FONT_AR, '#120a1a', 4));
@@ -3595,7 +3595,7 @@ function drawCinematic(ctx) {
   ctx.imageSmoothingEnabled = true; ctx.translate(px + (left ? 0 : pw), Hd / 2 - ph / 2 + 10); ctx.scale(left ? 1 : -1, 1); ctx.drawImage(src, 0, 0, pw, ph); ctx.restore();
   ctx.globalAlpha = out;
   const tx = left ? Wd * .66 : Wd * .34;
-  txt(ctx, 'الضربة الخارقة', tx, Hd / 2 - 50, 26, f.look.glow, 'center', FONT_AR, '#120a1a', 5);
+  txt(ctx, 'الضربة الأسطورية', tx, Hd / 2 - 50, 26, f.look.glow, 'center', FONT_AR, '#120a1a', 5);
   txt(ctx, c.name, tx, Hd / 2 + 10, 54, '#ffffff', 'center', FONT_AR, '#120a1a', 8);
   txt(ctx, f.c.name + (f.id === 'mirage' ? ' (السراب)' : ''), tx, Hd / 2 + 66, 22, '#e8dcff', 'center', FONT_AR, '#120a1a', 5);
   ctx.globalAlpha = 1;
@@ -3620,7 +3620,7 @@ const ACH = [
   { id: 'wins10', name: 'محارب متمرس', desc: 'افز بـ 10 مباريات', test: s => s.wins >= 10, prog: s => [Math.min(s.wins, 10), 10] },
   { id: 'perfect', name: 'جولة مثالية', desc: 'افز بجولة دون أن تتلقى أي ضرر', test: s => s.perfects >= 1, prog: s => [Math.min(s.perfects, 1), 1] },
   { id: 'combo10', name: 'سيد الكومبو', desc: 'نفّذ كومبو من 10 ضربات', test: s => s.maxCombo >= 10, prog: s => [Math.min(s.maxCombo, 10), 10] },
-  { id: 'ult_ko', name: 'النهاية الخارقة', desc: 'أنهِ جولة بضربة خارقة', test: s => s.ultKOs >= 1, prog: s => [Math.min(s.ultKOs, 1), 1] },
+  { id: 'ult_ko', name: 'النهاية الأسطورية', desc: 'أنهِ جولة بضربة أسطورية', test: s => s.ultKOs >= 1, prog: s => [Math.min(s.ultKOs, 1), 1] },
   { id: 'five_chars', name: 'متعدد المواهب', desc: 'افز بـ 5 مقاتلين مختلفين', test: s => Object.keys(s.charsWon).length >= 5, prog: s => [Math.min(Object.keys(s.charsWon).length, 5), 5] },
   { id: 'hard_win', name: 'لا يُقهر', desc: 'اهزم الكمبيوتر على مستوى صعب', test: s => s.hardWins >= 1, prog: s => [Math.min(s.hardWins, 1), 1] },
   { id: 'world_tour', name: 'جولة المملكة', desc: 'العب في كل الساحات', test: s => ARENAS.filter(a => !a.hidden).every(a => s.arenasPlayed[a.id]), prog: s => [ARENAS.filter(a => !a.hidden && s.arenasPlayed[a.id]).length, ARENAS.filter(a => !a.hidden).length] },
@@ -3711,7 +3711,7 @@ const UI = {
         <div class="pv"></div>
         <div class="nm">${c.name} <span class="en" style="font-size:1cqw;color:#a99cc4">${c.en}</span></div><div class="tt">${c.title} — ${c.style}</div>
         <div class="statbox">${[['الحيوية', st.hp, '#3ee08a'], ['الهجوم', st.atk, '#ff5a6a'], ['الدفاع', st.def, '#3fb0ff'], ['السرعة', st.spd, '#ffd34d']].map(([n, v, col]) => `<div class="stat"><span>${n}</span><i style="--v:${v * 10}%;--c:${col}"></i></div>`).join('')}</div>
-        <div class="moves"><b>قوة:</b> ${c.strengths.join('، ')}<br><b>ضعف:</b> ${c.weaknesses.join('، ')}<br><b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${sp[0]}:</b> ${sp[1]}<br><b>خارقة – ${ul[0]}:</b> ${ul[1]}</div>
+        <div class="moves"><b>قوة:</b> ${c.strengths.join('، ')}<br><b>ضعف:</b> ${c.weaknesses.join('، ')}<br><b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${sp[0]}:</b> ${sp[1]}<br><b>أسطورية – ${ul[0]}:</b> ${ul[1]}</div>
         <div class="ok">READY</div>`;
       el.classList.toggle('done', p.done);
       const pv = el.querySelector('.pv'); pv.style.setProperty('--g', c.look.glow); let im; if (PAINTED.has(c.id)) { im = new Image(); im.src = 'assets/pt_' + c.id + '.webp'; im.className = 'prev big' + (k === 1 ? ' flip' : ''); } else im = artEl(c.id, p.skin, 'prev'); if (!im.classList.contains('big')) { if (k === 1 && (ART[artId(c.id)] || {}).src !== -1) im.style.transform = 'scaleX(-1)'; if (k === 0 && (ART[artId(c.id)] || {}).src === -1) im.style.transform = 'scaleX(-1)'; } pv.appendChild(im);
@@ -3803,7 +3803,7 @@ const UI = {
       let xp = ''; if (g) { const x = Save.data.xp[f.id], lo = xpFor(g[3]), hi = xpFor(g[3] + 1), pc = v => g[3] >= 10 ? 100 : Math.round(Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * 100);
         xp = `<div class="xp">+${g[1]} خبرة • المستوى ${g[3]}${g[3] > g[2] ? ' ⬆' : ''}<i style="--v:${pc(x)}%;--s:${pc(x - g[1])}%"></i></div>`; }
       el.innerHTML = `${cup ? '<svg class="trophy" viewBox="0 0 100 104"><use href="#rCup"/></svg>' : ''}<div class="tag">${win ? '' : '<svg viewBox="0 0 24 24"><use href="#rSkull"/></svg>'}${win ? 'الفائز' : 'الخاسر'}</div><div class="n">${esc(f.pname)}</div>
-        <div class="m one"><span>${f.c.name}</span><span>•</span><span>جولات: ${f.roundsWon}</span></div><div class="m"><span>أعلى كومبو: ${f.stats.maxCombo}</span><span>ضرر: ${Math.round(f.stats.dmg)}</span><span>خارقة: ${f.stats.ults}</span></div>${xp}`; };
+        <div class="m one"><span>${f.c.name}</span><span>•</span><span>جولات: ${f.roundsWon}</span></div><div class="m"><span>أعلى كومبو: ${f.stats.maxCombo}</span><span>ضرر: ${Math.round(f.stats.dmg)}</span><span>أسطورية: ${f.stats.ults}</span></div>${xp}`; };
     card($('resP0'), w); card($('resP1'), l);
     $('resScore').innerHTML = `<b>${res.score[w.side]}</b><b>-</b><b>${res.score[l.side]}</b>`;
     $('resMeta').textContent = `الساحة: ${res.arena.name} • مدة المباراة: ${Math.floor(res.dur / 60)}:${String(res.dur % 60).padStart(2, '0')}`;
@@ -3863,15 +3863,15 @@ const UI = {
   },
   openHowto() {
     const L = KEY_LABEL;
-    const rows = [['تحرك', 'move'], ['قفز', 'jump'], ['صد (اضغط مطولًا)', 'block'], ['ضربة خفيفة (كرّرها لكومبو)', 'a'], ['ضربة ثقيلة', 'b'], ['حركة خاصة (30 طاقة)', 's'], ['ضربة خارقة (طاقة ممتلئة)', 'x'], ['مراوغة', 'dg']];
+    const rows = [['تحرك', 'move'], ['قفز', 'jump'], ['صد (اضغط مطولًا)', 'block'], ['ضربة خفيفة (كرّرها لكومبو)', 'a'], ['ضربة ثقيلة', 'b'], ['حركة خاصة (30 طاقة)', 's'], ['الضربة الأسطورية (طاقة ممتلئة)', 'x'], ['مراوغة', 'dg']];
     $('howBody').innerHTML = `<table><tr><th>الحركة</th><th>لاعب 1</th><th>لاعب 2</th><th>يد التحكم</th></tr>
       ${rows.map(([n, k], i) => `<tr><td>${n}</td><td><span class="kbd">${L[0][k]}</span></td><td><span class="kbd">${L[1][k]}</span></td><td><span class="kbd">${['D-Pad', 'D-Pad ↑', 'LB / ↓', 'A', 'X', 'B', 'Y', 'RB'][i]}</span></td></tr>`).join('')}
       <tr><td>إيقاف مؤقت</td><td colspan="3"><span class="kbd">Esc</span> أو زر الإيقاف أو <span class="kbd">Start</span></td></tr></table>
       <div class="card" style="margin-top:1cqw;font-size:1.4cqw;line-height:1.8">
       • <b>الكومبو:</b> كرّر الضربة الخفيفة لسلسلة من 3 ضربات، ثم أنهِها بضربة ثقيلة أو حركة خاصة.<br>
-      • <b>الكنسل:</b> إذا أصابت ضربتك يمكنك إلغاؤها فورًا إلى حركة خاصة أو خارقة.<br>
+      • <b>الكنسل:</b> إذا أصابت ضربتك يمكنك إلغاؤها فورًا إلى حركة خاصة أو ضربة أسطورية.<br>
       • <b>ضربة منخفضة:</b> اضغط الصد + الضربة الثقيلة لكنس الأرض وإسقاط الخصم.<br>
-      • <b>الطاقة:</b> تمتلئ بالضرب وتلقي الضربات. الحركة الخاصة تكلف 30، والخارقة 100 مع مشهد سينمائي.<br>
+      • <b>الطاقة:</b> تمتلئ بالضرب وتلقي الضربات. الحركة الخاصة تكلف 30، والضربة الأسطورية 100 مع مشهد سينمائي.<br>
       • <b>المراوغة:</b> تجعلك محصّنًا للحظات، ولها وقت تبريد.<br>
       • <b>أحداث الساحات:</b> كل ساحة لها مفاجأة: عاصفة رملية، صواعق، سهام، كرات صحة وطاقة…<br>
       • <b>الحالات:</b> حرق، تجميد، صعق، بطء، ودرع.<br>
@@ -3883,7 +3883,7 @@ const UI = {
     $('movesBody').innerHTML = fs.map(f => { const c = f.c, k = KITS[c.kit];
       return `<div class="card" style="margin-bottom:1cqw"><h3 style="font-family:Lalezar;font-weight:400;font-size:2.2cqw;color:${f.look.glow};margin:0">${c.name} – ${c.title}</h3>
         <div style="font-size:1.35cqw;line-height:1.8">خفيفة ×${k.light.length} (كومبو) • ثقيلة • منخفضة (صد + ثقيلة) • هوائية خفيفة/ثقيلة<br>
-        <b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${CHAR[f.spId].special[0]}:</b> ${CHAR[f.spId].special[1]}<br><b>خارقة – ${CHAR[f.ultId].ult[0]}:</b> ${CHAR[f.ultId].ult[1]}</div></div>`; }).join('');
+        <b>${c.passive[0]}:</b> ${c.passive[1]}<br><b>خاصة – ${CHAR[f.spId].special[0]}:</b> ${CHAR[f.spId].special[1]}<br><b>أسطورية – ${CHAR[f.ultId].ult[0]}:</b> ${CHAR[f.ultId].ult[1]}</div></div>`; }).join('');
     this.show('moves', false);
   },
   openCollection() {
@@ -3990,7 +3990,7 @@ function daily() {
   const ch = chars[Math.floor(r() * chars.length)].id, opp = chars[Math.floor(r() * chars.length)].id, ar = arenas[Math.floor(r() * arenas.length)].id;
   const kinds = [
     { text: 'افز بالمقاتل المحدد على المستوى الصعب', level: 'hard', check: (res, w) => w.ctrl === 'human' },
-    { text: 'افز بالمباراة مع إنهاء جولة بضربة خارقة', level: 'normal', check: (res, w) => w.ctrl === 'human' && w.stats.ults > 0 },
+    { text: 'افز بالمباراة مع إنهاء جولة بضربة أسطورية', level: 'normal', check: (res, w) => w.ctrl === 'human' && w.stats.ults > 0 },
     { text: 'افز بالمباراة في أقل من 90 ثانية', level: 'normal', check: (res, w) => w.ctrl === 'human' && res.dur <= 90 },
     { text: 'افز بالمباراة مع كومبو من 6 ضربات أو أكثر', level: 'normal', check: (res, w) => w.ctrl === 'human' && w.stats.maxCombo >= 6 },
   ];
