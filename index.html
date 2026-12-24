@@ -3028,7 +3028,7 @@ Object.assign(Audio, {
       const s = Save.data.settings; if (s.voices === false || s.sfx <= 0.01) return;
       const syn = speechSynthesis; if (!this._arVoice) { const vs = syn.getVoices(); this._arVoice = vs.find(v => /^ar/i.test(v.lang)) || null; if (!this._arVoice && vs.length) this._arVoice = false; }
       let u;
-      if (window.I18N && I18N.lang === 'en') { if (this._enVoice === undefined) { const vs = syn.getVoices(); this._enVoice = vs.find(v => /^en/i.test(v.lang)) || null; } u = new SpeechSynthesisUtterance(trEN(text)); u.lang = 'en-US'; if (this._enVoice) u.voice = this._enVoice; }
+      if (typeof I18N !== 'undefined' && I18N.lang === 'en') { if (this._enVoice === undefined) { const vs = syn.getVoices(); this._enVoice = vs.find(v => /^en/i.test(v.lang)) || null; } u = new SpeechSynthesisUtterance(trEN(text)); u.lang = 'en-US'; if (this._enVoice) u.voice = this._enVoice; }
       else { if (this._arVoice === false) return; u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; if (this._arVoice) u.voice = this._arVoice; }
       const v = f ? voiceOf(f) : { p: 130 };
       u.pitch = v.growl ? .2 : v.fem ? 1.35 : Math.max(.5, Math.min(1.2, v.p / 140));
