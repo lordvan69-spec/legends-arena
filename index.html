@@ -128,6 +128,17 @@ body::before{content:'';position:fixed;inset:-6%;background:url(assets/title.web
 #intro .itx.show{opacity:1}
 #intro .itx span{font-family:Lalezar,Cairo;font-size:4.2cqw;background:linear-gradient(180deg,#fff3c0,#f0b030 60%,#b8660c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1.4cqw rgba(255,160,40,.45));animation:itx 1.5s ease-out}
 @keyframes itx{from{letter-spacing:.6cqw;transform:scale(1.08)}}
+#intro .ibar{display:none}#intro.cine .ibar{display:block}#intro .ibar::before,#intro .ibar::after{content:'';position:absolute;left:0;right:0;height:7%;background:#000;z-index:4;pointer-events:none}#intro .ibar::before{top:0}#intro .ibar::after{bottom:0}
+#intro .itx.place em{font-style:normal;font-family:Lalezar,Cairo;font-size:5.4cqw;color:#fff;letter-spacing:.2cqw;text-shadow:0 0 1.4cqw rgba(0,0,0,.9),.25cqw .25cqw 0 #000;align-self:end;margin-bottom:12%;animation:itx 1.15s ease-out}
+#intro .ibs{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:2cqw}
+#intro .ib{height:78%;opacity:0;animation:ibin .6s ease-out forwards;animation-delay:var(--d)}
+#intro .ib img{height:100%;width:auto;filter:brightness(0) drop-shadow(0 0 1.4cqw var(--g));transition:filter .5s}
+#intro .ibs.lit .ib img{filter:brightness(1) drop-shadow(0 0 2.2cqw var(--g))}
+@keyframes ibin{from{opacity:0;transform:translateY(6%)}to{opacity:1;transform:none}}
+#intro .ilogo{display:flex;flex-direction:column;align-items:center;animation:ilg .55s cubic-bezier(.2,1.4,.4,1)}
+#intro .ilogo b{font-family:Lalezar,Cairo;font-weight:400;font-size:11cqw;line-height:1.1;background:linear-gradient(180deg,#fff6cf,#ffc93c 55%,#c0620a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 2cqw rgba(255,150,30,.6)) drop-shadow(.4cqw .4cqw 0 #3a1400)}
+#intro .ilogo i{font-style:normal;font-family:'Press Start 2P',monospace;font-size:2cqw;color:#fff;letter-spacing:.6cqw;text-shadow:0 0 1cqw #ff9a2a;margin-top:1cqw}
+@keyframes ilg{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
 #intro .if{position:absolute;bottom:0;left:0;right:0;height:92%;display:flex;align-items:flex-end;justify-content:flex-start;filter:drop-shadow(0 0 2cqw var(--g))}
 #intro .if.R{justify-content:flex-end}
 #intro .if img{height:100%;width:auto;max-width:55cqw;object-fit:contain;object-position:bottom;margin:0 5%}
@@ -4306,34 +4317,41 @@ function drawShowcase() {
 
 // ---- 10c_intro.js ----
 // ===== Opening cinematic (plays once before the title screen; skippable) =====
-const INTRO_LINES = ['في أرضٍ تتصارع فيها الأساطير…', 'ثمانية مقاتلين… ساحةٌ واحدة', 'ولقبٌ لا يحمله إلا واحد'];
-const INTRO_FIGHTERS = ['akram', 'amira', 'zahir', 'nefri', 'kairo', 'morgana', 'itzel', 'tigran'];
-const INTRO_ARENAS = ['riyadh', 'alula', 'jeddah', 'alahsa'];
+const INTRO_LINES = ['في أرضٍ تتصارع فيها الأساطير…', 'مقاتلون من كل مكان… وساحةٌ واحدة', 'ولقبٌ لا يحمله إلا واحد'];
+const INTRO_FIGHTERS = ['akram', 'amira', 'zahir', 'nefri', 'kairo', 'morgana', 'itzel', 'daidouji', 'zulu', 'jann', 'tigran'];
+const INTRO_ARENAS = [['riyadh', 'الرياض'], ['alula', 'العُلا'], ['jeddah', 'جدة'], ['alahsa', 'الأحساء']];
+const INTRO_BOSSES = [['sultan', '#ffc23a'], ['shadow', '#9a6bff'], ['ironking', '#5ae0ff']];
 const Intro = {
   timers: [], on: false,
   at(ms, fn) { this.timers.push(setTimeout(() => { if (this.on) fn(); }, ms)); },
   sfx(n, p) { try { Audio.sfx(n, p); } catch (e) {} },
+  tone(f, d, o) { try { Audio.tone(f, d, o); } catch (e) {} },
+  flash(c) { const el = $('intro'); el.style.setProperty('--flash', c); el.classList.remove('fl'); void el.offsetWidth; el.classList.add('fl'); },
   play(force) {
     const el = $('intro'); if (!el) return;
-
-    this.on = true; el.classList.add('on'); el.className = 'on'; const tx = $('itx'), bg = $('ibg'), fig = $('ifig'), vs = $('ivs');
+    this.on = true; el.className = 'on cine'; if (!el.querySelector('.ibar')) el.insertAdjacentHTML('beforeend', '<div class="ibar"></div>'); const tx = $('itx'), bg = $('ibg'), fig = $('ifig'), vs = $('ivs');
     tx.innerHTML = ''; fig.innerHTML = ''; vs.className = 'ivs'; bg.style.backgroundImage = ''; bg.className = 'ibg';
-    let t = 300;
-    // 1) story lines on black
-    INTRO_LINES.forEach((l, i) => { this.at(t, () => { tx.innerHTML = `<span>${l}</span>`; tx.className = 'itx show'; this.sfx('whoosh', .5); try { Audio.tone(110 + i * 30, 1.2, { vol: .12, type: 'sawtooth', slide: 1.02 }); } catch (e) {} }); t += 1500; this.at(t - 250, () => { tx.className = 'itx'; }); });
-    // 2) sweep across the arenas
-    INTRO_ARENAS.forEach((a, i) => { this.at(t, () => { bg.style.backgroundImage = `url(assets/maps/${a}.webp)`; bg.className = 'ibg show k' + (i % 2); this.sfx('whoosh', .4); }); t += 900; });
-    this.at(t, () => { bg.className = 'ibg dark'; });
-    // 3) fighters flash in one by one
+    let t = 400;
+    // 1) the story, in gold on black, with a low drone
+    this.at(100, () => this.tone(55, 5, { vol: .1, type: 'sawtooth', slide: 1.01 }));
+    INTRO_LINES.forEach((l, i) => { this.at(t, () => { tx.innerHTML = `<span>${l}</span>`; tx.className = 'itx show'; this.sfx('whoosh', .45); this.tone(110 + i * 28, 1.4, { vol: .1, type: 'triangle', slide: 1.02 }); }); t += 1700; this.at(t - 300, () => { tx.className = 'itx'; }); });
+    // 2) slow camera across the four arenas, name of each place
+    INTRO_ARENAS.forEach(([a, n], i) => { this.at(t, () => { bg.style.backgroundImage = `url(assets/maps/${a}.webp)`; bg.className = 'ibg show k' + (i % 2); tx.innerHTML = `<em>${n}</em>`; tx.className = 'itx show place'; this.sfx('whoosh', .35); }); t += 1150; });
+    this.at(t, () => { bg.className = 'ibg dark'; tx.className = 'itx'; });
+    // 3) the fighters strike in, one after another, faster and faster
     INTRO_FIGHTERS.forEach((id, i) => { this.at(t, () => {
       const c = CHAR[id]; if (!c) return; const left = i % 2 === 0;
       fig.innerHTML = `<div class="if ${left ? 'L' : 'R'}" style="--g:${c.look.glow}"><img src="assets/pt_${id}.webp" alt=""><div class="in"><b>${c.name}</b><small>${c.title}</small></div></div>`;
-      $('intro').style.setProperty('--flash', c.look.glow); $('intro').classList.remove('fl'); void $('intro').offsetWidth; $('intro').classList.add('fl');
-      this.sfx(i === INTRO_FIGHTERS.length - 1 ? 'heavy' : 'hit', 1); try { Audio.say(c.name, { id }); } catch (e) {}
-    }); t += 720; });
-    // 4) face-off
-    this.at(t, () => { fig.innerHTML = `<div class="if L vsL" style="--g:#ffd34d"><img src="assets/pt_akram.webp" alt=""></div><div class="if R vsR" style="--g:#ff7a1a"><img src="assets/pt_tigran.webp" alt=""></div>`; vs.className = 'ivs show'; this.sfx('vs'); $('intro').classList.add('shake'); }); t += 1700;
-    // 5) flash to the title
+      this.flash(c.look.glow); this.sfx(i === INTRO_FIGHTERS.length - 1 ? 'heavy' : 'hit', 1);
+    }); t += Math.max(430, 720 - i * 32); });
+    // 4) darkness: the three bosses wait in the shadows
+    this.at(t, () => { fig.innerHTML = ''; bg.className = 'ibg'; tx.innerHTML = '<span>لكن في الظلام… شيءٌ ينتظر</span>'; tx.className = 'itx show'; this.tone(48, 2.2, { vol: .16, type: 'sawtooth', slide: .97 }); }); t += 1700;
+    this.at(t, () => { tx.className = 'itx'; fig.innerHTML = '<div class="ibs">' + INTRO_BOSSES.map(([b, c], i) => `<div class="ib" style="--g:${c};--d:${i * .45}s"><img src="assets/pt_${b}.webp" alt=""></div>`).join('') + '</div>'; });
+    INTRO_BOSSES.forEach((b, i) => this.at(t + 150 + i * 450, () => { this.sfx('heavy', .8); this.tone(70 - i * 8, .8, { vol: .14, type: 'square', slide: .9 }); }));
+    t += 2300;
+    this.at(t, () => { fig.querySelector('.ibs') && fig.querySelector('.ibs').classList.add('lit'); this.flash('#ff5030'); this.sfx('boom'); $('intro').classList.add('shake'); }); t += 1200;
+    // 5) the title slams in
+    this.at(t, () => { fig.innerHTML = ''; $('intro').classList.remove('shake'); tx.innerHTML = '<div class="ilogo"><b>ساحة الأساطير</b><i>LEGENDS ARENA</i></div>'; tx.className = 'itx show'; this.flash('#ffd34d'); this.sfx('vs'); $('intro').classList.add('shake'); }); t += 1900;
     this.at(t, () => { this.sfx('boom'); $('intro').classList.add('white'); }); t += 450;
     this.at(t, () => this.end());
   },
@@ -4523,6 +4541,6 @@ function trEN(str) {
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#setBody .seg')) setTimeout(() => { const l = Save.data.settings.lang || 'ar'; if (l !== I18N.lang) { Save.write(); location.reload(); } }, 60); }, true);
 
 // boss translations
-Object.assign(I18N_EN, {"السلطان": "The Sultan", "ظل الأساطير": "Shadow of Legends", "الملك الحديدي": "The Iron King", "الزعيم الذهبي": "The Golden Boss", "الزعيم الخفي": "The Hidden Boss", "الزعيم الأخير": "The Final Boss", "الزعيم": "BOSS", "قبضات ذهبية – رمال ونار": "Golden fists – sand and fire", "مخالب الظل – انتقال آني": "Shadow claws – teleport", "درع آلي – صواريخ وليزر": "Mech armor – missiles and laser", "رمال الملك": "King's Sands", "رمال ذهبية تنفجر من تحت الخصم": "Golden sand bursts from under the opponent", "غضب التاج": "Wrath of the Crown", "موجة نار ذهبية تنطلق من يده": "A wave of golden fire bursts from his hand", "جسد الظل": "Shadow Body", "نسخة الظل": "Shadow Clone", "نسخة من الظل تندفع على الخصم": "A shadow copy dashes at the opponent", "ظلام الأساطير": "Darkness of Legends", "كرة ظلام ثم أعمدة ظل تنفجر تحت الخصم": "An orb of darkness, then shadow pillars erupt under the opponent", "هيكل حديدي": "Iron Frame", "وابل الصواريخ": "Missile Barrage", "صواريخ موجهة تلاحق الخصم": "Homing missiles chase the opponent", "ليزر المفاعل": "Reactor Laser", "شعاع طاقة هائل من صدره يكتسح الساحة": "A huge energy beam from his chest sweeps the arena", "انحنوا للتاج": "Bow to the crown", "أنا ظلّك": "I am your shadow", "زمن الحديد!": "The age of iron!", "اهزم هذا الزعيم في القصة لفتحه": "Beat this boss in story mode to unlock", "الزعماء غير متاحين كأبطال في القصة": "Bosses can't be story heroes", "لكن قبل أن يعود الختم… ظهر زعيمٌ يريده لنفسه": "But before the seal returned… a boss appeared who wants it for himself", "الرياض… السلطان ينتظر على عرشه الذهبي": "Riyadh… the Sultan waits on his golden throne", "جمعتَ الشظايا؟ جيد… وفّرتَ عليّ التعب": "You gathered the shards? Good… you saved me the trouble", "الختم لا يليق إلا بتاج": "The seal belongs only to a crown", "لم ينحنِ تاجي لأحد… حتى اليوم": "My crown never bowed to anyone… until today", "الظلام يتحرك في الكهوف… وله وجوه كل الأساطير": "Darkness moves in the caves… wearing the faces of every legend", "أنا ظلّ كل مقاتل هزمته": "I am the shadow of every fighter you beat", "وكل ضربة منك… أعرفها قبلك": "And every strike of yours… I know before you do", "الظل لا يموت… لكنه يتراجع": "A shadow never dies… but it retreats", "العُلا… الأرض تهتز تحت خطوات من حديد": "AlUla… the ground shakes under iron steps", "هاها! بنيتُ هذا الدرع لأكسر الأساطير!": "Haha! I built this armor to break legends!", "السحر انتهى… هذا زمن الحديد!": "Magic is over… this is the age of iron!", "مستحيل… حساباتي كانت كاملة!": "Impossible… my calculations were perfect!", "سقط الزعيم، وانفتح طريق الختم": "The boss has fallen, and the way to the seal is open", "فُتح الزعيم": "Boss unlocked", "تقدر تلعب به الآن": "You can play as him now", "بطيء جدًا": "Very slow"}); TRC.clear();
+Object.assign(I18N_EN, {"مقاتلون من كل مكان… وساحةٌ واحدة": "Fighters from everywhere… and one arena", "لكن في الظلام… شيءٌ ينتظر": "But in the dark… something waits", "جدة": "Jeddah", "السلطان": "The Sultan", "ظل الأساطير": "Shadow of Legends", "الملك الحديدي": "The Iron King", "الزعيم الذهبي": "The Golden Boss", "الزعيم الخفي": "The Hidden Boss", "الزعيم الأخير": "The Final Boss", "الزعيم": "BOSS", "قبضات ذهبية – رمال ونار": "Golden fists – sand and fire", "مخالب الظل – انتقال آني": "Shadow claws – teleport", "درع آلي – صواريخ وليزر": "Mech armor – missiles and laser", "رمال الملك": "King's Sands", "رمال ذهبية تنفجر من تحت الخصم": "Golden sand bursts from under the opponent", "غضب التاج": "Wrath of the Crown", "موجة نار ذهبية تنطلق من يده": "A wave of golden fire bursts from his hand", "جسد الظل": "Shadow Body", "نسخة الظل": "Shadow Clone", "نسخة من الظل تندفع على الخصم": "A shadow copy dashes at the opponent", "ظلام الأساطير": "Darkness of Legends", "كرة ظلام ثم أعمدة ظل تنفجر تحت الخصم": "An orb of darkness, then shadow pillars erupt under the opponent", "هيكل حديدي": "Iron Frame", "وابل الصواريخ": "Missile Barrage", "صواريخ موجهة تلاحق الخصم": "Homing missiles chase the opponent", "ليزر المفاعل": "Reactor Laser", "شعاع طاقة هائل من صدره يكتسح الساحة": "A huge energy beam from his chest sweeps the arena", "انحنوا للتاج": "Bow to the crown", "أنا ظلّك": "I am your shadow", "زمن الحديد!": "The age of iron!", "اهزم هذا الزعيم في القصة لفتحه": "Beat this boss in story mode to unlock", "الزعماء غير متاحين كأبطال في القصة": "Bosses can't be story heroes", "لكن قبل أن يعود الختم… ظهر زعيمٌ يريده لنفسه": "But before the seal returned… a boss appeared who wants it for himself", "الرياض… السلطان ينتظر على عرشه الذهبي": "Riyadh… the Sultan waits on his golden throne", "جمعتَ الشظايا؟ جيد… وفّرتَ عليّ التعب": "You gathered the shards? Good… you saved me the trouble", "الختم لا يليق إلا بتاج": "The seal belongs only to a crown", "لم ينحنِ تاجي لأحد… حتى اليوم": "My crown never bowed to anyone… until today", "الظلام يتحرك في الكهوف… وله وجوه كل الأساطير": "Darkness moves in the caves… wearing the faces of every legend", "أنا ظلّ كل مقاتل هزمته": "I am the shadow of every fighter you beat", "وكل ضربة منك… أعرفها قبلك": "And every strike of yours… I know before you do", "الظل لا يموت… لكنه يتراجع": "A shadow never dies… but it retreats", "العُلا… الأرض تهتز تحت خطوات من حديد": "AlUla… the ground shakes under iron steps", "هاها! بنيتُ هذا الدرع لأكسر الأساطير!": "Haha! I built this armor to break legends!", "السحر انتهى… هذا زمن الحديد!": "Magic is over… this is the age of iron!", "مستحيل… حساباتي كانت كاملة!": "Impossible… my calculations were perfect!", "سقط الزعيم، وانفتح طريق الختم": "The boss has fallen, and the way to the seal is open", "فُتح الزعيم": "Boss unlocked", "تقدر تلعب به الآن": "You can play as him now", "بطيء جدًا": "Very slow"}); TRC.clear();
 </script>
 </body></html>
