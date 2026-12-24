@@ -277,6 +277,7 @@ body:has(#menu.on) #sndBtn{display:none}
 #select.keyart .cell.c2{box-shadow:0 0 0 .18cqw #ff4a5a,0 0 0 .4cqw #140a06,0 0 1.4cqw .3cqw rgba(255,60,80,.7)}
 #select.keyart .cell.c1.c2{box-shadow:0 0 0 .18cqw #ffd34d,0 0 0 .45cqw #ff4a5a,0 0 1.4cqw .3cqw rgba(255,160,60,.8)}
 #select.keyart .cell.locked img.pface{filter:brightness(0)}
+#grid .cell.gap{visibility:hidden;pointer-events:none}
 #select.keyart .cell .tag{font-size:.7cqw}
 #select.keyart .hint{font-size:.75cqw;opacity:.85;color:#e8dcc0;text-shadow:0 0 .4cqw #000;margin-top:.6cqw}
 #select.keyart .pside{position:absolute;top:0;bottom:0;width:31%;padding:0;box-shadow:none;background:none;display:block;z-index:1}
@@ -1418,6 +1419,9 @@ const ART = {
   seraphine: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [179, 278, 0.604], "dash": [225, 235, 0.346], "attack": [326, 238, 0.364], "jump": [179, 290, 0.5], "special": [326, 238, 0.364, "attack"], "ult": [326, 238, 0.364, "attack"]} },
   valkyra: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [348, 657, 0.527], "dash": [455, 601, 0.578], "attack": [468, 602, 0.482], "jump": [409, 608, 0.5], "special": [493, 574, 0.63], "ult": [494, 446, 0.455]} },
   morgana: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [224, 358, 0.522], "idle2": [214, 358, 0.537], "walk1": [194, 358, 0.552], "walk2": [202, 358, 0.545], "walk3": [204, 358, 0.544], "walk4": [194, 358, 0.557], "lightw": [256, 342, 0.516], "light": [312, 342, 0.397], "heavyw": [260, 360, 0.454], "heavy": [354, 350, 0.401], "crouch": [202, 244, 0.495], "catk": [346, 240, 0.52], "rise": [230, 372, 0.313], "fall": [220, 366, 0.664], "jatk": [312, 346, 0.734], "block": [228, 332, 0.478], "hurt": [244, 344, 0.578], "down": [382, 124, 0.513], "specw": [294, 338, 0.534], "spec": [296, 336, 0.432], "ult1": [358, 298, 0.422], "ult2": [332, 336, 0.407], "victory": [190, 374, 0.574], "intro": [196, 372, 0.5], "dash": [202, 358, 0.545, "walk2"], "attack": [312, 342, 0.397, "light"], "jump": [230, 372, 0.313, "rise"], "special": [296, 336, 0.432, "spec"], "ult": [332, 336, 0.407, "ult2"]}, anim: {"idle":["idle","idle2"],"walk":["walk1","walk2","walk3","walk4"],"light":["lightw","light"],"heavy":["heavyw","heavy"],"low":["crouch","catk"],"crouch":"crouch","block":"block","hurt":"hurt","down":"down","rise":"rise","fall":"fall","jatk":"jatk","special":["specw","spec"],"ult":["ult1","ult2"],"victory":"victory","intro":"intro"} },
+  sultan: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [218, 354, 0.495], "idle2": [236, 352, 0.462], "walk1": [256, 346, 0.418], "walk2": [282, 348, 0.422], "walk3": [276, 348, 0.446], "walk4": [260, 350, 0.415], "lightw": [328, 328, 0.524], "light": [374, 326, 0.473], "heavyw": [326, 338, 0.503], "heavy": [354, 250, 0.579], "crouch": [280, 256, 0.486], "catk": [356, 236, 0.497], "rise": [318, 344, 0.494], "fall": [330, 326, 0.606], "jatk": [296, 338, 0.581], "block": [238, 316, 0.5], "hurt": [294, 324, 0.507], "down": [378, 178, 0.444], "specw": [326, 346, 0.417], "spec": [388, 310, 0.518], "ult1": [338, 362, 0.456], "ult2": [408, 330, 0.419], "victory": [304, 340, 0.414], "intro": [346, 284, 0.497]} },
+  shadow: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [144, 324, 0.493], "idle2": [176, 334, 0.466], "walk1": [158, 318, 0.392], "walk2": [196, 314, 0.474], "walk3": [168, 310, 0.494], "walk4": [140, 314, 0.436], "lightw": [248, 296, 0.508], "light": [332, 288, 0.319], "heavyw": [320, 310, 0.597], "heavy": [368, 284, 0.296], "crouch": [242, 208, 0.496], "catk": [328, 212, 0.524], "rise": [192, 322, 0.224], "fall": [206, 304, 0.636], "jatk": [296, 290, 0.743], "block": [224, 290, 0.438], "hurt": [216, 288, 0.579], "down": [372, 112, 0.492], "specw": [182, 332, 0.429], "spec": [400, 298, 0.23], "ult1": [242, 330, 0.45], "ult2": [386, 294, 0.249], "victory": [196, 328, 0.464], "intro": [292, 298, 0.497]} },
+  ironking: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [300, 318, 0.53], "idle2": [292, 314, 0.531], "walk1": [308, 320, 0.461], "walk2": [322, 320, 0.466], "walk3": [318, 322, 0.478], "walk4": [324, 322, 0.485], "lightw": [348, 314, 0.497], "light": [372, 308, 0.371], "heavyw": [386, 342, 0.503], "heavy": [392, 306, 0.332], "crouch": [350, 274, 0.54], "catk": [338, 276, 0.497], "rise": [336, 340, 0.473], "fall": [356, 316, 0.441], "jatk": [298, 344, 0.651], "block": [296, 308, 0.412], "hurt": [340, 312, 0.585], "down": [388, 226, 0.461], "specw": [342, 330, 0.482], "spec": [386, 356, 0.427], "ult1": [388, 300, 0.528], "ult2": [424, 296, 0.453], "victory": [328, 346, 0.54], "intro": [362, 304, 0.497]} },
   jann: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [172, 384, 0.488], "idle2": [168, 388, 0.405], "walk1": [204, 376, 0.397], "walk2": [208, 370, 0.548], "walk3": [214, 364, 0.318], "walk4": [220, 350, 0.345], "lightw": [248, 344, 0.468], "light": [328, 338, 0.354], "heavyw": [228, 344, 0.518], "heavy": [350, 342, 0.346], "crouch": [212, 254, 0.462], "catk": [330, 242, 0.458], "rise": [242, 370, 0.492], "fall": [216, 340, 0.417], "jatk": [318, 300, 0.613], "block": [256, 350, 0.438], "hurt": [268, 326, 0.616], "down": [356, 166, 0.497], "specw": [248, 364, 0.387], "spec": [386, 346, 0.295], "ult1": [286, 372, 0.434], "ult2": [382, 364, 0.277], "victory": [162, 384, 0.519], "intro": [276, 340, 0.475], "dash": [208, 370, 0.548, "walk2"], "attack": [328, 338, 0.354, "light"], "jump": [242, 370, 0.492, "rise"], "special": [386, 346, 0.295, "spec"], "ult": [382, 364, 0.277, "ult2"]}, anim: {"idle":["idle","idle2"],"walk":["walk1","walk2","walk3","walk4"],"light":["lightw","light"],"heavy":["heavyw","heavy"],"low":["crouch","catk"],"crouch":"crouch","block":"block","hurt":"hurt","down":"down","rise":"rise","fall":"fall","jatk":"jatk","special":["specw","spec"],"ult":["ult1","ult2"],"victory":"victory","intro":"intro"} },
   zulu: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [210, 372, 0.519], "idle2": [210, 366, 0.529], "walk1": [206, 372, 0.505], "walk2": [200, 372, 0.505], "walk3": [192, 374, 0.484], "walk4": [196, 372, 0.541], "lightw": [212, 368, 0.34], "light": [328, 364, 0.345], "heavyw": [258, 344, 0.512], "heavy": [364, 344, 0.365], "crouch": [292, 240, 0.497], "catk": [326, 258, 0.512], "rise": [220, 388, 0.395], "fall": [266, 374, 0.647], "jatk": [330, 292, 0.579], "block": [224, 348, 0.527], "hurt": [268, 332, 0.601], "down": [352, 176, 0.514], "specw": [278, 332, 0.518], "spec": [384, 322, 0.341], "ult1": [370, 378, 0.5], "ult2": [378, 364, 0.452], "victory": [190, 382, 0.542], "intro": [192, 388, 0.521], "dash": [200, 372, 0.505, "walk2"], "attack": [328, 364, 0.345, "light"], "jump": [220, 388, 0.395, "rise"], "special": [384, 322, 0.341, "spec"], "ult": [378, 364, 0.452, "ult2"]}, anim: {"idle":["idle","idle2"],"walk":["walk1","walk2","walk3","walk4"],"light":["lightw","light"],"heavy":["heavyw","heavy"],"low":["crouch","catk"],"crouch":"crouch","block":"block","hurt":"hurt","down":"down","rise":"rise","fall":"fall","jatk":"jatk","special":["specw","spec"],"ult":["ult1","ult2"],"victory":"victory","intro":"intro"} },
   itzel: { head: [.5, .1, .14], body: 1, src: 1, face: true, poses: {"idle": [206, 362, 0.529], "idle2": [194, 366, 0.588], "walk1": [190, 358, 0.537], "walk2": [184, 362, 0.533], "walk3": [202, 360, 0.51], "walk4": [212, 360, 0.495], "lightw": [250, 346, 0.496], "light": [316, 334, 0.389], "heavyw": [284, 364, 0.496], "heavy": [318, 336, 0.45], "crouch": [222, 252, 0.477], "catk": [306, 248, 0.346], "rise": [224, 366, 0.174], "fall": [250, 356, 0.744], "jatk": [274, 378, 0.131], "block": [238, 344, 0.525], "hurt": [286, 338, 0.647], "down": [386, 130, 0.508], "specw": [250, 314, 0.464], "spec": [246, 392, 0.35], "ult1": [370, 298, 0.354], "ult2": [326, 340, 0.807], "victory": [210, 392, 0.567], "intro": [234, 362, 0.556], "dash": [184, 362, 0.533, "walk2"], "attack": [316, 334, 0.389, "light"], "jump": [224, 366, 0.174, "rise"], "special": [246, 392, 0.35, "spec"], "ult": [326, 340, 0.807, "ult2"]}, anim: {"idle":["idle","idle2"],"walk":["walk1","walk2","walk3","walk4"],"light":["lightw","light"],"heavy":["heavyw","heavy"],"low":["crouch","catk"],"crouch":"crouch","block":"block","hurt":"hurt","down":"down","rise":"rise","fall":"fall","jatk":"jatk","special":["specw","spec"],"ult":["ult1","ult2"],"victory":"victory","intro":"intro"} },
@@ -1429,7 +1433,8 @@ function hasArt(id) { const i = IMG[artId(id)]; return !!(i && i.complete && i.n
 const POSE_IMG = {}, FACE_IMG = {};
 function loadArt(onProgress) {
   const jobs = [];
-  for (const id of Object.keys(ART)) {
+  const want = new Set(ROSTER.map(c => artId(c.id)));
+  for (const id of Object.keys(ART)) { if (!want.has(id)) continue;
     jobs.push(['assets/' + id + '.webp', im => IMG[id] = im]);
     if (ART[id].face) jobs.push(['assets/' + id + '_face.webp', im => FACE_IMG[id] = im]);
     if (ART[id].poses) { POSE_IMG[id] = {}; for (const p in ART[id].poses) if (!ART[id].poses[p][3]) jobs.push(['assets/' + id + '_' + p + '.webp', im => POSE_IMG[id][p] = im]); }
@@ -1611,6 +1616,15 @@ const ROSTER = [
     { id: 'jann', name: 'جان', en: 'JANN', title: 'جنّي النار الزرقاء', style: 'سحر – نار زرقاء', stats: { hp: 5, atk: 9, def: 6, spd: 6 }, kit: 'fists', element: 'arcane', sp: 'kairo', ul: 'morgana', col: '#3ad8ff',
       strengths: ['كرة نار بعيدة المدى', 'ضرر سحري عالٍ'], weaknesses: ['أقل حيوية', 'بطيء عن قرب'], passive: ['جسد من لهب', 'يطفو فوق الأرض'],
       special: ['لهب الجن', 'كرة نار زرقاء تنطلق للأمام'], ult: ['غضب المصباح', 'حلقة نار زرقاء ثم موجة لهب هائلة'], look: L('morgana', { glow: '#3ad8ff', fx: '#3ad8ff', altHue: 190 }) },
+    { id: 'sultan', name: 'السلطان', en: 'THE SULTAN', title: 'الزعيم الذهبي', style: 'قبضات ذهبية – رمال ونار', stats: { hp: 9, atk: 8, def: 8, spd: 4 }, kit: 'fists', element: 'sand', sp: 'zahir', ul: 'tigran', col: '#ffc23a', secret: true, boss: true,
+      strengths: ['دفاع قوي', 'ضربات قوية'], weaknesses: ['بطيء جدًا', 'يسهل الالتفاف عليه'], passive: ['جلد الشمس', 'الضربة الثقيلة لا تُقاطَع'],
+      special: ['رمال الملك', 'رمال ذهبية تنفجر من تحت الخصم'], ult: ['غضب التاج', 'موجة نار ذهبية تنطلق من يده'], look: L('zahir', { size: 1.24, glow: '#ffc23a', fx: '#ffb43a', altHue: 40 }) },
+    { id: 'shadow', name: 'ظل الأساطير', en: 'SHADOW OF LEGENDS', title: 'الزعيم الخفي', style: 'مخالب الظل – انتقال آني', stats: { hp: 6, atk: 8, def: 5, spd: 9 }, kit: 'fists', element: 'spirit', sp: 'lucas', ul: 'lucas', col: '#9a6bff', secret: true, boss: true,
+      strengths: ['الأسرع حركةً', 'ينتقل خلف الخصم فورًا'], weaknesses: ['أقل حيوية', 'دفاع منخفض'], passive: ['جسد الظل', 'مراوغة طويلة'],
+      special: ['نسخة الظل', 'نسخة من الظل تندفع على الخصم'], ult: ['ظلام الأساطير', 'كرة ظلام ثم أعمدة ظل تنفجر تحت الخصم'], look: L('lucas', { size: 1.16, glow: '#9a6bff', fx: '#9a6bff', altHue: 270 }) },
+    { id: 'ironking', name: 'الملك الحديدي', en: 'THE IRON KING', title: 'الزعيم الأخير', style: 'درع آلي – صواريخ وليزر', stats: { hp: 10, atk: 9, def: 9, spd: 3 }, kit: 'fists', element: 'thunder', sp: 'elysia', ul: 'kairo', col: '#5ae0ff', secret: true, boss: true,
+      strengths: ['أعلى حياة في اللعبة', 'دفاع ودرع قوي جدًا'], weaknesses: ['الأبطأ حركة', 'جسم كبير يسهل إصابته'], passive: ['هيكل حديدي', 'الضربة الثقيلة لا تُقاطَع'],
+      special: ['وابل الصواريخ', 'صواريخ موجهة تلاحق الخصم'], ult: ['ليزر المفاعل', 'شعاع طاقة هائل من صدره يكتسح الساحة'], look: L('brontes', { size: 1.32, build: 'huge', glow: '#5ae0ff', fx: '#5ae0ff', altHue: 190 }) },
     { id: 'leonora', name: 'ليونورا', en: 'LEONORA', title: 'فارسة الأسد', style: 'سيف – دفاع', stats: { hp: 8, atk: 7, def: 8, spd: 5 }, kit: 'katana', element: 'holy', sp: 'morgana', ul: 'kairo', col: '#ffd34d',
       strengths: ['سيف بمدى جيد', 'دفاع قوي'], weaknesses: ['متوسطة السرعة', 'قفزتها قصيرة'], passive: ['قلب الأسد', 'الصد يمتص ضررًا أكبر'],
       special: ['زئير الأسد', 'موجة صدمة ذهبية للأمام'], ult: ['روح الأسد الذهبي', 'أسد ذهبي عملاق يقفز على الخصم'], look: L('seraphine', { glow: '#ffd34d', fx: '#ffd34d', altHue: 160 }) },
@@ -1643,7 +1657,7 @@ const ROSTER = [
 }
 const CHAR = Object.fromEntries(ROSTER.map(c => [c.id, c]));
 // compact edition: 8 fighters + the secret one (the others stay defined in CHAR but are not offered)
-const ACTIVE_ROSTER = ['akram', 'zahir', 'nefri', 'amira', 'morgana', 'kairo', 'tigran', 'itzel', 'daidouji', 'zulu', 'jann', 'mirage'];
+const ACTIVE_ROSTER = ['akram', 'zahir', 'nefri', 'amira', 'morgana', 'kairo', 'tigran', 'itzel', 'daidouji', 'zulu', 'jann', 'mirage', 'sultan', 'shadow', 'ironking'];
 for (let i = ROSTER.length - 1; i >= 0; i--) if (!ACTIVE_ROSTER.includes(ROSTER[i].id)) ROSTER.splice(i, 1);
 ROSTER.sort((a, b) => ACTIVE_ROSTER.indexOf(a.id) - ACTIVE_ROSTER.indexOf(b.id));
 
@@ -2988,6 +3002,9 @@ const VOICE = {
   daidouji: { p: 225, fem: 1, w: 'fist', win: 'الحرب شغفي' },
   zulu: { p: 105, w: 'fist', win: 'الأجداد معي' },
   jann: { p: 95, growl: 1, w: 'magic', win: 'أمرك مُطاع… لا' },
+  sultan: { p: 72, w: 'fist', win: 'انحنوا للتاج' },
+  shadow: { p: 64, growl: 1, w: 'claw', win: 'أنا ظلّك' },
+  ironking: { p: 92, growl: 1, w: 'fist', win: 'زمن الحديد!' },
 };
 const voiceOf = f => (f && (VOICE[f.id] || VOICE[f.spId])) || { p: 140, w: 'fist' };
 const VOWELS = { a: [780, 1250], e: [520, 1850], o: [480, 900], u: [380, 820] };
@@ -3236,7 +3253,7 @@ const G = {
 function startMatch(setup) {
   G.setup = setup; G.arena = ARENA[setup.arena]; G.layers = bakeArena(G.arena);
   G.training = setup.mode === 'training'; G.trainingFullEn = false;
-  G.f = setup.players.map((p, i) => { const f = new Fighter(p.char, i, p.human ? 'human' : 'cpu', p.skin || 0); f.pname = p.name; f.auraCosmetic = p.aura; if (!p.human) f.ai = new AI(f, p.level || Save.data.settings.cpu); return f; });
+  G.f = setup.players.map((p, i) => { const f = new Fighter(p.char, i, p.human ? 'human' : 'cpu', p.skin || 0); f.pname = p.name; f.auraCosmetic = p.aura; if (p.boss) { f.isBoss = true; f.d.maxHp = Math.round(f.d.maxHp * 1.5); f.d.atk *= 1.12; f.hp = f.hpShown = f.d.maxHp; } if (!p.human) f.ai = new AI(f, p.level || Save.data.settings.cpu); return f; });
   if (G.training) G.f[1].ai.dummy = 'idle';
   G.round = 1; G.matchStart = performance.now(); G.matchFrames = 0;
   Save.data.stats.arenasPlayed[setup.arena] = 1; Save.write();
@@ -3622,7 +3639,7 @@ function loop(ts) {
 requestAnimationFrame(loop);
 
 // ---- 10_ui.js ----
-const PAINTED = new Set(['akram','zahir','nefri','amira','morgana','kairo','tigran','itzel','mirage','daidouji','zulu','jann']);
+const PAINTED = new Set(['akram','zahir','nefri','amira','morgana','kairo','tigran','itzel','mirage','daidouji','zulu','jann','sultan','shadow','ironking']);
 // ===== UI: menus, selection, results, progression, tournament =====
 const ACH = [
   { id: 'first_win', name: 'أول انتصار', desc: 'افز بأول مباراة', test: s => s.wins >= 1, prog: s => [Math.min(s.wins, 1), 1] },
@@ -3638,13 +3655,16 @@ const ACH = [
   { id: 'daily', name: 'منضبط', desc: 'أكمل تحديًا يوميًا', test: s => !!s.dailyDone, prog: s => [s.dailyDone ? 1 : 0, 1] },
   { id: 'secret', name: 'السراب', desc: 'افتح الشخصية السرية (5 انتصارات)', test: s => s.wins >= 5, prog: s => [Math.min(s.wins, 5), 5] },
 ];
-const isUnlocked = id => id !== 'mirage' || Save.data.stats.wins >= 5;
+const BOSSES = ['sultan', 'shadow', 'ironking'];
+const bossBeaten = () => Save.data.bosses || (Save.data.bosses = {});
+const nextBoss = () => BOSSES.find(b => !bossBeaten()[b]) || 'ironking';
+const isUnlocked = id => BOSSES.includes(id) ? !!bossBeaten()[id] : (id !== 'mirage' || Save.data.stats.wins >= 5);
 const arenaUnlocked = a => !a.hidden || Object.keys(Save.data.achievements).length >= 4;
 const levelOf = xp => Math.min(10, 1 + Math.floor(Math.sqrt((xp || 0) / 100)));
 const xpFor = lv => 100 * (lv - 1) * (lv - 1);
 const SELECTABLE = () => ROSTER.filter(c => isUnlocked(c.id));
 
-const MALE = new Set(['akram', 'zahir', 'kairo', 'tigran']); // for Arabic verb agreement
+const MALE = new Set(['akram', 'zahir', 'kairo', 'tigran', 'zulu', 'jann', 'sultan', 'shadow', 'ironking']); // for Arabic verb agreement
 const ARENA_TIME = { riyadh: 'ليل', alula: 'نهار', alahsa: 'غروب', jeddah: 'مغرب', alahsa_caves: 'الساحة السرية' };
 const UI = {
   cur: 'title', prev: [], sel: null, arenaCur: 0, menuBg: { a: 0, t: 0, f: null },
@@ -3678,21 +3698,28 @@ const UI = {
     $('selHint').innerHTML = twoHumans ? `لاعب 1: <span class="kbd">WASD</span> تحريك <span class="kbd">F</span> تأكيد <span class="kbd">H</span> زيّ <span class="kbd">G</span> إلغاء &nbsp; لاعب 2: <span class="kbd">الأسهم</span> <span class="kbd">K</span> تأكيد <span class="kbd">O</span> زيّ <span class="kbd">L</span> إلغاء`
       : `<span class="kbd">WASD/الأسهم</span> تحريك <span class="kbd">F/Enter</span> تأكيد <span class="kbd">H</span> تغيير الزي <span class="kbd">G/Esc</span> رجوع — أو اضغط بالفأرة. ${sel.single ? '' : 'اختر مقاتلك ثم الخصم.'}`;
     const g = $('grid'); g.innerHTML = '';
+    const rb = document.createElement('button'); rb.className = 'cell'; rb.innerHTML = '<div style="display:grid;place-items:center;height:100%;font-family:\'Press Start 2P\';font-size:3cqw;color:#ffd34d">?</div><div class="lbl">عشوائي</div>'; rb.onclick = () => this.selRandom();
+    this.slots = [];
     ROSTER.forEach((c, i) => {
+      if (c.boss && !this.slots.includes('r')) { g.appendChild(rb); this.slots.push('r'); while (this.slots.length % 7) { const sp = document.createElement('div'); sp.className = 'cell gap'; g.appendChild(sp); this.slots.push('x'); } }
+      this.slots.push(i);
       const b = document.createElement('button'); b.className = 'cell' + (isUnlocked(c.id) ? '' : ' locked'); b.dataset.i = i; b.setAttribute('aria-label', c.name);
       if (PAINTED.has(c.id)) { const fi = new Image(); fi.src = 'assets/fc_' + c.id + '.webp'; fi.className = 'pface'; fi.alt = ''; b.appendChild(fi); } else b.appendChild(portraitEl(c.id, 0, 96, true)); const l = document.createElement('div'); l.className = 'lbl'; l.textContent = isUnlocked(c.id) ? c.name : '؟؟؟'; b.appendChild(l);
       b.onclick = () => this.selClick(i); b.ondblclick = () => this.selConfirm(this.activePicker());
       g.appendChild(b);
     });
-    const rb = document.createElement('button'); rb.className = 'cell'; rb.innerHTML = '<div style="display:grid;place-items:center;height:100%;font-family:\'Press Start 2P\';font-size:3cqw;color:#ffd34d">?</div><div class="lbl">عشوائي</div>'; rb.onclick = () => this.selRandom(); g.appendChild(rb);
+    if (!this.slots.includes('r')) g.appendChild(rb);
     this.show('select'); this.renderSel();
   },
   activePicker() { const s = this.sel; if (s.simul) return 0; return s.p[0].done ? 1 : 0; },
-  selClick(i) { const s = this.sel; if (!isUnlocked(ROSTER[i].id)) { Audio.sfx('back'); this.toast('افز بـ 5 مباريات لفتح هذه الشخصية'); return; }
+  selClick(i) { const s = this.sel; if (!isUnlocked(ROSTER[i].id)) { Audio.sfx('back'); this.toast(ROSTER[i].boss ? 'اهزم هذا الزعيم في القصة لفتحه' : 'افز بـ 5 مباريات لفتح هذه الشخصية'); return; }
+    if (s.mode === 'story' && ROSTER[i].boss) { Audio.sfx('back'); this.toast('الزعماء غير متاحين كأبطال في القصة'); return; }
     const k = this.activePicker(); if (s.p[k].done && !s.simul) return; if (s.p[k].idx === i) { this.selConfirm(k); return; } s.p[k].idx = i; s.p[k].skin = 0; Audio.sfx('menu'); this.renderSel(); },
   selRandom() { const k = this.activePicker(), pool = SELECTABLE(); const c = pick(pool); this.sel.p[k].idx = ROSTER.indexOf(c); this.sel.p[k].skin = 0; Audio.sfx('menu'); this.selConfirm(k); },
   selMove(k, dx, dy) { const s = this.sel, p = s.p[k]; if (p.done) return; const n = ROSTER.length; let i = p.idx;
-    for (let tries = 0; tries < n; tries++) { i = dy ? (i + dy * 7 + n * 7) % n : (i + dx + n) % n; if (isUnlocked(ROSTER[i].id)) break; if (dy) break; }
+    if (dy) { const sl = this.slots || []; let q = sl.indexOf(i); for (let t = 0; t < 4; t++) { q = (q + dy * 7 + sl.length * 7) % sl.length; if (typeof sl[q] === 'number') break; }
+      if (typeof sl[q] !== 'number') { q = sl.indexOf(i) + dy * 7; while (q >= 0 && q < sl.length && typeof sl[q] !== 'number') q--; } if (typeof sl[q] === 'number') i = sl[q]; }
+    else for (let tries = 0; tries < n; tries++) { i = (i + dx + n) % n; if (isUnlocked(ROSTER[i].id)) break; }
     if (!isUnlocked(ROSTER[i].id)) return; p.idx = i; p.skin = 0; Audio.sfx('menu'); this.renderSel(); },
   selSkin(k) { const p = this.sel.p[k]; if (p.done) return; const id = ROSTER[p.idx].id, lv = levelOf(Save.data.xp[id]);
     let s = p.skin; for (let t = 0; t < 4; t++) { s = (s + 1) % 4; if (lv >= SKIN_LEVEL[s]) break; } if (s !== p.skin) { p.skin = s; Audio.sfx('menu'); this.renderSel(); } else this.toast('ارفع مستوى المقاتل لفتح أزياء جديدة'); },
@@ -4340,6 +4367,12 @@ const STORY = {
     akram: { arena: 'alahsa', n: 'جبل القارة… ساموراي واقف لا يرمش.', pre: ['عين الأوني رأت هذا النزال قبل أن يبدأ.', 'ضربة واحدة تكفي.'], post: 'رأيتُ كل شيء… إلا هذه النهاية.' },
     mirage: { arena: 'alahsa_caves', n: 'كهوف القارة… الشظايا تضيء، والجدران تعكس وجهًا واحدًا.', pre: ['أنا من كسر الختم.', 'كل مقاتل جاء بحلم… وأنا جئت لآخذ الأحلام كلها.'], post: 'لأول مرة… أرى وجهي أنا.' },
   },
+  boss: {
+    intro: 'لكن قبل أن يعود الختم… ظهر زعيمٌ يريده لنفسه.',
+    sultan: { arena: 'riyadh', n: 'الرياض… السلطان ينتظر على عرشه الذهبي.', pre: ['جمعتَ الشظايا؟ جيد… وفّرتَ عليّ التعب.', 'الختم لا يليق إلا بتاج.'], post: 'لم ينحنِ تاجي لأحد… حتى اليوم.' },
+    shadow: { arena: 'alahsa_caves', n: 'الظلام يتحرك في الكهوف… وله وجوه كل الأساطير.', pre: ['أنا ظلّ كل مقاتل هزمته.', 'وكل ضربة منك… أعرفها قبلك.'], post: 'الظل لا يموت… لكنه يتراجع.' },
+    ironking: { arena: 'alula', n: 'العُلا… الأرض تهتز تحت خطوات من حديد.', pre: ['هاها! بنيتُ هذا الدرع لأكسر الأساطير!', 'السحر انتهى… هذا زمن الحديد!'], post: 'مستحيل… حساباتي كانت كاملة!' },
+  },
   heroes: {
     akram: { why: ['معلّمي حرس الختم حتى آخر يومٍ في حياته.', 'سأعيده كما كان.'], r: ['سيفي لا يخرج من غمده عبثًا.', 'الكلام ينتهي هنا.', 'رأيتُ حركتك قبل أن تبدأ.', 'الشرف قبل النصر.'], fin: 'الانعكاس لا يحمل سيفًا حقيقيًا.', end: ['عاد الختم إلى مكانه، وعاد السيف إلى غمده.', 'ومنذ تلك الليلة، صار للساحة حارسٌ جديد.'] },
     zahir: { why: ['رمالي تهمس منذ انكسر الختم.', 'لن تهدأ حتى أجمعه.'], r: ['الأرض كلها تقاتل معي.', 'الرمال صبورة، وأنا كذلك.', 'كل قلعة تعود رملًا في النهاية.', 'خطوة أخرى وتبتلعك الأرض.'], fin: 'أنا سيد الصحراء… والسراب ابنها الضائع.', end: ['الآن أسمعها… الرمال نائمة أخيرًا.', 'ودُفن الختم حيث لا تصل إليه إلا الريح.'] },
@@ -4362,8 +4395,8 @@ const Story = {
   hub(push = true) {
     const s = this.s(), foes = this.foes(s.hero), lvN = { easy: 'سهل', normal: 'متوسط', hard: 'صعب' };
     $('stHero').innerHTML = `<img src="assets/fc_${s.hero}.webp" alt=""><div><b>${CHAR[s.hero].name}</b><small>${CHAR[s.hero].title}</small></div>`;
-    $('stMap').innerHTML = foes.map((id, i) => { const won = i < s.ch || (i === s.ch && s.phase === 'post'), cur = i === s.ch && !won;
-      return `<div class="sc ${won ? 'w' : cur ? 'c' : 'l'}"><img src="assets/fc_${id}.webp" alt=""><b>${won || cur ? CHAR[id].name : '؟؟؟'}</b><small>${won ? 'تم ✓' : 'الفصل ' + (i + 1) + ' • ' + lvN[this.level(i)]}</small></div>`; }).join('');
+    $('stMap').innerHTML = foes.map((id, i) => { const won = i < s.ch || (i === s.ch && ['post', 'bpre', 'bpost'].includes(s.phase)), cur = i === s.ch && !won;
+      return `<div class="sc ${won ? 'w' : cur ? 'c' : 'l'}"><img src="assets/fc_${id}.webp" alt=""><b>${won || cur ? CHAR[id].name : '؟؟؟'}</b><small>${won ? 'تم ✓' : 'الفصل ' + (i + 1) + ' • ' + lvN[this.level(i)]}</small></div>`; }).join('') + (b => { const cur = ['bpre', 'bpost'].includes(s.phase); return `<div class="sc boss ${cur ? 'c' : 'l'}"><img src="assets/fc_${b}.webp" alt=""><b>${cur || bossBeaten()[b] ? CHAR[b].name : '؟؟؟'}</b><small>الزعيم • ${lvN.hard}</small></div>`; })(s.boss || nextBoss());
     const d = Object.keys(s.done); $('stDone').textContent = d.length ? 'أنهيت القصة بـ: ' + d.map(id => CHAR[id].name).join('، ') : '';
     UI.show('story', push); $('stGo').focus({ preventScroll: true });
   },
@@ -4375,6 +4408,7 @@ const Story = {
       const pro = STORY.prologue.map(t => ['n', t]);
       pro.push(['n', s.hero === 'mirage' ? 'ومن بين الشظايا… خرجت من كسرته.' : `وواحدة منها وقعت في يد ${CHAR[s.hero].name}.`]);
       this.scene({ arena: 'alahsa_caves', title: 'البداية', sub: CHAR[s.hero].name, L: s.hero, lines: [...pro, ...H.why.map(me)] }, () => { s.phase = 'pre'; Save.write(); this.resume(); }); return; }
+    if (s.phase === 'bpre' || s.phase === 'bpost') { this.bossStep(); return; }
     const id = this.foe(), F = STORY.foes[id], last = s.ch === this.foes(s.hero).length - 1;
     if (s.phase === 'pre') {
       this.scene({ arena: F.arena, title: last ? 'الفصل الأخير' : 'الفصل ' + (s.ch + 1), sub: ARENA[F.arena].name.replace(/\s*\(.*\)$/, ''), L: s.hero, R: id, lines: [['n', F.n], ...F.pre.map(t => [id, t]), me(last ? H.fin : H.r[s.ch % H.r.length])] }, () => this.fight()); return; }
@@ -4382,15 +4416,23 @@ const Story = {
     const lines = [[id, F.post]];
     if (!last) { const got = s.ch + (s.hero === 'mirage' ? 1 : 2); lines.push(['n', got >= 8 ? 'اكتملت الشظايا الثماني… لكن الختم لا يزال ينبض.' : `الشظايا: ${got} من 8`]); }
     this.scene({ arena: F.arena, L: s.hero, R: id, beaten: true, lines }, () => {
-      if (last) { this.finale(); return; } s.ch++; s.phase = 'pre'; Save.write(); this.hub(false); UI.prev = ['menu']; });
+      if (last) { s.phase = 'bpre'; s.boss = nextBoss(); Save.write(); this.resume(); return; } s.ch++; s.phase = 'pre'; Save.write(); this.hub(false); UI.prev = ['menu']; });
   },
-  finale() { const s = this.s(), hero = s.hero, H = STORY.heroes[hero];
+  finale() { const s = this.s(), hero = s.hero, H = STORY.heroes[hero]; s.phase = 'end';
     this.scene({ arena: 'riyadh', title: 'النهاية', sub: CHAR[hero].name + ' – ' + CHAR[hero].title, L: hero, end: true, lines: [['n', 'التحمت الشظايا، وعاد الختم إلى الساحة.'], [hero, H.end[0]], ['n', H.end[1]]] }, () => {
       s.done[hero] = 1; s.hero = null; s.ch = 0; s.phase = 'intro'; Save.write(); UI.toMenu(); UI.toast('أنهيت القصة بـ' + CHAR[hero].name + '!'); }); },
+  bossStep() { const s = this.s(), b = s.boss || (s.boss = nextBoss()), B = STORY.boss[b], H = STORY.heroes[s.hero], an = ARENA[B.arena].name.replace(/\s*\(.*\)$/, '');
+    if (s.phase === 'bpre') { this.scene({ arena: B.arena, title: 'الزعيم', sub: CHAR[b].name, L: s.hero, R: b, lines: [['n', STORY.boss.intro], ['n', B.n], ...B.pre.map(t => [b, t]), [s.hero, H.fin]] }, () => {
+        const set = Save.data.settings; UI.lastSetup = { mode: 'story', arena: B.arena, rounds: set.rounds, players: [{ char: s.hero, skin: s.skin || 0, human: true, name: set.p1Name, aura: levelOf(Save.data.xp[s.hero]) >= 8 }, { char: b, skin: 0, human: false, name: 'الزعيم', level: 'hard', boss: true }] };
+        UI.openVS(UI.lastSetup); }); return; }
+    this.scene({ arena: B.arena, L: s.hero, R: b, beaten: true, lines: [[b, B.post], ['n', 'سقط الزعيم، وانفتح طريق الختم.']] }, () => {
+      const first = !bossBeaten()[b]; bossBeaten()[b] = 1; s.boss = null; Save.write();
+      if (first) setTimeout(() => { UI.toast('فُتح الزعيم: ' + CHAR[b].name + '! تقدر تلعب به الآن'); Audio.sfx('unlock'); }, 1500);
+      this.finale(); }); },
   fight() { const s = this.s(), id = this.foe(), set = Save.data.settings;
     UI.lastSetup = { mode: 'story', arena: STORY.foes[id].arena, rounds: set.rounds, players: [{ char: s.hero, skin: s.skin || 0, human: true, name: set.p1Name, aura: levelOf(Save.data.xp[s.hero]) >= 8 }, { char: id, skin: 0, human: false, name: 'الفصل ' + (s.ch + 1), level: this.level(s.ch) }] };
     UI.openVS(UI.lastSetup); },
-  won() { this.s().phase = 'post'; Save.write(); },
+  won() { const s = this.s(); s.phase = s.phase === 'bpre' ? 'bpost' : 'post'; Save.write(); },
   // ---------- scene player ----------
   scene(sc, done) {
     this.q = sc.lines; this.i = -1; this.done = done; this.sc = sc; clearTimeout(this.cardT);
@@ -4479,5 +4521,8 @@ function trEN(str) {
 })();
 // switching language reloads the game so every screen is rebuilt in the new language
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#setBody .seg')) setTimeout(() => { const l = Save.data.settings.lang || 'ar'; if (l !== I18N.lang) { Save.write(); location.reload(); } }, 60); }, true);
+
+// boss translations
+Object.assign(I18N_EN, {"السلطان": "The Sultan", "ظل الأساطير": "Shadow of Legends", "الملك الحديدي": "The Iron King", "الزعيم الذهبي": "The Golden Boss", "الزعيم الخفي": "The Hidden Boss", "الزعيم الأخير": "The Final Boss", "الزعيم": "BOSS", "قبضات ذهبية – رمال ونار": "Golden fists – sand and fire", "مخالب الظل – انتقال آني": "Shadow claws – teleport", "درع آلي – صواريخ وليزر": "Mech armor – missiles and laser", "رمال الملك": "King's Sands", "رمال ذهبية تنفجر من تحت الخصم": "Golden sand bursts from under the opponent", "غضب التاج": "Wrath of the Crown", "موجة نار ذهبية تنطلق من يده": "A wave of golden fire bursts from his hand", "جسد الظل": "Shadow Body", "نسخة الظل": "Shadow Clone", "نسخة من الظل تندفع على الخصم": "A shadow copy dashes at the opponent", "ظلام الأساطير": "Darkness of Legends", "كرة ظلام ثم أعمدة ظل تنفجر تحت الخصم": "An orb of darkness, then shadow pillars erupt under the opponent", "هيكل حديدي": "Iron Frame", "وابل الصواريخ": "Missile Barrage", "صواريخ موجهة تلاحق الخصم": "Homing missiles chase the opponent", "ليزر المفاعل": "Reactor Laser", "شعاع طاقة هائل من صدره يكتسح الساحة": "A huge energy beam from his chest sweeps the arena", "انحنوا للتاج": "Bow to the crown", "أنا ظلّك": "I am your shadow", "زمن الحديد!": "The age of iron!", "اهزم هذا الزعيم في القصة لفتحه": "Beat this boss in story mode to unlock", "الزعماء غير متاحين كأبطال في القصة": "Bosses can't be story heroes", "لكن قبل أن يعود الختم… ظهر زعيمٌ يريده لنفسه": "But before the seal returned… a boss appeared who wants it for himself", "الرياض… السلطان ينتظر على عرشه الذهبي": "Riyadh… the Sultan waits on his golden throne", "جمعتَ الشظايا؟ جيد… وفّرتَ عليّ التعب": "You gathered the shards? Good… you saved me the trouble", "الختم لا يليق إلا بتاج": "The seal belongs only to a crown", "لم ينحنِ تاجي لأحد… حتى اليوم": "My crown never bowed to anyone… until today", "الظلام يتحرك في الكهوف… وله وجوه كل الأساطير": "Darkness moves in the caves… wearing the faces of every legend", "أنا ظلّ كل مقاتل هزمته": "I am the shadow of every fighter you beat", "وكل ضربة منك… أعرفها قبلك": "And every strike of yours… I know before you do", "الظل لا يموت… لكنه يتراجع": "A shadow never dies… but it retreats", "العُلا… الأرض تهتز تحت خطوات من حديد": "AlUla… the ground shakes under iron steps", "هاها! بنيتُ هذا الدرع لأكسر الأساطير!": "Haha! I built this armor to break legends!", "السحر انتهى… هذا زمن الحديد!": "Magic is over… this is the age of iron!", "مستحيل… حساباتي كانت كاملة!": "Impossible… my calculations were perfect!", "سقط الزعيم، وانفتح طريق الختم": "The boss has fallen, and the way to the seal is open", "فُتح الزعيم": "Boss unlocked", "تقدر تلعب به الآن": "You can play as him now", "بطيء جدًا": "Very slow"}); TRC.clear();
 </script>
 </body></html>
