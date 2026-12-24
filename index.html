@@ -4416,8 +4416,15 @@ const STORY = {
 };
 const Story = {
   q: [], i: 0, done: null, typeT: null, full: '',
-  s() { return Save.data.story; },
-  foes(hero) { const p = STORY.paths[hero] || STORY.order.filter(id => id !== hero && id !== 'mirage'); return hero === 'mirage' ? p : [...p, 'mirage']; },
+  s() { const s = Save.data.story; if (s.hero && s.pathV !== 2) this.fixPath(s); return s; },
+  // random rivals: every story gets its own shuffled list (kept in the save)
+  randPath(hero, keep = []) { const n = hero === 'mirage' ? 9 : 8;
+    const pool = ROSTER.filter(c => !c.secret && c.id !== hero && !keep.includes(c.id) && STORY.foes[c.id]).map(c => c.id);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    return [...keep, ...pool].slice(0, n); },
+  fixPath(s) { const old = STORY.paths[s.hero] || []; const done = ['post', 'bpre', 'bpost', 'end'].includes(s.phase) ? s.ch + 1 : s.ch;
+    s.path = this.randPath(s.hero, old.slice(0, Math.min(done, old.length))); s.pathV = 2; Save.write(); },
+  foes(hero) { const s = Save.data.story; const p = (s.hero === hero && Array.isArray(s.path) && s.path.length) ? s.path : (STORY.paths[hero] || STORY.order.filter(id => id !== hero && id !== 'mirage')); return hero === 'mirage' ? p : [...p, 'mirage']; },
   foe() { const s = this.s(); return this.foes(s.hero)[s.ch]; },
   level(ch) { return ch < 2 ? 'easy' : ch < 5 ? 'normal' : 'hard'; },
   open() { const s = this.s(); if (s.hero && CHAR[s.hero]) this.hub(); else UI.openSelect('story'); },
@@ -4429,7 +4436,7 @@ const Story = {
     const d = Object.keys(s.done); $('stDone').textContent = d.length ? 'أنهيت القصة بـ: ' + d.map(id => CHAR[id].name).join('، ') : '';
     UI.show('story', push); $('stGo').focus({ preventScroll: true });
   },
-  begin(hero, skin) { Object.assign(this.s(), { hero, skin, ch: 0, phase: 'intro' }); Save.write(); this.resume(); },
+  begin(hero, skin) { Object.assign(Save.data.story, { hero, skin, ch: 0, phase: 'intro', path: this.randPath(hero), pathV: 2 }); Save.write(); this.resume(); },
   // lines: [who, text] where who = 'n' (narrator) or a fighter id
   resume() {
     const s = this.s(), H = STORY.heroes[s.hero], me = t => [s.hero, t];
