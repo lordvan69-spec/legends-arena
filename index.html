@@ -826,6 +826,7 @@ const Audio = {
       const len = this.ctx.sampleRate * 1.5; this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const d = this.noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
       if (this.pending) { const p = this.pending; this.pending = null; this.play(p); }
+      this.annLoad();
     } catch (e) { this.ctx = null; }
   },
   // unlock on every user gesture until the context is really running (Safari / iPhone / iframes)
@@ -837,6 +838,14 @@ const Audio = {
     if (!this.track && this.pendingMenu) this.play(this.pendingMenu);
     soundBadge();
   },
+  // announcer voice (Kenney Voiceover Pack: Fighter, CC0): all lines in one file, [start, length] in seconds
+  ANN: {"round_1": [0.0, 1.252], "round_2": [1.652, 1.291], "round_3": [3.343, 1.329], "round_4": [5.072, 1.413], "round_5": [6.885, 1.466], "final_round": [8.752, 1.492], "fight": [10.644, 0.656], "ready": [11.7, 0.881], "you_win": [12.981, 1.045], "you_lose": [14.426, 1.175], "player_1": [16.001, 1.17], "player_2": [17.572, 1.156], "winner": [19.128, 1.211], "flawless_victory": [20.739, 1.649], "time": [22.788, 0.892], "its_a_tie": [24.079, 1.18], "combo": [25.659, 1.009], "choose_your_character": [27.068, 1.877], "story_mode": [29.346, 1.496], "game_over": [31.241, 1.581]},
+  annLoad() { if (this.annBuf || this.annLoading || !this.ctx) return; this.annLoading = true;
+    fetch('assets/announcer.mp3').then(r => r.arrayBuffer()).then(b => new Promise((ok, no) => this.ctx.decodeAudioData(b, ok, no))).then(buf => { this.annBuf = buf; })
+      .catch(() => { try { this.annEl = new window.Audio('assets/announcer.mp3'); this.annEl.preload = 'auto'; } catch (e) {} }); },
+  ann(name, delay = 0) { const seg = this.ANN[name]; if (!seg) return; this.init(); if (!this.ctx) return; this.annLoad();
+    if (this.annBuf) { try { const src = this.ctx.createBufferSource(), g = this.ctx.createGain(); src.buffer = this.annBuf; g.gain.value = 1.2; src.connect(g); g.connect(this.sfxBus); src.start(this.ctx.currentTime + delay, Math.max(0, seg[0] - .04), seg[1] + .12); } catch (e) {} return; }
+    if (this.annEl) setTimeout(() => { try { const el = this.annEl; el.currentTime = Math.max(0, seg[0] - .04); el.volume = Math.min(1, Save.data.settings.sfx); el.play().catch(() => {}); clearTimeout(this.annStopT); this.annStopT = setTimeout(() => el.pause(), (seg[1] + .1) * 1000); } catch (e) {} }, delay * 1000); },
   applyVolumes() {
     if (!this.ctx) return; const s = Save.data.settings;
     const set = (g, v) => { const t = this.ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(v, t, .02); };
@@ -2798,7 +2807,7 @@ function hitFighter(att, def, h, px, py) {
   def.hp -= dmg; def.tookDamageRound = true; def.flash = 1;
   if (att) { att.stats.dmg += dmg; att.stats.hits++; }
   def.comboTaken++; def.comboDmg += dmg;
-  if (att) { att.stats.maxCombo = Math.max(att.stats.maxCombo, def.comboTaken); G.comboShow = { side: att.side, n: def.comboTaken, dmg: Math.round(def.comboDmg), t: 90 }; }
+  if (att) { att.stats.maxCombo = Math.max(att.stats.maxCombo, def.comboTaken); G.comboShow = { side: att.side, n: def.comboTaken, dmg: Math.round(def.comboDmg), t: 90 }; if (def.comboTaken === 5) Audio.ann('combo'); }
   const life = (h.lifesteal || 0) + (att && ['morgana', 'noctura', 'bryda'].includes(att.id) ? .15 : 0);
   if (att && life) { att.hp = Math.min(att.d.maxHp, att.hp + dmg * life); if (dmg * life > 6) G.parts.text(att.x, att.y - 84, '+' + Math.round(dmg * life), '#ff6b7d', 5, 36); }
   if (armored) { def.armor--; G.parts.ring(def.x, def.y - 40, '#ffd34d', 24, 14, 2); }
@@ -3359,12 +3368,13 @@ function update() {
   if (G.slowmo > 0) { G.slowmo--; if (G.slowmo % 3) { G.parts.update(); return; } }
   G.stateT++; G.matchFrames++;
   // round state machine
-  if (G.state === 'intro') { if (G.stateT === 2) Audio.sfx('round'); if (G.stateT === 70) Audio.sfx('fight'); if (G.stateT >= 100) { G.state = 'fight'; G.stateT = 0; } }
+  if (G.state === 'intro') { if (G.stateT === 2) { Audio.sfx('round'); if (G.training) Audio.ann('ready'); else { const need = Math.ceil(G.setup.rounds / 2), fin = G.setup.rounds > 1 && G.f.every(f => f.roundsWon === need - 1); Audio.ann(fin ? 'final_round' : 'round_' + Math.min(5, G.round)); } } if (G.stateT === 70) { Audio.sfx('fight'); Audio.ann('fight'); } if (G.stateT >= 100) { G.state = 'fight'; G.stateT = 0; } }
   else if (G.state === 'fight') {
     if (++G.timerF >= 60) { G.timerF = 0; if (G.timer !== Infinity) { G.timer--; if (G.timer <= 0) timeOver(); } }
     arenaEvents();
   } else if (G.state === 'ko') {
     const { winner, loser } = G.koInfo;
+    if (G.stateT === 40 && !G.koInfo.timeout) annResult();
     if (G.stateT === 60 && winner && winner.state !== 'ko') { winner.setState('victory'); winner.act = null; winner.hb = null; }
     if (G.stateT === 150) endRound(winner);
   }
@@ -3501,14 +3511,23 @@ function arenaEvents() {
 }
 function timeOver() {
   const [a, b] = G.f; const pa = a.hp / a.d.maxHp, pb = b.hp / b.d.maxHp;
-  G.state = 'ko'; G.stateT = 0; Audio.sfx('ko'); G.timeOverBanner = 150;
+  G.state = 'ko'; G.stateT = 0; Audio.sfx('ko'); G.timeOverBanner = 150; Audio.ann('time');
   const winner = pa === pb ? null : (pa > pb ? a : b);
   G.koInfo = { winner, loser: winner ? winner.opp : null, timeout: true };
   if (winner) { winner.setState('victory'); winner.opp.setState('defeat'); }
   if (!winner) { G.koInfo.draw = true; }
+  annResult(1.1);
   // endRound when timer expires
   G.stateT = 60; // skip to the victory pose window
 }
+// announcer after a KO / time over: flawless, then the match result on the deciding round
+function annResult(delay = 0) { const k = G.koInfo; if (!k || G.training) return; if (k.draw) { Audio.ann('its_a_tie', delay); return; }
+  const w = k.winner, need = Math.ceil(G.setup.rounds / 2), last = !!w && w.roundsWon + 1 >= need;
+  if (k.perfect) { Audio.ann('flawless_victory', delay); if (!last) return; delay += 1.8; }
+  if (!last) return; const hum = G.f.filter(f => f.ctrl === 'human').length;
+  if (hum === 1) Audio.ann(w.ctrl === 'human' ? 'you_win' : 'you_lose', delay);
+  else if (hum === 2) { Audio.ann(w.side ? 'player_2' : 'player_1', delay); Audio.ann('winner', delay + 1.3); }
+  else Audio.ann('winner', delay); }
 function endRound(winner) {
   if (winner && G.koInfo && !G.koInfo.draw) { winner.roundsWon++;
     if (G.koInfo.perfect && winner.ctrl === 'human') { Save.data.stats.perfects++; }
@@ -3823,7 +3842,7 @@ const UI = {
       g.appendChild(b);
     });
     if (!this.slots.includes('r')) g.appendChild(rb);
-    this.show('select'); this.renderSel();
+    this.show('select'); this.renderSel(); if (mode !== 'story') Audio.ann('choose_your_character', .15);
   },
   activePicker() { const s = this.sel; if (s.simul) return 0; return s.p[0].done ? 1 : 0; },
   selClick(i) { const s = this.sel; if (!isUnlocked(ROSTER[i].id)) { Audio.sfx('back'); this.toast(lockHint(ROSTER[i].id)); return; }
@@ -3986,7 +4005,7 @@ const UI = {
     const add = (t, fn) => { const b = document.createElement('button'); b.className = 'btn' + (btns.children.length ? '' : ' gold'); b.textContent = t; b.onclick = () => { Audio.sfx('select'); fn(); }; btns.appendChild(b); return b; };
     if (set.mode === 'tourney') add('متابعة البطولة', () => tourneyAfter(res));
     else if (set.mode === 'story') {
-      if (youLost) add('إعادة المحاولة', () => this.openVS(this.lastSetup)); else add('متابعة القصة', () => Story.resume());
+      if (youLost) { Audio.ann('game_over', .5); add('إعادة المحاولة', () => this.openVS(this.lastSetup)); } else add('متابعة القصة', () => Story.resume());
       add('القائمة الرئيسية', () => { this.prev = []; this.toMenu(); });
     }
     else {
@@ -4552,7 +4571,7 @@ const Story = {
   foes(hero) { const s = Save.data.story; const p = (s.hero === hero && Array.isArray(s.path) && s.path.length) ? s.path : (STORY.paths[hero] || STORY.order.filter(id => id !== hero && id !== 'mirage')); return hero === 'mirage' ? p : [...p, 'mirage']; },
   foe() { const s = this.s(); return this.foes(s.hero)[s.ch]; },
   level(ch) { return ch < 2 ? 'easy' : ch < 5 ? 'normal' : 'hard'; },
-  open() { const s = this.s(); if (s.hero && CHAR[s.hero]) this.hub(); else UI.openSelect('story'); },
+  open() { Audio.ann('story_mode'); const s = this.s(); if (s.hero && CHAR[s.hero]) this.hub(); else UI.openSelect('story'); },
   hub(push = true) {
     const s = this.s(), foes = this.foes(s.hero), lvN = { easy: 'سهل', normal: 'متوسط', hard: 'صعب' };
     $('stHero').innerHTML = `<img src="assets/fc_${s.hero}.webp" alt=""><div><b>${CHAR[s.hero].name}</b><small>${CHAR[s.hero].title}</small></div>`;
