@@ -373,31 +373,31 @@ body:has(#menu.on) #sndBtn{display:none}
 <!-- VS -->
 <style>
 #vs{direction:ltr;overflow:hidden;background:#0c0714}
-#vs .vwrap{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-between;padding-top:5.2cqw}
-#vs .vbg{position:absolute;inset:-3%;background:#0c0714 center/cover no-repeat;filter:saturate(1.1) brightness(.9)}
+#vs .vwrap{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:space-between;padding:4.6cqw 4cqw 0}
+#vs .vbg{position:absolute;inset:0;background:#0c0714 url(assets/vs_bg.webp) center/100% 100% no-repeat}#vs .vtint,#vs .vstripes,#vs .vline{display:none}
 #vs .vtint{position:absolute;inset:0;background:linear-gradient(115deg,rgba(13,42,82,.8) 0 49.6%,rgba(12,7,20,.96) 49.6% 50.4%,rgba(82,16,32,.8) 50.4%)}
 #vs .vstripes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 3cqw,rgba(255,255,255,.045) 3cqw 3.4cqw);animation:slide 1s linear infinite}@keyframes slide{to{background-position:6cqw 0}}
 #vs .vline{position:absolute;left:50%;top:-25%;width:.45cqw;height:150%;margin-left:-.22cqw;transform:rotate(25deg);background:linear-gradient(transparent,rgba(255,236,170,.95) 50%,transparent) 0 -60% / 100% 35% no-repeat,#ffd36a;box-shadow:0 0 1.6cqw #ffb43a,0 0 .4cqw #fff3c0;opacity:.85}
-#vs .side{position:relative;z-index:2;direction:rtl;width:42%;display:flex;flex-direction:column;align-items:center;gap:.35cqw}
-#vs .vart{height:33cqw;width:100%;display:flex;justify-content:center;align-items:flex-end;cursor:pointer}
-#vs .vart img,#vs .vart canvas{height:100%;width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 1.5cqw var(--g,#fff))}
-#vs .nm{font-family:Lalezar;font-size:4.2cqw;line-height:1;text-shadow:.3cqw .3cqw 0 #0c0714}
+#vs .side{position:relative;z-index:2;direction:rtl;width:38%;display:flex;flex-direction:column;align-items:center;gap:.3cqw}
+#vs .vart{height:34cqw;width:100%;display:flex;justify-content:center;align-items:flex-end;cursor:pointer}
+#vs .vart img,#vs .vart canvas{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#vs .nm{font-family:Lalezar;font-size:4.4cqw;line-height:1;margin-top:-1.5cqw;color:#fff3d0;text-shadow:.25cqw .25cqw 0 #3a1a00,0 0 .15cqw #c8963c,0 0 1.4cqw rgba(0,0,0,.9)}
 #vs .en{font-family:"Press Start 2P";font-size:.9cqw;letter-spacing:.2cqw;color:var(--g,#fff);opacity:.9;direction:ltr}
 #vs .pl{font-size:1.35cqw;color:#ddd3f0}
 #vs .q{max-width:92%;margin-top:.3cqw;padding:.45cqw 1.2cqw;background:rgba(10,6,16,.78);box-shadow:inset 0 0 0 .12cqw var(--g,#fff),0 0 1cqw rgba(0,0,0,.5);border-radius:.6cqw;font-size:1.45cqw;color:#fff;text-align:center}#vs .q::before{content:'« '}#vs .q::after{content:' »'}
 #vs .mid{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#vs .mid b{font-family:"Press Start 2P";font-weight:400;font-size:8cqw;color:var(--gold);text-shadow:.5cqw .5cqw 0 #0c0714,0 0 2cqw rgba(255,180,60,.6)}
-#vs .ar{position:absolute;top:1.1cqw;inset-inline:0;z-index:3;text-align:center;pointer-events:none}
+#vs .mid img{width:21cqw;margin-top:-2cqw;filter:drop-shadow(0 0 1.5cqw rgba(255,170,40,.55)) drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.7))}
+#vs .ar{position:absolute;top:3.6cqw;inset-inline:0;z-index:3;text-align:center;pointer-events:none}
 #vs .ar small{display:block;font-size:1.1cqw;color:#ffd36a;letter-spacing:.1cqw}
 #vs .ar span{font-family:Lalezar;font-size:2.8cqw;line-height:1.1;color:#fff;text-shadow:.25cqw .25cqw 0 #0c0714,0 0 1.2cqw rgba(0,0,0,.8)}
-#vs .vfoot{position:absolute;bottom:1cqw;left:30%;right:30%;z-index:3;text-align:center;pointer-events:none}
+#vs .vfoot{position:absolute;bottom:4cqw;left:30%;right:30%;z-index:3;text-align:center;pointer-events:none}
 #vs .vinfo{display:flex;justify-content:center;gap:1.2cqw;font-size:1.35cqw;color:#fff;text-shadow:0 0 .6cqw #000}
 #vs .vinfo span{background:rgba(10,6,16,.7);padding:.15cqw .8cqw;border-radius:.4cqw}
 #vs .vtip{margin-top:.35cqw;font-size:1.2cqw;color:#e8dcc0;text-shadow:0 0 .6cqw #000}
 #vs .vflash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
 #vs.play .side{animation:slideL .45s cubic-bezier(.2,.9,.3,1)}#vs.play .side.r{animation-name:slideR}
 #vs.play .vbg{animation:vsZoom 4s ease-out forwards}
-#vs.play .mid b{animation:vsSlam .35s .4s cubic-bezier(.2,1.5,.4,1) both,pulse .6s 1s ease-in-out infinite alternate}
+#vs.play .mid img{animation:vsSlam .35s .4s cubic-bezier(.2,1.5,.4,1) both,pulse .6s 1s ease-in-out infinite alternate}
 #vs.play .vflash{animation:vsFlash .5s .62s ease-out}
 #vs.play .vwrap{animation:vsShake .4s .62s}
 #vs.play .vline{animation:vsShine 1.1s .6s linear infinite}
@@ -414,7 +414,7 @@ body:has(#menu.on) #sndBtn{display:none}
   <div class="vwrap" id="vsWrap">
     <div class="vbg" id="vsBg"></div><div class="vtint"></div><div class="vstripes"></div><div class="vline"></div>
     <div class="side" id="vsL"></div><div class="side r" id="vsR"></div>
-    <div class="mid"><b>VS</b></div>
+    <div class="mid"><img src="assets/vs_logo.webp" alt="VS"></div>
     <div class="ar"><small>الساحة</small><span id="vsArena"></span></div>
     <div class="vfoot"><div class="vinfo" id="vsInfo"></div><div class="vtip" id="vsTip"></div></div>
   </div>
@@ -3911,11 +3911,11 @@ const UI = {
     if (p0 && p1 && p0.char === p1.char && (p0.skin || 0) === (p1.skin || 0)) p1.skin = ((p0.skin || 0) + 1) % 4; // mirror match: other outfit colour
     const pick2 = id => { const L = VS_LINES[id] || [(VOICE[id] || {}).win || '']; return L[Math.floor(Math.random() * L.length)]; };
     this.vsQ = [pick2(p0.char), pick2(p1.char)]; if (p0.char === p1.char && VS_LINES[p0.char]) this.vsQ = VS_LINES[p0.char].slice(0, 2); this.vsTauntT = [0, 0];
-    const side = (el, p, i) => { el.innerHTML = ''; const wrap = document.createElement('div'); wrap.className = 'vart'; const node = artEl(p.char, p.skin, 'vsart'); const src = (ART[artId(p.char)] || {}).src || 1;
-      if (!customPortrait(p.char) && ((i === 1 && src === 1) || (i === 0 && src === -1))) node.style.transform = 'scaleX(-1)'; el.style.setProperty('--g', CHAR[p.char].look.glow); wrap.appendChild(node); el.appendChild(wrap);
+    const side = (el, p, i) => { el.innerHTML = ''; const wrap = document.createElement('div'); wrap.className = 'vart'; const node = artEl(p.char, p.skin, 'vsart'); if (!customPortrait(p.char)) { node.src = 'assets/pt_' + p.char + '.webp'; node.onerror = () => { node.onerror = null; node.src = artURL(p.char); }; }
+      if (!customPortrait(p.char) && i === 1) node.style.transform = 'scaleX(-1)'; el.style.setProperty('--g', CHAR[p.char].look.glow); wrap.appendChild(node); el.appendChild(wrap);
       el.insertAdjacentHTML('beforeend', `<div class="nm">${CHAR[p.char].name}</div><div class="en">${CHAR[p.char].en || ''}</div><div class="pl">${esc(p.name || '')} • ${CHAR[p.char].title}</div><div class="q">${this.vsQ[i]}</div>`); };
     side($('vsL'), p0, 0); side($('vsR'), p1, 1); const A = ARENA[setup.arena];
-    $('vsArena').textContent = A.name; $('vsBg').style.backgroundImage = A.img ? `url(assets/maps/${A.id}.webp)` : '';
+    $('vsArena').textContent = A.name;
     const lvN = { easy: 'سهل', normal: 'متوسط', hard: 'صعب' }, info = [];
     if (setup.mode === 'training') info.push('تدريب'); else info.push(setup.rounds === 1 ? 'جولة واحدة' : 'أفضل ' + setup.rounds);
     if (setup.mode === 'story') info.push(p1.boss ? 'الزعيم' : p1.name);
