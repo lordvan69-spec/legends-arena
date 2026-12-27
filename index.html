@@ -2982,10 +2982,14 @@ const ULTS = {
   },
   amira(f, o) {
     rushUlt(f, o, { speed: 10, frames: 14, pose: 'dash', onConnect: (f, o) => {
-      const seq = [], n = 10; Audio.sfx('slash');
-      for (let i = 0; i < n; i++) seq.push([3 + i * 5, () => { f.x = clamp(o.x + (i % 2 ? 1 : -1) * 28, 18, STAGE_W - 18); f.facing = o.x >= f.x ? 1 : -1; f.ghost(); f.setPoseHint(i % 2 ? 'slashUp1' : 'slash1');
-        G.slashes.push({ x: o.x, y: o.y - 40, a: rnd(-1.4, 1.4), t: 0, c: '#38c7ff', len: 64 }); ultHit(f, o, i === n - 1 ? 74 : 25, { final: i === n - 1, knock: true, kb: 5, sfx: 'slash' }); }]);
-      seq.push([5 + n * 5, () => endGrab(f, o, 6, 5)]); timeline(seq);
+      const seq = [], n = 10; Audio.sfx('slash'); f.ultPose = 160;
+      for (let i = 0; i < n - 1; i++) seq.push([3 + i * 5, () => { f.x = clamp(o.x + (i % 2 ? 1 : -1) * 28, 18, STAGE_W - 18); f.facing = o.x >= f.x ? 1 : -1; f.ghost(); f.setPoseHint(i % 2 ? 'slashUp1' : 'slash1'); f.ultPose = 150;
+        G.slashes.push({ x: o.x, y: o.y - 40, a: rnd(-1.4, 1.4), t: 0, c: '#38c7ff', len: 64 }); ultHit(f, o, 25, { knock: true, kb: 5, sfx: 'slash' }); }]);
+      // finisher: step back, then hold the giant blue X while the last hit lands
+      const T = 3 + n * 5;
+      seq.push([T, () => { let d = f.facing; if (o.x - d * 62 < 18 || o.x - d * 62 > STAGE_W - 18) d = -d; f.x = clamp(o.x - d * 62, 18, STAGE_W - 18); f.facing = d; f.ghost(); f.ultPose = 100; Audio.sfx('whoosh', .8); }]);
+      seq.push([T + 8, () => ultHit(f, o, 74, { final: true, knock: true, kb: 5, sfx: 'slash' })]);
+      seq.push([T + 40, () => endGrab(f, o, 6, 5)]); timeline(seq);
     } });
   },
   itzel(f, o) {
