@@ -1514,7 +1514,8 @@ function loadArt(onProgress) {
     if (ART[id].poses) { POSE_IMG[id] = {}; for (const p in ART[id].poses) if (!ART[id].poses[p][3]) jobs.push(['assets/' + id + '_' + p + '.webp', im => POSE_IMG[id][p] = im]); }
   }
   for (const a of ARENAS) if (a.img) { jobs.push(['assets/maps/' + a.id + '.webp', im => MAP_IMG[a.id] = im]); if (IMG_LIFE_DATA[a.id]) jobs.push(['assets/maps/' + a.id + '_sky.png', im => SKY_IMG[a.id] = im]); }
-  for (const k of ['laser','storm','muzzle1','muzzle2','muzzle3','impact1','impact2','impact3','spirit1','spirit2','spirit3']) jobs.push(['assets/fx_' + k + '.webp', im => IMG['fx_' + k] = im]);
+  // strike effects: one sheet, cut into pieces once it has loaded (keeps the number of hosted files down)
+  jobs.push(['assets/fx.webp', im => im.addEventListener('load', () => { for (const [k, r] of Object.entries({"storm": [0, 0, 1295, 469], "spirit3": [0, 473, 457, 321], "muzzle3": [461, 473, 413, 320], "impact3": [878, 473, 444, 317], "spirit2": [0, 798, 249, 279], "impact2": [253, 798, 335, 219], "muzzle2": [592, 798, 268, 206], "laser": [0, 1081, 1544, 192], "impact1": [0, 1277, 183, 146], "spirit1": [187, 1277, 120, 121], "muzzle1": [311, 1277, 146, 120]})) { const c = document.createElement('canvas'); c.width = r[2]; c.height = r[3]; c.getContext('2d').drawImage(im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); c.naturalWidth = r[2]; c.naturalHeight = r[3]; c.complete = true; IMG['fx_' + k] = c; } })]);
   let done = 0;
   return Promise.all(jobs.map(([src, put]) => new Promise(res => { const im = new Image(); im.decoding = 'async'; put(im);
     im.onload = im.onerror = () => { done++; onProgress && onProgress(done / jobs.length); res(); }; im.src = src; })));
