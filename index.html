@@ -2149,7 +2149,7 @@ for (const a of NEW_ARENAS) { a.img = true; ARENAS.splice(ARENAS.length - 1, 0, 
 // new Saudi arenas + one arena for each boss (opens when that boss is beaten)
 const SAUDI_NEW = [
   { id: 'diriyah', name: 'الدرعية – الطريف', en: 'DIRIYAH', dust: '#e0a870', music: { id: 'diriyah', bpm: 104, root: 50, scale: SCALES.hijaz, drums: 3, lead: 'triangle', prog: [0, 4, 3, 0] }, event: 'sandstorm', amb: 'sand' },
-  { id: 'soudah', name: 'أبها – السودة', en: 'AL-SOUDAH', dust: '#b8c8b0', music: { id: 'soudah', bpm: 96, root: 52, scale: SCALES.dorian, drums: 2, lead: 'triangle', legato: true, prog: [0, 3, 4, 0] }, event: 'orbs', amb: 'leaves' },
+  { id: 'soudah', floorDY: 22, name: 'أبها – السودة', en: 'AL-SOUDAH', dust: '#b8c8b0', music: { id: 'soudah', bpm: 96, root: 52, scale: SCALES.dorian, drums: 2, lead: 'triangle', legato: true, prog: [0, 3, 4, 0] }, event: 'orbs', amb: 'leaves' },
   { id: 'neom', name: 'نيوم', en: 'NEOM', dust: '#9ad8f0', music: { id: 'neom', bpm: 124, root: 53, scale: SCALES.minor, drums: 3, lead: 'square', arp: true, prog: [0, 5, 3, 4] }, event: 'lightning', amb: 'sparkle' },
   { id: 'lawz', name: 'تبوك – جبل اللوز', en: 'JABAL AL-LAWZ', dust: '#eef4ff', music: { id: 'lawz', bpm: 100, root: 50, scale: SCALES.minor, drums: 2, lead: 'triangle', legato: true, prog: [0, 3, 6, 4] }, event: 'orbs', amb: 'snow' },
   { id: 'masmak', name: 'قصر المصمك – عرش السلطان', en: 'AL-MASMAK', dust: '#e8c070', boss: 'sultan', hidden: true, music: { id: 'masmak', bpm: 112, root: 48, scale: SCALES.hijaz, drums: 3, lead: 'sawtooth', prog: [0, 1, 4, 0] }, event: 'orbs', amb: 'sparkle' },
@@ -2185,6 +2185,7 @@ function drawArena(ctx, a, L, cam, t) {
     if (im && im.complete && im.naturalWidth) { ctx.imageSmoothingEnabled = true; 
       const k = Math.max(1, (W + STAGE_W) / 2 / iw), x0 = W / 2 - iw * k / 2 - (cam - STAGE_W / 2) * .5, y0 = GROUND, px = -off * .5, yb = VIEW_Y + H; // k is 1 on a 16:9 screen
       ctx.save(); ctx.translate(x0, y0); ctx.scale(k, k); ctx.translate(-px, -y0); LIFE_K = { k, x0, y0, px };
+      const fdy = a.floorDY || 0; if (fdy) { ctx.translate(0, -fdy); const nh = im.naturalHeight, sh = Math.round(nh * fdy * 1.6 / ih); ctx.drawImage(im, 0, nh - sh, im.naturalWidth, sh, px, yb - 1, iw, fdy + 2); }
       ctx.drawImage(im, px, yb - ih, iw, ih); drawImgLife(ctx, a, off, t); ctx.restore(); ctx.imageSmoothingEnabled = false; }
     return; }
   const d = (c, o) => ctx.drawImage(c, o, 0, c.width / 2, c.height / 2);
